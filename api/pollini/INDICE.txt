@@ -33,9 +33,9 @@
          campionamento: str = 'settimanale'
          tecnica_campionamento: str = 'POLLnet - Linee Guida per il monitoraggio biologico ISPRA, 
          dati_disponibili: str = 'conte e concentrazioni polliniche giornaliere'
-         _updated: str = 'Fri, 27 Nov 2026 08:54:35 GMT'
+         _updated: str = 'Sat, 28 Nov 2026 21:56:21 GMT'
          _created: str = 'Wed, 16 Oct 2024 13:19:16 GMT'
-         _etag: str = '38e423ceaadefb95201a62b9e4aa7e1bb7c44f10'
+         _etag: str = '145d12c76b3d8f7563e6c5d661afb6f4eba0c356'
          _links: dict
            self: dict
              title: str = 'Pollini - Stazione di monitoraggio dei pollini'
@@ -122,9 +122,9 @@
              dati_disponibili: str = 'conte e concentrazioni polliniche giornaliere'
              foto: dict
                img_data: str = '/9j/4AAQSkZJRgABAQEASABIAAD/2wBDAAYEBAQFBAYFBQYJBgUGCQsIBgY
-             _updated: str = 'Fri, 27 Nov 2026 08:54:35 GMT'
+             _updated: str = 'Sat, 28 Nov 2026 21:56:21 GMT'
              _created: str = 'Wed, 16 Oct 2024 13:19:16 GMT'
-             _etag: str = '38e423ceaadefb95201a62b9e4aa7e1bb7c44f10'
+             _etag: str = '145d12c76b3d8f7563e6c5d661afb6f4eba0c356'
          letture: dict
            4176: dict
              GRAMINACEE: dict
@@ -10477,9 +10477,9 @@
                value: str = '55'
                classe: str = 'media'
              count: int = 0
-         _updated: str = 'Fri, 27 Nov 2026 08:54:38 GMT'
+         _updated: str = 'Sat, 28 Nov 2026 21:56:24 GMT'
          _created: str = 'Wed, 25 Nov 2026 13:20:08 GMT'
-         _etag: str = 'fa40967bc08faad3d34b9c570b1eec84b9cc461f'
+         _etag: str = '2a1d88936ac8792851acaaa50d60d0c42c0edf6d'
          _links: dict
            self: dict
              title: str = 'Pollini - Bollettino dati'
@@ -10521,7 +10521,7 @@
      ... {"value": 0.0}, "17/11/2026": {"value": 0.0}, "16/11/2026": {"value": 0.0}}}, "URTICACEE": {"famiglia": "B48019", "ordine": 35, "tipo": "POLLINI", "tendenza": "S",
      ... {"value": 0.0}, "17/11/2026": {"value": 0.0}, "16/11/2026": {"value": 0.0}}}, "URTICACEE": {"famiglia": "B48019", "ordine": 35, "tipo": "POLLINI", "tendenza": "S",
    forli: 6 occorrenze
-     ... 9fd9acbab20d80eb557ab9dce26b3ef5340c1"}, {"_id": "4186", "ordine": 11, "nome": "Forlì", "cod_istat": "40012", "indirizzo": "Forlì - Sede Arpae - Viale Salinatore, 20
+     ... bc6529853293555c9b9732abafd89f662e0b6"}, {"_id": "4186", "ordine": 11, "nome": "Forlì", "cod_istat": "40012", "indirizzo": "Forlì - Sede Arpae - Viale Salinatore, 20
      ... id": "4186", "ordine": 11, "nome": "Forlì", "cod_istat": "40012", "indirizzo": "Forlì - Sede Arpae - Viale Salinatore, 20 nota: i campionatori di Arpae Emilia-Romagn
      ... con altezza compresa fra i 15 e i 20 m dal suolo", "area": "Urbana", "comune": "Forlì", "provincia": "Forlì-Cesena", "sigla_provincia": "FC", "gestore": "-", "loc":
      ... ra i 15 e i 20 m dal suolo", "area": "Urbana", "comune": "Forlì", "provincia": "Forlì-Cesena", "sigla_provincia": "FC", "gestore": "-", "loc": {"coordinates": [12.03
@@ -20902,9 +20902,9 @@
                value: str = '55'
                classe: str = 'media'
              count: int = 0
-         _updated: str = 'Fri, 27 Nov 2026 09:24:41 GMT'
+         _updated: str = 'Sat, 28 Nov 2026 21:56:24 GMT'
          _created: str = 'Wed, 25 Nov 2026 13:20:08 GMT'
-         _etag: str = '5dfff44b34002014957cd51f88193d18f65983f0'
+         _etag: str = '2a1d88936ac8792851acaaa50d60d0c42c0edf6d'
          _links: dict
            self: dict
              title: str = 'Pollini - Bollettino dati'
@@ -20965,7 +20965,7 @@
 
 == pollnet-home
    https://pollnet.isprambiente.it/
-   HTTP 200  tipo=text/html; charset=UTF-8  byte=95583
+   HTTP 200  tipo=text/html; charset=UTF-8  byte=95575
    cipresso: 1 occorrenze
      ... er-slide-image" src="https://pollnet.isprambiente.it/wp-content/uploads/2024/02/Cupressus_Bucher_APPA_BZ_2019-scaled-e1707729251792.jpg" alt="foto Edith Bucher di APPA
    urticacee: 0 occorrenze
@@ -20973,14 +20973,14 @@
 
 == pollnet-opendata
    https://pollnet.isprambiente.it/opendata/
-   HTTP 200  tipo=text/html; charset=UTF-8  byte=147155
+   HTTP 200  tipo=text/html; charset=UTF-8  byte=146985
    cipresso: 0 occorrenze
    urticacee: 0 occorrenze
    forli: 0 occorrenze
 
 == pollnet-download
    https://pollnet.isprambiente.it/download-dati/
-   HTTP 200  tipo=text/html; charset=UTF-8  byte=98516
+   HTTP 200  tipo=text/html; charset=UTF-8  byte=98508
    cipresso: 2 occorrenze
      ... lline - Corylaceae - Ostrya_carpinifolia</option><option value="1330">Polline - Cupressaceae_Taxaceae</option><option value="1331">Polline - Cyperaceae</option><option
      ... aceae - Ostrya_carpinifolia</option><option value="1330">Polline - Cupressaceae_Taxaceae</option><option value="1331">Polline - Cyperaceae</option><option value="133
@@ -20996,7 +20996,7 @@
 
 == polleninformation-interfaccia
    https://www.polleninformation.at/en/data-interface
-   HTTP 200  tipo=text/html; charset=utf-8  byte=44689
+   HTTP 200  tipo=text/html; charset=utf-8  byte=44677
    cipresso: 0 occorrenze
    urticacee: 0 occorrenze
    forli: 0 occorrenze
@@ -21004,11 +21004,11 @@
 ######## POLLnet, WFS
 == pollnet-stazioni
    https://sdi.isprambiente.it/geoserver/om/ows?service=WFS&version=2.0.0&request=GetFeature&typeName=om%3AStazioni_POLLnet&outputFormat=application%2Fjson
-   ERRORE: HTTP Error 404: Not Found
+   ERRORE: HTTP Error 503: Service Unavailable
 
 == pollnet-particelle
    https://sdi.isprambiente.it/geoserver/om/ows?service=WFS&version=2.0.0&request=GetFeature&typeName=om%3APollini_spore&outputFormat=application%2Fjson
-   ERRORE: HTTP Error 404: Not Found
+   ERRORE: HTTP Error 503: Service Unavailable
 
 == cosa ne esce
    stazioni di Forli': []
