@@ -2090,8 +2090,8 @@ millimetri e zero ore, e a Noceto le gocce sull'icona di "oggi" mentre la sala
 della pioggia diceva 0,0 mm. `codiceDelGiorno` (`WeatherRepository.kt`) lo
 corregge alla fonte - striscia, widget e avviso calcolato "Temporali" leggono
 tutti `DayForecast.weatherCode` - solo con un totale di zero esatto, mettendo
-al suo posto il tempo asciutto piu' frequente nelle ore del giorno
-(`CodiceDelGiornoTest`).
+al suo posto il cielo delle ore di luce del giorno (`CodiceDelGiornoTest`;
+la regola nuova e' nella sezione 86).
 
 **Fuori Europa: gli Stati Uniti dal National Weather Service.** La sonda
 `probe_allerte_mondo.py` (job `probe-api`, risposte grezze in
@@ -9103,3 +9103,39 @@ Tre giri della sonda; i file grezzi del terzo sono in
   timeout a 20 s. Un lettore dovrebbe fare una richiesta per aggiornamento,
   con tetto breve e ripiego silenzioso su MeteoAlarm.
 - La sonda, dopo questi giri, chiede solo `get-stato-allerta` e `xmlcap`.
+
+---
+
+## 86. Domenica serena con l'icona della nebbia
+
+**Il caso vero**: Parma, sabato 28 novembre 2026, guardando domenica 29. Le ore
+dicevano "Sereno e asciutto" dalla mezzanotte alle 18 e "Nuvoloso" dalle 19
+alle 23; la striscia della settimana metteva su domenica la nuvola con le
+righe della nebbia, e il riquadro del giorno scriveva "29 nov · nebbia". Il
+`weather_code` giornaliero era 45, e nessuna ora visibile lo confermava.
+
+**Il codice giornaliero di Open-Meteo e' il peggiore della giornata**, ed era
+gia' noto per la pioggia a zero millimetri (sezione 8-ter). Vale anche per i
+giorni asciutti: nella scala WMO la nebbia (45/48) sta sopra il coperto, e il
+coperto sopra il sereno, quindi un'ora di nebbia all'alba o tre ore di nuvole
+la sera bastano a cambiare l'icona di un giorno di sole.
+
+`codiceDelGiorno` adesso prende le `HourForecast` del giorno, non piu' i soli
+codici, e per ogni giorno asciutto (o diventato asciutto con la regola dei
+millimetri) rifa' il codice dalle **ore di luce** (`isDay`):
+
+- nebbia solo con almeno `ORE_DI_NEBBIA` (3) ore di luce con la nebbia: un'ora
+  e' rumore del modello, tre sono una mattinata nel grigio. La nebbia di notte
+  non conta;
+- altrimenti la nuvolosita' visibile media di quelle ore, con le soglie dei
+  titoli orari (`cielo` in `Racconto.kt`: 20 / 50 / 85) tradotte in 0 / 1 / 2 / 3,
+  cosi' l'icona del giorno e le scritte delle sue ore non dicono due cieli;
+- senza ore resta il codice del modello ("coperto" se diceva precipitazione a
+  zero millimetri). I giorni con millimetri veri non si toccano.
+
+Leggono tutti `DayForecast.weatherCode`: striscia, riquadro del giorno, widget
+della settimana, riepilogo del mattino.
+
+Non verificato alla fonte: dal container Open-Meteo rispondeva "Daily API
+request limit exceeded", quindi non si sa in quale ora il modello vedesse la
+nebbia di domenica. Da provare sul telefono con la stessa localita'.
