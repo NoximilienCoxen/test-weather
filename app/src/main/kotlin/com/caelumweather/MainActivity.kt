@@ -60,11 +60,9 @@ class MainActivity : ComponentActivity() {
     }
 
     /**
-     * Il permesso delle notifiche si chiede **dopo** il benvenuto e la guida,
-     * non all'apertura: una finestra di sistema sopra la prima schermata non
-     * spiega a cosa serve. Chiusa la guida, chi ha le notifiche della pioggia
-     * accese (lo sono di norma) se lo vede chiedere una volta; se dice di no,
-     * resta l'interruttore nelle impostazioni. Mai durante la cattura.
+     * Il permesso delle notifiche si chiede dopo benvenuto e guida, non
+     * all'apertura, e una volta sola; se lo si nega resta l'interruttore nelle
+     * impostazioni. Mai durante la cattura.
      */
     private fun chiediNotificheAlMomentoGiusto() {
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU) return
@@ -144,12 +142,8 @@ class MainActivity : ComponentActivity() {
     }
 
     /**
-     * Ridisegna i widget quando l'app torna in primo piano.
-     *
-     * I widget adesso sono immagini gia' dipinte, e un'immagine non cambia
-     * colore da sola: cambiando il tema del telefono resterebbero chiari su una
-     * schermata scura fino al risveglio successivo, mezz'ora piu' tardi. Chi
-     * cambia tema passa quasi sempre di qui subito dopo.
+     * Ridisegna i widget al ritorno in primo piano: sono immagini, e dopo un
+     * cambio di tema del telefono resterebbero del colore vecchio.
      */
     override fun onStart() {
         super.onStart()
@@ -183,58 +177,19 @@ class MainActivity : ComponentActivity() {
     }
 
     /**
-     * Agganci per la verifica automatica:
+     * Agganci per la galleria e le prove automatiche, per esempio
      *   adb shell am start -n .../.MainActivity --ei ora 2 --ei meteo 63
+     * Impongono stati che il meteo vero non da' a richiesta.
      *
-     * Alcuni stati non si possono aspettare dal meteo vero: se la giornata e'
-     * serena da mezzanotte a mezzanotte, nuvole e pioggia non comparirebbero
-     * mai in uno scatto. Imporli e' l'unico modo per vederli.
-     *
-     * L'aggancio sul tema non c'e' piu' perche' non c'e' piu' un tema da
-     * scegliere: giorno e notte adesso li decide l'ora mostrata, e per
-     * fotografare la notte basta chiedere un'ora notturna.
-     *
-     * **Solo nelle build di debug, e non e' una pignoleria.** Questa Activity
-     * e' `exported` perche' e' il lanciatore: chiunque puo' avviarla, e finche'
-     * questi extra erano letti in ogni build, **qualunque app installata sul
-     * telefono** poteva far comparire a Caelum un'allerta arancione che nessun
-     * ente aveva diramato:
-     *
-     *   am start -n com.caelumweather/.MainActivity --ei allerta 2
-     *
-     * Non esce nessun dato e non si scrive niente, quindi il danno pratico e'
-     * modesto. Ma e' la stessa questione della regola sul rosso: un'app che
-     * mostra avvisi di maltempo non deve prestare la propria faccia a un avviso
-     * che non viene da dove sembra. Li' la regola vale per il codice
-     * dell'app, qui per chi sta fuori.
-     *
-     * **La guardia e' `AGGANCI_CATTURA`, e non piu' `BuildConfig.DEBUG`, e il
-     * perche' e' una lezione pagata.** Qui c'era scritto che `DEBUG` non va
-     * confuso con `isDebuggable` - falso in questo progetto anche in debug,
-     * perche' la fluidita' si misura sulla build vera - e che `DEBUG` "resta
-     * comunque vero". **Non e' cosi'**: AGP genera `BuildConfig.DEBUG`
-     * proprio da `isDebuggable`, non dal nome del tipo di build. Spegnendo
-     * `isDebuggable` si era spento anche `DEBUG`, e questa funzione usciva
-     * alla seconda riga **in ogni build**: `--ei ora`, `--ei sezione`,
-     * `--ei allerta` e `--ei meteo` non hanno mai fatto niente.
-     *
-     * Nessuno se n'era accorto perche' la prima scheda del feed era animata:
-     * sei scatti della stessa scheda uscivano diversi fra loro e passavano per
-     * sei schede. Sala da ferma disegna zero fotogrammi, e sei scatti identici
-     * hanno fatto vedere il guasto. A dirlo con certezza, pero', non sono stati
-     * i pixel - due deduzioni di fila da quelli erano sbagliate - ma la riga di
-     * log qui sotto, che non e' mai comparsa nel logcat della cattura.
-     *
-     * Il flag nuovo fa quello che si credeva facesse `DEBUG`: acceso sulla
-     * build di debug che `capture.sh` pilota, spento sulla release.
+     * Solo con `BuildConfig.AGGANCI_CATTURA` (`-Pcattura=true`): l'Activity e'
+     * esportata, e senza guardia qualunque app potrebbe far mostrare a Caelum
+     * un'allerta che nessuno ha diramato. Non `BuildConfig.DEBUG`: AGP lo
+     * ricava da `isDebuggable`, che qui e' falso anche in debug.
      */
     private fun applyExtras(intent: Intent?) {
         if (intent == null) return
         if (!BuildConfig.AGGANCI_CATTURA) return
-        // Stessa ragione dell'unico log del modello (vedi `previsione pronta`):
-        // serve alla cattura in CI. Senza, che un aggancio sia arrivato si puo'
-        // solo **dedurre dai pixel**, e dedurlo e' gia' costato due giri interi
-        // su `--ei sezione` muto - per due volte la deduzione era sbagliata.
+        // La riga di log dice alla cattura quali agganci sono arrivati.
         Log.i(
             TAG,
             "agganci: ora=${intent.getIntExtra(EXTRA_HOUR, -1)} " +
@@ -245,34 +200,13 @@ class MainActivity : ComponentActivity() {
                 "allerta=${intent.getIntExtra(EXTRA_ALERT, -1)} " +
                 "impostazioni=${intent.getBooleanExtra(EXTRA_IMPOSTAZIONI, false)} " +
                 "legali=${intent.getBooleanExtra(EXTRA_LEGALI, false)} " +
-                // Ci sta **apposta**: e' l'unico modo di sapere, dal logcat che
-                // la cattura salva fra gli artefatti, se un avvio ha davvero
-                // ricevuto il suo `--ez cattura true`. Un aggancio saltato da
-                // uno dei tredici avvii non si vedrebbe altrimenti - lo scatto
-                // uscirebbe solo un po' diverso, e "un po' diverso" e'
-                // esattamente come gli ultimi due guasti della cattura sono
-                // rimasti invisibili per due giri interi.
+                // Dice dal logcat se l'avvio ha ricevuto `--ez cattura true`.
                 "cattura=${intent.getBooleanExtra(EXTRA_CAPTURE, false)}",
         )
-        // **Da qui in poi i passaggi non si animano - ma solo se la cattura lo
-        // chiede.** Gli extra si applicano prima della composizione e quindi non
-        // animerebbero, ma la previsione arriva **dopo** il primo fotogramma e
-        // muove altezza del sole, nuvolosita' e condizione: con le molle vive,
-        // allo scatto sarebbero ancora in volo e la galleria dipenderebbe dal
-        // secondo di attesa dello script. Vedi `UiState.animazioniIstantanee`.
-        //
-        // **Questa riga era incondizionata, e ha tenuto ferma l'app intera.**
-        // `AGGANCI_CATTURA` e' acceso su ogni build di debug, e un avvio
-        // dall'icona porta un Intent non nullo con zero extra: le due uscite
-        // qui sopra passavano, il flag si accendeva e non si spegneva piu'.
-        // Con esso restavano fermi il cielo, le vibrazioni e **ogni** molla
-        // dell'app (vedi `SalaMolle.ferma`). Chi provava l'app sul telefono
-        // vedeva una schermata che non si muoveva, e nessuno scatto poteva
-        // mostrarlo - gli scatti sono fermi per definizione.
-        //
-        // La cattura adesso **si dichiara**. Dedurla dalla presenza di un altro
-        // aggancio non basterebbe: `capture.sh` avvia l'app anche senza alcun
-        // extra, e quello scatto tornerebbe a dipendere da una `sleep`.
+        // Le animazioni si fermano solo se la cattura lo chiede (`--ez cattura
+        // true`): la previsione arriva dopo il primo fotogramma, e con le molle
+        // vive lo scatto dipenderebbe dall'attesa. Un avvio dall'icona ha un
+        // Intent senza extra e non deve fermare niente.
         if (intent.getBooleanExtra(EXTRA_CAPTURE, false)) viewModel.scattoFermo()
         // La lingua degli scatti: l'emulatore della CI e' in inglese, e gli
         // scatti di riferimento sono in italiano (CONTESTO §49). Prima di
@@ -286,7 +220,7 @@ class MainActivity : ComponentActivity() {
         intent.getIntExtra(EXTRA_DAY, -1).takeIf { it >= 0 }?.let(viewModel::requestDay)
         intent.getIntExtra(EXTRA_SECTION, -1).takeIf { it >= 0 }?.let(viewModel::requestRoom)
         if (intent.getBooleanExtra(EXTRA_WELCOME, false)) viewModel.showWelcome()
-        // Va letto **dopo** EXTRA_WELCOME: chi chiede l'uno non chiede l'altro,
+        // Va letto dopo EXTRA_WELCOME: chi chiede l'uno non chiede l'altro,
         // ma se arrivassero insieme vince chiudere, che e' la richiesta piu'
         // specifica.
         if (intent.getBooleanExtra(EXTRA_SKIP_WELCOME, false)) viewModel.dismissWelcome()
@@ -320,13 +254,9 @@ class MainActivity : ComponentActivity() {
         const val TAG = "meteo"
 
         /**
-         * Dichiara che a guidare l'app e' la cattura, non una persona.
-         *
-         * Spegne le animazioni (vedi `UiState.animazioniIstantanee`) perche' uno
-         * scatto riproducibile non puo' dipendere da dove si trovava una molla.
-         * **Va passato a ogni avvio dello script**, compresi quelli che non
-         * impongono nient'altro: senza, quel singolo scatto si muove e torna a
-         * dipendere da una `sleep`. In `capture.sh` ci pensa l'helper `avvia`.
+         * Dichiara che a guidare l'app e' la cattura: spegne le animazioni
+         * (`UiState.animazioniIstantanee`). Va passato a ogni avvio dello
+         * script; in `capture.sh` ci pensa l'helper `avvia`.
          */
         const val EXTRA_CAPTURE = "cattura"
 
@@ -345,62 +275,33 @@ class MainActivity : ComponentActivity() {
         /** Il mare, in centimetri d'onda: la sezione in fondo a Sala VI. */
         const val EXTRA_MARE = "mare"
 
-        /**
-         * Apre il dettaglio di un giorno. Serve perche' col dito si arriva
-         * solo scorrendo fino in fondo a una pagina, e la trascinata lunga che
-         * ci vuole fa cadere l'emulatore della CI.
-         */
+        /** Apre il dettaglio di un giorno senza gesti: le trascinate fanno cadere l'emulatore della CI. */
         const val EXTRA_DAY = "giorno"
 
         /**
-         * Apre Sala su una stanza: 0 oggi, 1 settimana, 2 pioggia, 3 luna,
-         * 4 aria, 5 vento, 6 UV.
-         *
-         * Serve per la stessa ragione di [EXTRA_DAY]: col dito ci si arriva
-         * solo scorrendo, e sei trascinate verticali di fila fanno morire
-         * l'emulatore della CI. Con questo un solo avvio mette in scena la
-         * sala da fotografare, senza un gesto.
+         * Apre Sala su una scheda, per indice di `SalaRoom`: 0 oggi, 1 pioggia,
+         * 2 luna, 3 aria, 4 vento, 5 UV, 6 mare, 7 neve. Un avvio al posto delle
+         * trascinate, che fanno cadere l'emulatore della CI.
          */
         const val EXTRA_SECTION = "sezione"
         const val EXTRA_WELCOME = "benvenuto"
 
         /**
-         * Chiude l'Ingresso per sempre, scrivendo la preferenza.
-         *
-         * **Esiste per un guasto vero, non per comodita'.** La cattura lo
-         * chiudeva toccando il rimando in fondo a un'altezza fissa - il 71%
-         * dello schermo - e quel numero era tarato sul benvenuto vecchio.
-         * Ridisegnato l'Ingresso, il rimando e' finito all'89%, il tocco e'
-         * caduto nel vuoto e **ogni scatto del giro ha ritratto l'Ingresso**:
-         * sette sale, due schermate di servizio, tutte uguali. Il giro era
-         * verde e la galleria diceva il falso.
-         *
-         * Un aggancio non si sposta quando qualcuno cambia un margine.
+         * Chiude l'Ingresso scrivendo la preferenza: un tocco a coordinate fisse
+         * smetteva di funzionare a ogni ritocco del layout.
          */
         const val EXTRA_SKIP_WELCOME = "saltabenvenuto"
 
         /**
-         * Mette in scena un'allerta finta, per gradino: 1 gialla, 2 arancione,
-         * 3 rossa.
-         *
-         * Senza, la fascia si potrebbe fotografare solo nei giorni in cui la
-         * servizio meteorologico ha davvero emesso qualcosa su Forli', cioe' quasi
-         * mai e mai su richiesta. Un riquadro che compare solo col maltempo e'
-         * esattamente quello che nessuno riesce a verificare prima di
-         * pubblicarlo.
+         * Mette in scena un'allerta finta per gradino (1 gialla, 2 arancione,
+         * 3 rossa): la fascia altrimenti si vede solo col maltempo vero.
          */
         const val EXTRA_ALERT = "allerta"
 
         /** Apre la guida all'uso: la cattura la fotografa, perche' da sola non compare. */
         const val EXTRA_GUIDE = "guida"
 
-        /**
-         * Apre le impostazioni, o le note legali sopra di esse.
-         *
-         * Per la serie inglese della cattura (CONTESTO §49.6): ci si arriverebbe
-         * anche coi tocchi, come per `00-impostazioni`, ma un tocco su una
-         * coordinata e' cio' che il prossimo redisegno sposta senza avvisare.
-         */
+        /** Apre le impostazioni, o le note legali sopra di esse (serie inglese della cattura, CONTESTO §49.6). */
         const val EXTRA_IMPOSTAZIONI = "impostazioni"
         const val EXTRA_LEGALI = "legali"
 

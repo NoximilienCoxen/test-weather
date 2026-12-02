@@ -107,12 +107,7 @@ import kotlinx.coroutines.launch
 /**
  * I pezzi che tutte le sale hanno in comune: il pannello a cassetto, le celle
  * dei valori, le pastiglie, i glifi del tempo, l'intestazione e la colonna
- * delle scorciatoie.
- *
- * Stanno in un file solo perche' nel prototipo sono letteralmente lo stesso
- * blocco di stile ripetuto sette volte: raggi, spaziature e opacita' coincidono
- * riga per riga, e tenerne sette copie vorrebbe dire che alla prima rifinitura
- * sei sale su sette restano indietro.
+ * delle scorciatoie. In un file solo, cosi' una rifinitura vale per tutte.
  */
 
 /** Il raggio del pannello, e di tutto cio' che gli assomiglia. */
@@ -120,21 +115,9 @@ private val RaggioPannello = 42.dp
 private val RaggioCella = 22.dp
 
 /**
- * Il pannello a cassetto su cui vive ogni sala.
- *
- * E' ancorato in basso e non riempie la schermata: sopra di lui resta il cielo,
- * ed e' quello il punto della direzione scelta - il tempo si guarda, e i numeri
- * gli stanno davanti senza coprirlo.
- */
-/**
- * L'altezza massima di un pannello di sala, decisa dalla Shell.
- *
- * **Il cielo e' il punto forte dell'app, e i pannelli se lo mangiavano.** "La
- * luna" copriva lo schermo dall'intestazione alla barra delle ore, "La
- * settimana" lasciava un quarto di cielo. La Shell calcola quanto puo' salire
- * un pannello perche' sopra resti almeno il 30 per cento dello schermo, e lo
- * passa qui; oltre, il pannello scorre dentro di se'. Fuori dalla Shell
- * (anteprime, prove) non c'e' tetto.
+ * L'altezza massima di un pannello di sala, decisa dalla Shell perche' sopra
+ * resti almeno il 30% di cielo; oltre, il pannello scorre dentro di se'.
+ * Fuori dalla Shell (prove) non c'e' tetto.
  */
 val LocalAltezzaPannello = compositionLocalOf { Dp.Unspecified }
 
@@ -143,7 +126,7 @@ val LocalMisuraPannello = compositionLocalOf<((Float) -> Unit)?> { null }
 
 /**
  * Sfuma il contenuto sul bordo da cui c'e' ancora da scorrere: e' il segno che
- * il pannello continua, senza una barra di scorrimento. Sfuma il **contenuto**
+ * il pannello continua, senza una barra di scorrimento. Sfuma il contenuto
  * e non ci dipinge sopra il colore della carta, che in certi temi e' velata e
  * farebbe una fascia.
  */
@@ -186,10 +169,10 @@ fun PannelloSala(
     /**
      * Un riflesso dorato che attraversa la scheda ogni tanto.
      *
-     * Serve a **una cosa sola**: dire che il numero qui dentro e' alto senza
+     * Serve a una cosa sola: dire che il numero qui dentro e' alto senza
      * scriverlo una seconda volta. Lo usa Sala VII quando i raggi UV superano
      * il valore cinque, e se un giorno servisse altrove il posto e' questo -
-     * ma la regola e' che passi **di rado**, perche' un pannello che
+     * ma la regola e' che passi di rado, perche' un pannello che
      * luccicasse sempre non direbbe piu' niente.
      */
     bagliore: Boolean = false,
@@ -197,7 +180,7 @@ fun PannelloSala(
     onda: OndaScheda? = null,
     content: @Composable ColumnScope.() -> Unit,
 ) {
-    // **Il cielo ha diritto al suo spazio** (vedi [LocalAltezzaPannello]): oltre
+    // Il cielo ha diritto al suo spazio (vedi [LocalAltezzaPannello]): oltre
     // il tetto il pannello non cresce, scorre dentro di se'. Gli angoli restano
     // interi, e una dissolvenza sul bordo dice che sotto c'e' altro.
     val tetto = LocalAltezzaPannello.current
@@ -224,7 +207,7 @@ fun PannelloSala(
                 // Quando il contenuto cambia altezza la scheda scivola alla
                 // misura nuova invece di saltarci.
                 .altezzaMorbida()
-                // **Lo scorrimento interno solo con un tetto.** Senza, il
+                // Lo scorrimento interno solo con un tetto. Senza, il
                 // pannello sta dentro lo scorrimento della Shell, che gli da'
                 // altezza infinita: due scorrimenti verticali annidati senza
                 // misura fanno chiudere l'app all'avvio (il primo fotogramma,
@@ -236,38 +219,13 @@ fun PannelloSala(
                         Modifier
                     },
                 )
-                // **Queste misure sono state allargate e poi rimesse, e la nota
-                // resta perche' la prova conta piu' della misura.** Il ragionamento
-                // era: il pannello e' ancorato in basso, si dimensiona sul
-                // contenuto, quindi allargandolo sale nel cielo che sopra resta
-                // inutilizzato. Vero per le sale corte. Falso per "La settimana",
-                // che di cielo sopra **non ne ha**: e' gia' alta quanto lo schermo,
-                // e ogni punto in piu' non la fa salire, le taglia una riga in
-                // fondo. Lo scatto della CI l'ha mostrato subito.
-                // **Stretti di qualche punto** (erano 24 sopra e 18 sotto):
-                // ogni punto qui e' una riga in meno da scorrere.
+                // Margini stretti: "La settimana" e' gia' alta quanto lo
+                // schermo, e ogni punto in piu' le toglie una riga.
                 .padding(start = 22.dp, end = 22.dp, top = 20.dp, bottom = 14.dp),
         ) {
-            // **Qui c'era una maniglia, ed e' stata tolta.** Cinquantadue punti
-            // per cinque, in cima al pannello: voleva dire "questa cosa sta
-            // sopra un'altra". Quello che diceva davvero e' un'altra cosa - una
-            // maniglia orizzontale al centro di una scheda e' il segno con cui
-            // mezzo mondo apre un foglio a cassetto, cioe' **si trascina in
-            // verticale**. Il pannello in verticale non si trascina: scorre il
-            // suo contenuto quando non ci sta, e per cambiare sala si va di
-            // lato. Un comando che promette un gesto che non esiste costa piu'
-            // di un comando assente, e questo lo prometteva a ogni sala.
-            //
-            // I diciannove punti che occupava - cinque di maniglia, quattordici
-            // di stacco - tornano al cielo: il pannello e' ancorato in basso,
-            // quindi accorciarlo non sposta niente verso il basso, scopre in
-            // alto. Il margine superiore sale da venti a ventiquattro perche'
-            // il titolo non si appoggi al raggio dell'angolo, che qui e' largo.
-            //
-            // **I pezzi della scheda arrivano uno dopo l'altro** mentre la si
-            // sfoglia: vedi `ColonnaInRitardo`. I modificatori di colonna che
-            // il contenuto chiedesse a questo livello non avrebbero effetto;
-            // le sale non ne usano.
+            // Niente maniglia: prometteva un trascinamento in verticale che il
+            // pannello non fa. I pezzi della scheda arrivano uno dopo l'altro
+            // (`ColonnaInRitardo`); i modificatori di colonna qui non hanno effetto.
             val colonna = this
             ColonnaInRitardo(modifier = Modifier.fillMaxWidth()) { colonna.content() }
         }
@@ -299,17 +257,9 @@ fun PannelloSala(
 }
 
 /**
- * Il riflesso che passa, e la cadenza con cui passa.
- *
- * **E' un composable a parte e non un modificatore, ed e' per poterlo chiamare
- * dentro un `if`.** Un modificatore che dentro di se' chiama `remember`
- * cambierebbe il numero di ricordi a seconda di un booleano, nello stesso
- * punto dell'albero; un composable ha un gruppo suo, e chiamarlo o non
- * chiamarlo e' una cosa che Compose sa fare da sempre.
- *
- * Una banda chiara inclinata attraversa la scheda in poco piu' di un secondo,
- * poi non succede niente per cinque. La pausa e' la parte importante: un
- * riflesso continuo diventa fondo, e un fondo non avvisa di niente.
+ * Il riflesso che passa: una banda chiara attraversa la scheda in poco piu' di
+ * un secondo, poi cinque di pausa (un riflesso continuo diventa fondo).
+ * Composable e non modificatore, per poterlo chiamare dentro un `if`.
  */
 @Composable
 private fun BaglioreDorato(modifier: Modifier = Modifier) {
@@ -345,19 +295,9 @@ private fun BaglioreDorato(modifier: Modifier = Modifier) {
 /**
  * Una cella: etichetta in maiuscoletto, valore sotto. Tre per riga, di solito.
  *
- * ## Quando e' anche una porta
- *
- * Con [onVai] la cella diventa una scorciatoia: si tocca e si va nella sala che
- * di quel numero parla per esteso. E' lo stesso ragionamento dei sei riquadri
- * di Sala II - *un numero che riassume e' utile finche' non se ne vuole sapere
- * di piu', e a quel punto la domanda e' sempre "dove lo vedo per intero?"* -
- * portato dove quella domanda nasce piu' spesso, cioe' nella prima schermata.
- *
- * La freccetta non e' una decorazione ed e' **l'unica** cosa che distingue una
- * cella che porta da una che si limita a dire: senza, l'unico modo di scoprire
- * la scorciatoia sarebbe toccare a caso tre riquadri che sembrano etichette. E'
- * lo stesso segno di Sala II, in piccolo, perche' due segni diversi per la
- * stessa promessa sono due cose da imparare invece di una.
+ * Con [onVai] diventa una scorciatoia verso la sala che parla di quel numero
+ * per esteso; la freccetta, la stessa di Sala II, e' cio' che la distingue da
+ * una cella che si limita a dire.
  */
 @Composable
 fun RowScope.CellaValore(
@@ -381,7 +321,7 @@ fun RowScope.CellaValore(
         modifier = modifier
             .weight(1f)
             .then(if (onVai != null) Modifier.cedevole(pressione = pressione) else Modifier)
-            // **Niente fondo: un filo a sinistra.** Ogni cella era una pillola
+            // Niente fondo: un filo a sinistra. Ogni cella era una pillola
             // piena, tre per riga in quasi ogni sala, accanto alle pastiglie e
             // ai comandi tondi: tutto arrotondato, tutto uguale, il segno piu'
             // riconoscibile delle interfacce fatte a stampo. Etichetta e
@@ -403,8 +343,8 @@ fun RowScope.CellaValore(
             // stesso, e duplicarlo per un modificatore vorrebbe dire che alla
             // prima rifinitura una delle due copie resta indietro.
             .then(if (onVai != null) Modifier.clickable(onClick = onVai) else Modifier)
-            // **Tre punti di margine in meno per lato, e sono sei di parola in
-            // piu'.** "PROBABILITÀ" non ci stava per intero nemmeno prima di
+            // Tre punti di margine in meno per lato, e sono sei di parola in
+            // piu'. "PROBABILITÀ" non ci stava per intero nemmeno prima di
             // ritoccare i corpi: negli scatti si leggeva "PROBABILI", e
             // nessuno l'aveva notato perche' troncata sembra un'abbreviazione
             // voluta. Tre celle per riga, undici caratteri la piu' lunga: il
@@ -412,11 +352,11 @@ fun RowScope.CellaValore(
             .padding(start = 11.dp, end = 4.dp, top = 4.dp, bottom = 4.dp),
         verticalArrangement = Arrangement.spacedBy(3.dp),
     ) {
-        // **I puntini sono la cosa piu' importante di questa riga.** Senza,
+        // I puntini sono la cosa piu' importante di questa riga. Senza,
         // `maxLines = 1` tagliava e basta: "PROBABILITÀ" diventava
         // "PROBABILI", "ESPOSIZIONE" diventava "ESPOSIZION", e nessuno se ne
-        // accorgeva **perche' una parola tagliata netta sembra
-        // un'abbreviazione voluta**. Sono rimaste cosi' per mesi, in scatti
+        // accorgeva perche' una parola tagliata netta sembra
+        // un'abbreviazione voluta. Sono rimaste cosi' per mesi, in scatti
         // che qualcuno ha guardato. Coi puntini un'etichetta che non ci sta e'
         // visibilmente rotta, e chi la vede la accorcia.
         Row(verticalAlignment = Alignment.CenterVertically) {
@@ -458,9 +398,9 @@ fun RowScope.CellaValore(
 /**
  * Quando il giorno scelto non ha le ore.
  *
- * **Si dichiara invece di disegnare una giornata piatta.** `shownHours` torna
+ * Si dichiara invece di disegnare una giornata piatta. `shownHours` torna
  * vuota oltre le ~72 ore: i modelli a corto raggio danno i totali del giorno e
- * non le sue ore. Mostrare al loro posto quelle di **oggi** sotto
+ * non le sue ore. Mostrare al loro posto quelle di oggi sotto
  * l'intestazione di giovedi' sarebbe la stessa bugia della galleria che
  * ritraeva l'Ingresso in ogni scatto - un dato vero, messo dove non e' vero.
  */
@@ -500,19 +440,9 @@ fun PastigliaAccento(
  * La figuretta del tempo: sole, sole con nuvola, nuvole, pioggia, temporale,
  * neve, e di notte la luna al posto del sole.
  *
- * **A colori, e non piu' a macchie piatte.** Erano un disco arancione e due
- * ovali grigi, tinti col tema: si capiva che i giorni erano diversi, non che
- * tempo facevano. Adesso sono disegnate sul modello delle icone di Google Meteo
- * - il sole giallo, le nuvole bianche col bordo, le gocce blu, il fulmine
- * giallo, la luna azzurra - **ma sono nostre**: quelle di Google sono sue e non
- * hanno una licenza che ne permetta il riuso. Forme e colori sono stati scelti
- * qui, provati prima in uno schizzo su fondo chiaro e scuro.
- *
- * **Non seguono il tema**, come la luna di Sala IV: un sole e' giallo su
- * qualunque pagina. Il bordo delle nuvole c'e' per questo - senza, una nuvola
- * bianca su un pannello chiaro sparirebbe.
- *
- * Tutto e' misurato su un quadrato di ventiquattro unita', riscalato alla tela.
+ * A colori e disegnate qui. Non seguono il tema (un sole e' giallo su
+ * qualunque pagina); il bordo delle nuvole le tiene visibili su un pannello
+ * chiaro. Misure su un quadrato di 24 unita', riscalato alla tela.
  */
 @Composable
 fun IconaMeteo(glifo: GlifoMeteo, modifier: Modifier = Modifier, notte: Boolean = false) {
@@ -520,7 +450,7 @@ fun IconaMeteo(glifo: GlifoMeteo, modifier: Modifier = Modifier, notte: Boolean 
 }
 
 /**
- * La figuretta di un giorno che **reagisce quando lo si sceglie**: una volta
+ * La figuretta di un giorno che reagisce quando lo si sceglie: una volta
  * sola, poi sta ferma.
  *
  * Il gesto dice il tempo di quel giorno: il sole fa un giro di raggi, la
@@ -538,7 +468,7 @@ fun IconaCheReagisce(glifo: GlifoMeteo, scelto: Boolean, modifier: Modifier = Mo
         if (primo) { primo = false; return@LaunchedEffect }
         if (scelto && movimento) {
             gesto.snapTo(0f)
-            // **Il gesto finisce sempre dritto.** Interrotto a meta' - un altro
+            // Il gesto finisce sempre dritto. Interrotto a meta' - un altro
             // giorno toccato prima della fine, la scheda sfogliata - il valore
             // restava dov'era, e la figuretta restava girata di sbieco per
             // sempre: nella striscia le icone sembravano ruotate a caso.
@@ -563,7 +493,7 @@ fun IconaCheReagisce(glifo: GlifoMeteo, scelto: Boolean, modifier: Modifier = Mo
                     // Solo il sole fa il giro di raggi: con la nuvola davanti
                     // ("poco nuvoloso") girava anche la nuvola, e da ferma in
                     // un fotogramma qualunque sembrava storta.
-                    // **Nessuna figuretta gira.** Il sole faceva un quarto di
+                    // Nessuna figuretta gira. Il sole faceva un quarto di
                     // giro e la neve un terzo: a Sapporo, sette giorni di neve,
                     // ogni tocco faceva girare un'icona e pareva un difetto
                     // ("le icone ruotano"). Adesso il gesto e' un rimbalzo.
@@ -609,14 +539,8 @@ fun IconaCheReagisce(glifo: GlifoMeteo, scelto: Boolean, modifier: Modifier = Mo
 
 /**
  * La riga in cima: le impostazioni a sinistra, la citta' al centro, gli avvisi
- * a destra.
- *
- * **Al posto della fase del giorno ci sono gli avvisi.** Prima li' c'era scritto
- * "GIORNO" o "NOTTE", che e' un'informazione che chiunque ha gia' guardando
- * fuori dalla finestra; adesso c'e' l'unica cosa che l'app sa e chi guarda no.
- * Quando non c'e' niente da dire lo dice: "nessun avviso" con un pallino
- * salvia, perche' un silenzio non e' una risposta rassicurante finche' non si
- * sa che qualcuno ha guardato.
+ * a destra. Senza avvisi lo dice ("nessun avviso", pallino salvia): un
+ * silenzio rassicura solo se si sa che qualcuno ha guardato.
  */
 @Composable
 fun IntestazioneCaelum(
@@ -699,7 +623,7 @@ private fun DueCursori(ink: Color) {
 /**
  * La pastiglia degli avvisi: pallino piu' una riga sola, tutta maiuscola.
  *
- * **Si tocca, e apre il bollettino** (`SalaBollettinoScreen`): e' l'unico posto
+ * Si tocca, e apre il bollettino (`SalaBollettinoScreen`): e' l'unico posto
  * in cui descrizione, zona, orari e istruzioni si leggono per intero. Anche con
  * "nessun avviso", perche' li' il bollettino dice cosa e' stato controllato.
  * Il bersaglio e' allargato ai quarantotto punti senza cambiare il disegno.
@@ -717,7 +641,7 @@ private fun PastigliaAvviso(
     // Un'allerta che deve ancora cominciare si annuncia con il giorno, e
     // sulla carta normale invece che in terracotta: c'e', ma non e' adesso.
     val inArrivo = if (peggiore == null) prossima else null
-    // **"Allerta" e' una parola che la spetta a un ente.** Un avviso calcolato
+    // "Allerta" e' una parola che la spetta a un ente. Un avviso calcolato
     // sulle soglie dei dati dice "avviso": e' la stessa regola per cui
     // `badgeLabel` non scrive mai "allerta gialla" su una soglia nostra.
     val testo = when {
@@ -748,7 +672,7 @@ private fun PastigliaAvviso(
     } else {
         palette.ink
     }
-    // **Il pallino dice chi parla e quanto e' grave.** Era terracotta per
+    // Il pallino dice chi parla e quanto e' grave. Era terracotta per
     // tutto: "ALLERTA TEMPORALI" arancione di un ente e "AVVISO VENTO"
     // calcolato da una soglia nostra avevano lo stesso segno (galleria del 15
     // novembre), e il livello non si leggeva da nessuna parte fuori dal
@@ -773,7 +697,7 @@ private fun PastigliaAvviso(
     val fondoMosso by animateColorAsState(fondo, passaggio, label = "avviso-fondo")
     val inchiostroMosso by animateColorAsState(inchiostro, passaggio, label = "avviso-inchiostro")
     val pallinoMosso by animateColorAsState(pallino, passaggio, label = "avviso-pallino")
-    // **Un battito solo quando arriva un avviso nuovo**: la pastiglia si gonfia
+    // Un battito solo quando arriva un avviso nuovo: la pastiglia si gonfia
     // appena e un anello le si allarga intorno e sparisce. Poi sta ferma: un
     // avviso che pulsa sempre diventa arredo. La chiave e' l'avviso, non il
     // testo, cosi' trascinare la barra delle ore dentro lo stesso avviso non
@@ -860,75 +784,16 @@ internal fun quandoInArrivo(avviso: WeatherAlert, momento: LocalDateTime): Strin
 
 /**
  * Le sette pastiglie sul fianco destro: una per sala, e ci si va senza scorrere.
+ * Le localita' stanno nelle impostazioni: cambiare citta' non e' cambiare sala.
  *
- * **Ha sostituito il menu a cassetto**, che era un posto in cui entrare per
- * scegliere dove andare - due gesti per una cosa sola. Qui la galleria intera
- * e' sempre in vista, e quella dov'e' si riconosce perche' e' l'unica in
- * terracotta.
+ * Toccare porta a una sala, con la molla. Tenere premuto e scorrere le
+ * attraversa tutte senza staccare il dito: [onPorta] posa il carosello subito,
+ * ogni sala attraversata da' un colpetto, e accanto al dito compare il nome
+ * della sala. E' anche l'indicatore di percorso: l'accento e il raggio dei
+ * dischi scorrono con [posizione]. Il bersaglio resta 48x48 punti.
  *
- * Le localita' non sono in colonna: stanno nelle impostazioni, perche' cambiare
- * citta' non e' spostarsi fra le sale, e una fila di sette icone piu' due
- * intruse non e' piu' una fila.
- *
- * ## Si tocca, e si trascina
- *
- * Toccare porta a una sala. **Tenere premuto e scorrere le attraversa tutte**,
- * con la sala che sta sotto il dito, senza staccarlo: la colonna smette di
- * essere sette bottoni e diventa un cursore, come lo e' gia' la barra delle ore
- * in fondo allo schermo. E' il gesto che chi usa l'app ha chiesto per primo, e
- * la ragione e' la stessa per cui esiste la barra delle ore: dalla settima sala
- * alla seconda, a tocchi, sono due comandi e due attese; trascinando e' un
- * gesto solo e si vede tutto quello che c'e' in mezzo mentre ci si passa.
- *
- * Il trascinamento non anima le pagine una per una - [onPorta] posa il
- * carosello dov'e' il dito, subito - e a ogni sala attraversata il telefono da'
- * un colpetto, gli stessi due della barra delle ore. Il tocco invece resta
- * animato: li' non c'e' un dito che segue, c'e' un salto da raccontare.
- *
- * **Il cartellino col nome compare solo trascinando**, accanto alla sala sotto
- * il dito. Sette glifi di sedici punti sono riconoscibili quando si sa gia' cosa
- * sono; la prima volta no, e chi trascina sta appunto cercando. Tenerlo fisso
- * sarebbe sette etichette perenni addosso al cielo, cioe' la cosa che questa
- * colonna e' nata per non essere.
- *
- * ## Da qui in poi e' anche l'unico indicatore di percorso
- *
- * Sotto il carosello c'erano **sette trattini orizzontali** che facevano
- * esattamente questo mestiere: dicevano dove sei e ci si saltava sopra. Due
- * comandi identici a due bordi diversi dello schermo, e chi li ha usati l'ha
- * detto subito. Peggio: erano **orizzontali**, e un indicatore orizzontale
- * promette che le schede si sfoglino di lato - il che oggi e' pure vero, ma
- * all'epoca non lo era, e un comando che mente sul verso del gesto e' peggio di
- * un comando assente.
- *
- * Sono spariti, e questa colonna ha preso le due cose che facevano meglio:
- *
- * - **segue il dito in continuo.** L'accento non scatta da un'icona all'altra
- *   al momento dell'aggancio: scorre, perche' [posizione] e' la stessa
- *   frazione di pagina che i trattini leggevano. Si legge dove si sta andando
- *   mentre ci si va.
- * - **c'e' un filo dietro.** Sette dischi sparsi sono sette bottoni; sette
- *   dischi su una linea sono un **asse**, e un asse verticale dice da se' che
- *   lungo quella linea ci si muove.
- *
- * ## Il disco cresce dove sei
- *
- * I sette dischi erano tutti larghi uguale e cambiavano solo colore. Sette
- * pastiglie piene da trentotto punti in fila sono una barra bianca addosso al
- * cielo, e la sala in cui sei si riconosceva **solo** dalla tinta: al sole, o
- * con un cielo terracotta dietro, quella differenza si assottiglia.
- *
- * Adesso il raggio scorre con la stessa [posizione] del colore - piccolo dove
- * non sei, pieno dove sei - e la colonna a riposo e' una fila di puntini con una
- * pastiglia sola. Pesa meno sul disegno, e dice dove sei anche in bianco e nero.
- * **Il bersaglio non si muove di un punto**: quarantotto per quarantotto,
- * sempre, perche' quello lo misura il polpastrello e non l'occhio (sezione
- * 15.3).
- *
- * @param posizione la pagina corrente con la sua frazione, letta **dentro il
- *   disegno** e non in composizione: cambia a ogni fotogramma del dito, e
- *   leggerla in composizione ricomporrebbe la colonna sessanta volte al
- *   secondo per travasare un colore.
+ * @param posizione la pagina corrente con la sua frazione, letta dentro il
+ *   disegno e non in composizione, che si ricomporrebbe a ogni fotogramma.
  * @param onVai dove porta un tocco: con la molla, perche' e' un salto.
  * @param onPorta dove porta il dito che trascina: senza molla, perche' la molla
  *   e' il dito.
@@ -949,7 +814,7 @@ fun ColonnaScorciatoie(
      *  sala lo stesso, senza rimbalzo, senza onda e senza colpetti. */
     movimento: Boolean = true,
 ) {
-    // **Il rimbalzo del tocco, e l'onda che si lascia dietro.**
+    // Il rimbalzo del tocco, e l'onda che si lascia dietro.
     //
     // Uno stato solo per sette icone, non sette: le animazioni non si
     // sovrappongono mai, perche' un dito tocca un posto alla volta. Chi tocca
@@ -976,22 +841,11 @@ fun ColonnaScorciatoie(
     )
     Box(
         modifier = modifier
-            // **Il trascinamento sta sul contenitore, i tocchi sui dischi.**
-            // Sono due gesti diversi e Compose li separa da se': il figlio
-            // riceve per primo, e finche' il dito non ha superato la soglia di
-            // slittamento resta un tocco; superata la soglia questo rilevatore
-            // consuma il movimento e il tocco del figlio si annulla. Scritti
-            // tutti e due qui, o tutti e due li', uno dei due avrebbe dovuto
-            // indovinare le intenzioni dell'altro.
-            //
-            // Il conto e' una divisione perche' la colonna **non ha spazi**:
-            // ogni bersaglio occupa esattamente [BERSAGLIO], quindi la sala e'
-            // l'altezza divisa per il passo. Se un giorno si aggiungesse una
-            // spaziatura, questa riga sarebbe la prima a mentire.
-            // La chiave porta anche [movimento]: il blocco di un
-            // `pointerInput` si ricorda com'era alla chiave, e senza di lei chi
-            // spegne le animazioni mentre l'app e' aperta continuerebbe a
-            // sentire i colpetti di un blocco scritto quando erano accese.
+            // Il trascinamento sta sul contenitore, i tocchi sui dischi:
+            // Compose li separa con la soglia di slittamento. La sala e'
+            // l'altezza divisa per [BERSAGLIO] (la colonna non ha spazi). La
+            // chiave porta anche [movimento], se no spegnere le animazioni ad
+            // app aperta lascerebbe i colpetti accesi.
             .pointerInput(sale.size, movimento) {
                 val passo = BERSAGLIO.toPx()
                 fun salaSotto(y: Float): SalaRoom =
@@ -1036,7 +890,7 @@ fun ColonnaScorciatoie(
         }
         Column(
             // Niente spazio fra le voci: lo fa il bersaglio, che e' piu' largo
-            // del disco. Con `spacedBy` **e** un bersaglio da 48 i sette non ci
+            // del disco. Con `spacedBy` e un bersaglio da 48 i sette non ci
             // starebbero in altezza su un telefono corto. Ed e' anche il
             // presupposto del conto qui sopra, che divide per il solo passo.
             verticalArrangement = Arrangement.spacedBy(0.dp),
@@ -1054,19 +908,9 @@ fun ColonnaScorciatoie(
                     animationSpec = tween(220),
                     label = "inchiostro",
                 )
-                // **Il bersaglio e' piu' grande del disco, e non erano la
-                // stessa cosa.** Prima lo erano: trentaquattro punti di disco,
-                // trentaquattro di area sensibile, sei di distanza fra uno e
-                // l'altro. Quaranta punti di passo, contro i quarantotto che
-                // l'accessibilita' chiede come minimo - e col pollice, tenendo
-                // il telefono con una mano sola, sull'orlo destro dello
-                // schermo. Il difetto e' arrivato da chi l'app la usa cosi':
-                // si sbagliava sala.
-                //
-                // Il disco cresce di quattro punti, il bersaglio di
-                // quattordici, e **cresce verso l'interno** dello schermo
-                // oltre che in altezza: il dito che arriva da destra trova
-                // l'area prima del bordo, non dopo.
+                // Il bersaglio e' piu' grande del disco e cresce verso
+                // l'interno dello schermo: col pollice sull'orlo destro si
+                // sbagliava sala.
                 val mia = colpita.value == sala
                 Box(
                     modifier = Modifier
@@ -1095,8 +939,8 @@ fun ColonnaScorciatoie(
                                 }
                             }
                         }
-                        // **Sette dischi senza nome erano sette dischi senza
-                        // nome anche per chi non li vede.** Le icone hanno la
+                        // Sette dischi senza nome erano sette dischi senza
+                        // nome anche per chi non li vede. Le icone hanno la
                         // descrizione nulla - giusto, sono decorazioni dentro
                         // un comando - ma il comando un nome non ce l'aveva, e
                         // TalkBack leggeva sette "pulsante" in fila. Il nome
@@ -1112,8 +956,8 @@ fun ColonnaScorciatoie(
                     Box(
                         modifier = Modifier
                             .size(DISCO)
-                            // **La forma si legge nel livello, non in
-                            // composizione.** La forma lunga di `graphicsLayer`
+                            // La forma si legge nel livello, non in
+                            // composizione. La forma lunga di `graphicsLayer`
                             // - quella col blocco - rilegge i suoi valori
                             // quando il livello si aggiorna, non quando la
                             // funzione ricompone: il rimbalzo scorre senza
@@ -1144,7 +988,7 @@ fun ColonnaScorciatoie(
                                 // uno quando la pagina e' questa, zero quando
                                 // e' una qualsiasi delle altre, e in mezzo
                                 // mentre il dito passa. Da qui in poi muove
-                                // **due** cose, la tinta e il raggio, e sono
+                                // due cose, la tinta e il raggio, e sono
                                 // lo stesso numero: se divergessero, il disco
                                 // finirebbe di crescere prima o dopo di quando
                                 // finisce di colorarsi, e si vedrebbe.
@@ -1165,18 +1009,12 @@ fun ColonnaScorciatoie(
             }
         }
 
-        // ── Il cartellino del trascinamento ──────────────────────────────────
+        // ── Il cartellino del trascinamento ────────────────────────────
         //
-        // Sta **fuori** dalla colonna, verso il centro dello schermo, e per
-        // questo e' l'ultimo composto: in un `Box` l'ultimo sta sopra, e un
-        // nome che passasse sotto i dischi sarebbe un nome illeggibile.
-        //
-        // Sborda dai confini del riquadro, che non ritaglia niente. Puo' farlo
-        // perche' alla sua sinistra c'e' il cielo, e il carosello si ferma
-        // quaranta punti prima del bordo destro (vedi la Shell): lo spazio in
-        // cui sborda e' vuoto per costruzione.
+        // Composto per ultimo, cosi' sta sopra i dischi. Sborda verso il
+        // cielo, che li' e' vuoto per costruzione (vedi la Shell).
         sottoIlDito.value?.let { sala ->
-            // **`matchParentSize` e non un figlio qualunque**, e senza questo
+            // `matchParentSize` e non un figlio qualunque, e senza questo
             // riquadro in mezzo il cartellino sposterebbe la colonna. Un `Box`
             // si misura sul figlio piu' largo: il nome di una sala e' largo il
             // triplo di un bersaglio, quindi comparendo allargherebbe il
@@ -1195,8 +1033,8 @@ fun ColonnaScorciatoie(
                         // settimana" starebbe come ci sta un piede in una
                         // scarpa di tre taglie in meno. `unbounded` lascia al
                         // cartellino la sua larghezza vera; l'allineamento a
-                        // destra e' cio' che lo fa sbordare **verso il centro
-                        // dello schermo** invece che oltre il bordo.
+                        // destra e' cio' che lo fa sbordare verso il centro
+                        // dello schermo invece che oltre il bordo.
                         .wrapContentWidth(align = Alignment.End, unbounded = true),
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
@@ -1205,7 +1043,7 @@ fun ColonnaScorciatoie(
                         style = SalaType.pill,
                         color = palette.ink,
                         maxLines = 1,
-                        // Fondo **solido** e non il pannello translucido: qui
+                        // Fondo solido e non il pannello translucido: qui
                         // sotto puo' passarci il sole, una collina o una nuvola
                         // bianca, e un cartellino che cambia leggibilita' a
                         // seconda di cosa gli scorre dietro non e' un
@@ -1225,17 +1063,8 @@ fun ColonnaScorciatoie(
 private val DISCO = 38.dp
 
 /**
- * Il raggio dei dischi delle **altre** sale.
- *
- * Tredici punti di raggio - ventisei di diametro - contro i trentotto della
- * sala corrente. **Il limite in basso lo detta il glifo, non il gusto**: le
- * icone sono larghe da sedici a venti punti e restano larghe uguale a
- * qualunque raggio, perche' sono il modo in cui una sala si riconosce. Sotto i
- * ventisei il disco smetterebbe di contenerle e diventerebbe un bollino con
- * un'icona addosso.
- *
- * Fra i due estremi si scorre con la frazione di pagina, quindi questo valore
- * non si vede mai da solo: e' la fila a riposo, quando il carosello e' posato.
+ * Il raggio dei dischi delle altre sale (26 punti di diametro, contro i 38
+ * della sala corrente): sotto, i glifi da 16-20 punti non ci starebbero.
  */
 private val RIPOSO = 13.dp
 
@@ -1252,7 +1081,7 @@ private val BERSAGLIO = 48.dp
 /**
  * Le sette icone della colonna, una famiglia sola: stesso tratto, stessa taglia.
  *
- * **Tutte disegnate qui, a tratto**, sul modello delle icone di sezione di
+ * Tutte disegnate qui, a tratto, sul modello delle icone di sezione di
  * Google Meteo - linee di due unita' su ventiquattro, punte arrotondate - ma
  * nostre. Prima erano cinque sagome piene e due immagini (aria e vento) date a
  * parte: tre stili diversi in sette bottoni. Seguono l'inchiostro, come prima.
@@ -1437,10 +1266,10 @@ fun IntestazioneServizio(
 
 // ── Le schermate di servizio ────────────────────────────────────────────────
 //
-// **Un riquadro per argomento, non uno per comando.** Le impostazioni erano
+// Un riquadro per argomento, non uno per comando. Le impostazioni erano
 // quindici pastiglie tutte uguali, una sotto l'altra: il tema pesava quanto
 // "Vento forte", e l'unico modo di capire dove finiva un argomento e ne
-// cominciava un altro era leggerle tutte. Adesso l'etichetta sta **fuori** dal
+// cominciava un altro era leggerle tutte. Adesso l'etichetta sta fuori dal
 // riquadro, come il titolo di un paragrafo, e dentro le voci sono righe
 // separate da un filo: l'occhio trova prima il gruppo, poi la voce.
 
@@ -1449,7 +1278,7 @@ private val RaggioGruppo = 26.dp
 
 /**
  * Un gruppo di voci: titolo sopra, riquadro con le voci, e una nota sotto se
- * serve a dire **cosa non fa** il gruppo (gli avvisi calcolati non spengono le
+ * serve a dire cosa non fa il gruppo (gli avvisi calcolati non spengono le
  * allerte ufficiali, per esempio).
  */
 @Composable
@@ -1547,7 +1376,7 @@ fun VoceImpostazione(
 }
 
 /**
- * Una voce che si accende e si spegne: **tutta la riga** e' l'interruttore.
+ * Una voce che si accende e si spegne: tutta la riga e' l'interruttore.
  *
  * Prima si poteva toccare solo il binario, cinquanta punti per trenta in fondo
  * a destra, mentre la riga intera - che sembrava un bottone - non faceva
@@ -1579,7 +1408,7 @@ fun VoceInterruttore(
             Text(text = titolo, style = SalaType.rowTitle, color = palette.ink)
             if (!nota.isNullOrEmpty()) {
                 if (campanella) {
-                    // **La campanella sta dentro il testo**, come una lettera:
+                    // La campanella sta dentro il testo, come una lettera:
                     // va a capo con la nota invece di spingerla. Per TalkBack ha
                     // la sua descrizione, "Notifica" (`Campanella`).
                     Text(
@@ -1637,14 +1466,14 @@ fun FrecciaAvanti(palette: SalaPalette, testo: String? = null) {
 /**
  * L'interruttore: binario e pallino, nelle tinte del tema.
  *
- * **Solo disegno**: il tocco lo prende la riga che lo contiene
+ * Solo disegno: il tocco lo prende la riga che lo contiene
  * ([VoceInterruttore]). Il pallino scorre invece di saltare, cosi' si vede
  * che cosa e' cambiato; e' un'animazione che parte al tocco e finisce, non
  * una che resta accesa.
  */
 @Composable
 fun InterruttoreSala(acceso: Boolean, palette: SalaPalette, modifier: Modifier = Modifier, premuto: Boolean = false) {
-    // **L'interruttore di Material 3 Expressive**, nei colori della sala: da
+    // L'interruttore di Material 3 Expressive, nei colori della sala: da
     // spento il pallino e' piccolo e il binario ha solo il bordo; acceso il
     // pallino cresce e porta la spunta; sotto il dito si gonfia ancora. Le
     // misure corrono sulla molla dello schema Expressive (`MeteoTheme`).
@@ -1732,7 +1561,7 @@ fun <T> SceltaSegmentata(
     onScegli: (T) -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    // **Un gruppo di bottoni collegati, alla maniera di Material 3 Expressive.**
+    // Un gruppo di bottoni collegati, alla maniera di Material 3 Expressive.
     // Era un binario unico con un cursore che scivolava; adesso ogni voce e'
     // un bottone suo, staccato dagli altri da un filo d'aria. Gli angoli
     // esterni del gruppo sono tondi, quelli interni appena smussati; la voce

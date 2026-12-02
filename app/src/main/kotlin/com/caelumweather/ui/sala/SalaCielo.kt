@@ -44,23 +44,13 @@ import kotlin.math.sin
 
 /**
  * Il cielo di Caelum: sfumatura, arco del sole, nuvole, colline, cio' che cade.
+ * Sta dietro tutte e sette le sale, una volta sola: scorrendo il carosello il
+ * cielo resta, e i pannelli gli passano davanti.
  *
- * **Sta dietro tutte e sette le sale, una volta sola.** Nella versione
- * precedente ogni sala si disegnava il proprio fondo, perche' quel fondo era
- * una carta e una carta e' della pagina che la usa. Qui il fondo e' il tempo:
- * scorrendo il carosello il cielo non deve ricominciare, deve **restare**,
- * mentre i pannelli gli passano davanti. Per questo il disegno e' salito nella
- * Shell e le sale sono diventate pannelli trasparenti.
- *
- * Tutto e' misurato nel sistema del prototipo, 411 x 914 - che sono anche i
- * punti Android di un telefono di riferimento. Le **posizioni** si riscalano
- * sui due assi separatamente, cosi' la scena occupa lo schermo qualunque sia
- * la proporzione; i **diametri** seguono la sola larghezza, perche' un disco
- * riscalato su due assi diversi non e' piu' un disco.
- *
- * Niente qui dentro ramifica sul tempo che fa: arriva [Scena], sette numeri fra
- * 0 e 1 gia' passati per le loro molle, e ogni "se piove" e' una mescola. E'
- * la stessa regola della scultura che questo file sostituisce.
+ * Misure nel sistema del prototipo, 411 x 914. Le posizioni si riscalano sui
+ * due assi, i diametri sulla sola larghezza (un disco resta un disco).
+ * Niente ramifica sul tempo che fa: arriva [Scena], numeri fra 0 e 1 gia'
+ * smorzati, e ogni "se piove" e' una mescola.
  */
 @Composable
 fun SalaCielo(
@@ -75,14 +65,8 @@ fun SalaCielo(
     tempo: () -> Float,
     modifier: Modifier = Modifier,
     /**
-     * Quanto scendere per stare sotto la barra di stato.
-     *
-     * La sfumatura e le colline no - quelle vanno da bordo a bordo e si
-     * appoggiano al fondo - ma **l'arco, il sole, la luna e le nuvole si'**: il
-     * prototipo li misura dentro la cornice dell'app, che li' comincia a zero e
-     * su un telefono vero comincia sotto la barra di stato. Senza questo la
-     * luna esce dietro la pastiglia degli avvisi, che e' esattamente dove il
-     * disegno **non** la mette.
+     * Quanto scendere per stare sotto la barra di stato: vale per arco, sole,
+     * luna e nuvole, non per la sfumatura e le colline che vanno da bordo a bordo.
      */
     insetAlto: Dp = 0.dp,
     /**
@@ -111,7 +95,7 @@ fun SalaCielo(
 ) {
     // ── Cio' che il cielo si tiene per se' ───────────────────────────────────
     //
-    // Tocchi, fiammata e inclinazione vivono **qui** e non nella Shell: sono
+    // Tocchi, fiammata e inclinazione vivono qui e non nella Shell: sono
     // cose del cielo, nessun'altra schermata le usa, e tenerle qui vuol dire
     // che la Shell non sa nemmeno che esistano.
     val onde = remember { mutableStateListOf<Increspatura>() }
@@ -122,14 +106,14 @@ fun SalaCielo(
     // fascio: sette `Path` nuovi a fotogramma per sette triangoli sono spreco.
     val fascio = remember { Path() }
 
-    // **La sfumatura verticale risolve le sue coordinate al disegno**, quindi
+    // La sfumatura verticale risolve le sue coordinate al disegno, quindi
     // una sola per terna di fermate basta a qualunque taglia - e con lei si
     // riusa anche lo shader che ci sta dietro. Mentre il cielo si muove le
     // fermate cambiano a ogni fotogramma e questo non guadagna niente: serve a
-    // cielo **fermo**, che e' come sta quasi sempre.
+    // cielo fermo, che e' come sta quasi sempre.
     val fondo = remember(stops) { cieloBrush(stops) }
     val fiamma = remember { Animatable(0f) }
-    // **Toccare cio' che cade**: schizzi di pioggia, soffio sulla neve, rimbalzi
+    // Toccare cio' che cade: schizzi di pioggia, soffio sulla neve, rimbalzi
     // di grandine (vedi `Tocco`). Lo scroscio e' la pioggia che per un momento
     // si infittisce, come quando si da' un colpo a una grondaia.
     val tocchi = remember { mutableStateListOf<Tocco>() }
@@ -147,7 +131,7 @@ fun SalaCielo(
     val pressioneLunga by androidx.compose.runtime.rememberUpdatedState(onPressioneLunga)
     val ascoltaPressione = onPressioneLunga != null
 
-    // **Da -1 a 1 su ogni asse**, gia' smorzato e con la linea di base che
+    // Da -1 a 1 su ogni asse, gia' smorzato e con la linea di base che
     // insegue la posa: restituisce al centro se si resta fermi, quindi non
     // deriva. Era in `ui/motion/` e non lo chiamava piu' nessuno da quando il
     // mappamondo del benvenuto e' uscito.
@@ -211,7 +195,7 @@ fun SalaCielo(
                     varchi.removeAll { ora - it.nato > DURATA_VARCO }
                     if (varchi.size < 4) varchi.add(VarcoNebbia(punto, ora))
                 } else {
-                    // **Si potano le spente prima di aggiungere.** Una lista che
+                    // Si potano le spente prima di aggiungere. Una lista che
                     // cresce a ogni tocco e non cala e' una perdita lenta: il
                     // disegno le salterebbe comunque, ma resterebbero in memoria
                     // per tutta la vita della schermata.
@@ -229,7 +213,7 @@ fun SalaCielo(
         drawRect(brush = fondo)
 
         // Le stelle non si spengono con le nuvole: ci passano sotto. Il velo
-        // **cala** con la copertura invece di azzerarsi, perche' da sotto una
+        // cala con la copertura invece di azzerarsi, perche' da sotto una
         // notte coperta qualcuna si vede lo stesso.
         //
         // Le piu' lontane si spostano pochissimo: sono il fondo del cielo.
@@ -299,7 +283,7 @@ fun SalaCielo(
             nuvole(sx, sy, dy, palette, scena, sky, t)
         }
 
-        // I riflessi stanno **sopra** le nuvole e non si traslano col loro
+        // I riflessi stanno sopra le nuvole e non si traslano col loro
         // piano: sono nell'obiettivo, non nel cielo. Partono dal sole spostato
         // quanto il suo piano, e inclinando il telefono scivolano dalla parte
         // opposta, come fanno in una fotografia.
@@ -358,29 +342,19 @@ private const val ARCO_R = 170f
  * si ridispone a ogni ricomposizione non e' un cielo, e' rumore.
  */
 private fun rnd(i: Int): Float {
-    // **In doppia precisione, e non e' un dettaglio.** `fract(sin(x) * 43758.5)`
+    // In doppia precisione, e non e' un dettaglio. `fract(sin(x) * 43758.5)`
     // e' l'inganno piu' sensibile alla precisione che ci sia: con i `Float` il
     // risultato non somiglia nemmeno da lontano a quello del prototipo, e le
     // nuvole finiscono dove nessuno le ha viste. Il disordine deve essere lo
-    // **stesso** che il disegno mostrava, non un disordine qualsiasi.
+    // stesso che il disegno mostrava, non un disordine qualsiasi.
     val x = sin(i * 127.1 + 311.7) * 43758.5453
     return (x - floor(x)).toFloat()
 }
 
 /**
- * La strada del sole, ricostruita solo quando cambia la taglia dello schermo.
- *
- * Il tracciato e' un `Path` di quarantanove punti e la tratteggiatura un
- * `PathEffect` con dentro un `FloatArray`: si rifacevano **a ogni fotogramma**,
- * cioe' sessanta volte al secondo, per ottenere sempre la stessa curva. Non
- * dipendono dal tempo - solo dalla larghezza, dall'altezza e da quanto si
- * scende sotto la barra di stato.
- *
- * **Non e' una costante di file**, ed e' il motivo per cui questa classe
- * esiste invece di due `val` in cima: la tratteggiatura scala con la
- * larghezza, quindi girando lo schermo il tratto cambierebbe lunghezza senza
- * che nessuno lo ricalcolasse. Qui la taglia e' la chiave, come in un
- * `remember`.
+ * La strada del sole (`Path` e tratteggiatura), ricostruita solo quando cambia
+ * la taglia dello schermo invece che a ogni fotogramma. Non e' una costante:
+ * la tratteggiatura scala con la larghezza.
  */
 private class StradaDelSole {
 
@@ -423,22 +397,13 @@ private val BandeArcobaleno = listOf(
 )
 
 /**
- * L'arcobaleno: piove, e il sole c'e'.
- *
- * **Compare da solo quando i tre numeri lo permettono, e non ha un
- * interruttore**: sole sopra l'orizzonte, qualcosa che cade, e un cielo non
- * del tutto chiuso. Sotto la pioggia la copertura ha un pavimento a 0,80
- * (`coperturaMinima`); l'arco e' pieno li' e si spegne salendo a 0,94 - cioe'
- * si vede con i rovesci a cielo rotto, non sotto un fronte. Niente con la neve
- * e niente col temporale, dove il cielo e' plumbeo per davvero.
- *
- * Sta **dalla parte opposta al sole**, com'e' fuori, col centro dietro le
- * colline: se ne vede il tratto che esce dall'orizzonte. E' tenue apposta - un
- * arcobaleno acceso su questo cielo dipinto sarebbe un adesivo.
+ * L'arcobaleno: compare da solo con sole sopra l'orizzonte, qualcosa che cade
+ * e un cielo non del tutto chiuso (pieno a copertura 0,80, spento a 0,94).
+ * Mai con neve o temporale. Dalla parte opposta al sole, tenue.
  */
 private fun DrawScope.arcobaleno(sx: Float, sy: Float, sky: SkyState, scena: Scena, dopoPioggia: Float = 0f) {
     val aperto = 1f - ((scena.copertura - 0.80f) / 0.14f).coerceIn(0f, 1f)
-    // **Anche dopo il rovescio**, non solo durante: nell'ora in cui ha appena
+    // Anche dopo il rovescio, non solo durante: nell'ora in cui ha appena
     // smesso l'aria e' ancora piena di gocce, ed e' li' che l'arcobaleno si vede
     // meglio. Vale meno di una pioggia in corso e sfuma l'ora dopo.
     val bagnatoODopo = maxOf(scena.bagnato, dopoPioggia * 0.85f)
@@ -510,23 +475,15 @@ private val AloniSole = listOf(
 private val AloniLuna = listOf(3.4f to 0.16f, 2.0f to 0.24f)
 
 /**
- * Sotto questo il velo degli astri non scende, a nessun tempo.
- *
- * E' la riga che risponde a *"vorrei che il sole e la luna siano sempre
- * illuminati"*. Cinquantacinque per cento: abbastanza perche' il disco resti
- * una cosa riconoscibile dietro un fronte, abbastanza poco perche' non sembri
- * una lampada accesa su un cielo plumbeo.
- *
- * La curva ci arriva **esattamente a copertura piena** - `1 - 0,45` fa 0,55 -
- * cosi' non c'e' nessun gomito: il velo scende liscio da 1 a 0,55 e si ferma
- * dove la scala finisce, invece di sbattere contro il minimo a meta' strada.
+ * Sotto questo il velo su sole e luna non scende: il disco resta riconoscibile
+ * dietro un fronte. La curva `1 - 0,45 * copertura` ci arriva a copertura piena.
  */
 private const val VELO_MINIMO = 0.55f
 
 /**
  * Il sole e la luna, sullo stesso arco e con pesi complementari.
  *
- * **Il colore del sole segue l'altezza, e non e' un vezzo.** All'orizzonte e'
+ * Il colore del sole segue l'altezza, e non e' un vezzo. All'orizzonte e'
  * un arancione bruciato, allo zenit un giallo acceso, e in mezzo ci passa ora
  * per ora: e' cio' che fa la luce vera, ed e' la richiesta con cui questa
  * passata e' cominciata. Un `if (alba)` non saprebbe dirlo.
@@ -543,33 +500,14 @@ private fun DrawScope.soleEluna(
     /** Quanto resta della luna: vedi `lunaVelata` in [SalaCielo]. */
     lunaPresente: Float = 1f,
 ) {
-    // **Il cielo chiuso li vela, non li cancella.**
-    //
-    // Il coefficiente era 0,92, ed era il piu' severo dell'app: le stelle
-    // perdono al massimo il 72 per cento (`cieloStellato`, poco sopra), gli
-    // uccelli il 62, il pulviscolo il 55. Il disco finiva all'otto per cento
-    // sotto un cielo chiuso e al cinquantanove sotto un "nuvoloso" che fuori si
-    // guarda a occhio nudo: non un sole velato, un sole assente.
-    //
-    // Il commento che c'era - *dietro un fronte non si vede ne' l'uno ne'
-    // l'altra* - e' vero del **fronte**, dove la copertura sta sopra 0,9, e
-    // veniva applicato linearmente anche al poco nuvoloso.
-    //
-    // Adesso il velo arriva a [VELO_MINIMO] e li' si ferma: sotto un temporale
-    // il sole e' un chiarore dietro le nuvole, che e' quello che si vede
-    // davvero. **A coprirlo ci pensano le masse**, che gli passano davanti - si
-    // disegnano dopo di lui, e con alfa fino a 0,96.
-    //
-    // Il fattore della neve se n'e' andato: la neve chiude gia' il cielo per la
-    // sua strada - `coperturaMinima(NEVE)` vale 0,85, e la tavolozza `CieloNeve`
-    // ci mette il suo - e moltiplicarlo di nuovo qui era contarla due volte. Con
-    // quel fattore il disco sotto una nevicata scendeva al **quattro per
-    // cento**, il caso peggiore di tutta l'app.
+    // Il cielo chiuso vela sole e luna, non li cancella: il velo si ferma a
+    // [VELO_MINIMO], e a coprirli pensano le masse che si disegnano dopo. Niente
+    // fattore per la neve: `coperturaMinima(NEVE)` e `CieloNeve` la contano gia'.
     val velo = (1f - scena.copertura * 0.45f).coerceAtLeast(VELO_MINIMO)
 
     val posizione = arco(sky.journey, sx, sy, dy)
 
-    // **Disco e alone respirano sfasati.** All'unisono sembrerebbero un solo
+    // Disco e alone respirano sfasati. All'unisono sembrerebbero un solo
     // oggetto che cambia taglia; sfalsati sembrano luce che varia.
     val respiro = 1f + 0.06f * sin(tempo * 0.78f)
     val respiroAlone = 1f + 0.11f * sin(tempo * 0.53f + 1.2f)
@@ -606,7 +544,7 @@ private fun DrawScope.soleEluna(
 
         // ── La corona, che gira ───────────────────────────────────────────
         //
-        // **E' questa a dare il movimento che mancava.** Il respiro da solo e'
+        // E' questa a dare il movimento che mancava. Il respiro da solo e'
         // una pulsazione: si nota dopo un minuto e poi non piu'. Un giro lento
         // - novanta secondi per tornare al punto di partenza - non si guarda
         // mai partire e non finisce mai, che e' come si comporta il sole.
@@ -677,17 +615,12 @@ private fun DrawScope.soleEluna(
     }
 }
 
-// ─────────────────────────────────────────────────────────────────────────────
+// ────────────────────────────────────────────
 // La luce del giorno
-// ─────────────────────────────────────────────────────────────────────────────
+// ────────────────────────────────────────────
 //
-// **La notte era piu' bella del giorno, e aveva ragione chi l'ha detto.** Di
-// notte il cielo ha centosessanta stelle che tremolano, le cadenti, la luna col
-// suo bagliore e le sue scintille; di giorno aveva una sfumatura, il sole e due
-// uccelli. Quello che segue da' al giorno la stessa ricchezza, con segni del
-// giorno: la luce che attraversa l'aria, i riflessi che il sole lascia
-// nell'obiettivo. Tutti si spengono con le nuvole e con la pioggia - un fascio
-// di luce sotto un cielo chiuso sarebbe il disegno che smentisce il dato.
+// Fasci di luce e riflessi dell'obiettivo, per dare al giorno la ricchezza
+// della notte. Si spengono con le nuvole e con la pioggia.
 
 /** Quanti fasci di luce partono dal sole. Dispari, e sfalsati: sette raggi
  *  regolari si leggono come una ruota, non come luce. */
@@ -711,7 +644,7 @@ private val PassateFascio = listOf(1f to 0.45f, 0.42f to 1f)
  * I fasci di luce: raggi larghi e tenui che partono dal sole e attraversano il
  * cielo, girando piano all'opposto della corona.
  *
- * **Piu' forti e piu' dorati col sole basso**, che e' quando si vedono davvero:
+ * Piu' forti e piu' dorati col sole basso, che e' quando si vedono davvero:
  * a mezzogiorno la luce e' ovunque e un fascio si distingue appena, all'alba e
  * al tramonto il cielo si riga. Toccando il sole si accendono insieme alla
  * fiammata.
@@ -781,7 +714,7 @@ private class Riflesso(
 /**
  * I riflessi, in tinte pastello e a opacita' bassa.
  *
- * **Non sono un alone neon**, e non devono diventarlo: sono la traccia che il
+ * Non sono un alone neon, e non devono diventarlo: sono la traccia che il
  * sole lascia nel vetro di una macchina fotografica, e bastano pochi punti di
  * colore per dire "controluce". Un anello solo fra i dischi: tutti anelli si
  * leggerebbero come un bersaglio.
@@ -795,14 +728,9 @@ private val Riflessi = listOf(
 )
 
 /**
- * I riflessi dell'obiettivo, lungo la linea che va dal sole verso il centro del
- * cielo.
- *
- * Il punto d'arrivo e' il centro del **cielo** e non dello schermo: il centro
- * dello schermo sta dietro al numero dei gradi, e un disco colorato dietro una
- * cifra e' sporco, non luce. Quando il sole ci passa sopra la linea si accorcia
- * a niente, e i riflessi svaniscono invece di ammucchiarsi - come in un
- * obiettivo puntato dritto sul sole.
+ * I riflessi dell'obiettivo, dal sole verso il centro del cielo (non dello
+ * schermo, dove starebbero dietro i gradi). Col sole al centro la linea si
+ * accorcia a niente e i riflessi svaniscono.
  */
 private fun DrawScope.riflessi(sole: Offset, r: Float, dy: Float, scena: Scena, tempo: Float) {
     val sereno = (1f - scena.copertura).coerceIn(0f, 1f)
@@ -845,21 +773,15 @@ private fun DrawScope.riflessi(sole: Offset, r: Float, dy: Float, scena: Scena, 
 }
 
 /**
- * La luna: corpo pieno coi suoi mari, e sopra la sola parte illuminata.
- *
- * **La fase e' quella vera del giorno mostrato**, non un disegno fisso: il
- * prototipo aveva una gibbosa al settantaquattro per cento scritta a mano, e
- * una luna che non corrisponde a quella in cielo e' un'affermazione falsa detta
- * con disinvoltura. La costruzione della sagoma e' la stessa di Sala IV e di
- * `Bodies.kt`: semicerchio dal lato illuminato piu' la mediana, che rientra
- * quando e' falce e sporge quando e' gibbosa.
+ * La luna: corpo pieno coi suoi mari, e sopra la sola parte illuminata, con la
+ * fase vera del giorno mostrato. Stessa sagoma di Sala IV e di `Bodies.kt`.
  */
 private fun DrawScope.luna(centro: Offset, r: Float, fase: Float, alpha: Float, tempo: Float) {
     // Il disco e' lo stesso del widget e dell'iconetta di Sala IV: vedi
     // `discoLunare`. Qui si aggiungono solo le scintille.
     discoLunare(centro, r, fase, alpha)
 
-    // **Tre scintille che le girano attorno**, lente e sfasate. Non e'
+    // Tre scintille che le girano attorno, lente e sfasate. Non e'
     // astronomia: e' il segno con cui si disegna "brilla" da sempre, e a questa
     // taglia fa piu' la luna di quanto farebbe un altro alone.
     for (k in 0 until 3) {
@@ -869,7 +791,7 @@ private fun DrawScope.luna(centro: Offset, r: Float, fase: Float, alpha: Float, 
         val pulsa = (0.35f + 0.65f * sin(tempo * 1.3f + k * 2.1f)).coerceIn(0f, 1f)
         val punta = r * 0.16f * pulsa
         if (punta <= 0.4f) continue
-        // **Srotolate, e non una lista di due come le altre.** La mezza
+        // Srotolate, e non una lista di due come le altre. La mezza
         // lunghezza dipende dal palpito, cioe' dal fotogramma: una costante di
         // file non potrebbe tenerla, e una lista qui dentro sarebbe tre liste e
         // sei `Offset` nuovi per ogni fotogramma di luna. L'ordine e' quello di
@@ -896,7 +818,7 @@ private fun DrawScope.luna(centro: Offset, r: Float, fase: Float, alpha: Float, 
 /**
  * Un'increspatura nata da un dito sul cielo.
  *
- * Porta **quando** e' nata e non quanto e' vecchia: l'eta' si ricava
+ * Porta quando e' nata e non quanto e' vecchia: l'eta' si ricava
  * dall'orologio della scena al momento del disegno, cosi' non c'e' un secondo
  * contatore da tenere in fase col primo - e' la stessa ragione per cui le
  * gocce e le vibrazioni condividono `Corsie`.
@@ -946,19 +868,10 @@ private fun DrawScope.disegnaIncrespature(
 }
 
 /**
- * Quante masse di nuvola ci sono, e dove.
- *
- * **Tre piani, non uno.** Erano cinque masse della stessa forma alla stessa
- * distanza: nei giorni coperti diventavano tre grandi sagome grigie piatte che
- * coprivano un terzo dello schermo, la parte piu' bella dell'app ridotta alla
- * piu' povera (scatti del 15 novembre). Adesso ogni massa ha un [piano]:
- * 0 lontano (piu' piccola, piu' alta, piu' tenue e piu' lenta), 1 di mezzo,
- * 2 vicino (piu' grande, un filo piu' scura e piu' veloce). Le prime cinque
- * sono quelle di sempre; le tre in piu' sono velature lontane che entrano solo
- * col cielo chiuso, perche' la presenza sale con l'indice.
- *
- * E ogni sagoma e' sua: i tre gonfiori cambiano misura e posto da una massa
- * all'altra ([gonfi]), invece di ripetere lo stesso profilo cinque volte.
+ * Quante masse di nuvola ci sono, e dove, su tre [piano]: 0 lontano (piccola,
+ * alta, tenue, lenta), 1 di mezzo, 2 vicino (grande, piu' scura, veloce). Le
+ * tre velature lontane entrano solo col cielo chiuso. Ogni sagoma ha i suoi
+ * gonfiori ([gonfi]).
  */
 private data class Nuvola(
     val x: Float,
@@ -1009,27 +922,16 @@ private val Nuvole: List<Nuvola> = List(8) { i ->
 private val NuvoleDalFondo = Nuvole.withIndex().sortedBy { it.value.piano }
 
 /**
- * Quanto scorre una nuvola in un secondo, col cielo aperto, in punti del
- * disegno di riferimento.
- *
- * **Tre decimi di punto al secondo e' lentissimo, ed e' il punto.** Una nuvola
- * attraversa lo schermo in una ventina di minuti: nessuno la vede muoversi, e
- * chi torna sull'app dopo mezz'ora la trova altrove. E' il modo in cui un
- * disegno dice *non c'e' vento* senza scriverlo - e, al contrario di una
- * scritta, non puo' contraddire i dati perche' non afferma niente di preciso.
- *
- * Prima era un'**oscillazione**: trenta punti avanti e indietro con un periodo
- * di venti-quaranta secondi, cioe' fino a nove punti al secondo nel mezzo della
- * corsa. Trenta volte questa. Il cielo sereno respirava come un fondale di
- * teatro, e una nuvola che torna sempre al punto di partenza non e' una nuvola
- * che si sposta: e' una nuvola appesa.
+ * Quanto scorre una nuvola in un secondo a cielo aperto, in punti del disegno
+ * di riferimento: una ventina di minuti per attraversare lo schermo. Nessuno la
+ * vede muoversi, chi torna dopo mezz'ora la trova altrove.
  */
 private const val DERIVA_SERENO = 0.3f
 
 /**
  * Quanto va piu' veloce quando il cielo si chiude.
  *
- * Un fronte **si muove**, e muoverlo alla velocita' di un cumulo di bel tempo
+ * Un fronte si muove, e muoverlo alla velocita' di un cumulo di bel tempo
  * lo farebbe sembrare lo stesso cielo con un colore diverso. Sei volte tanto
  * resta comunque lento - meno di due punti al secondo - ma la differenza fra i
  * due si legge senza doverla cercare.
@@ -1037,17 +939,9 @@ private const val DERIVA_SERENO = 0.3f
 private const val DERIVA_FRONTE = 6f
 
 /**
- * Le nuvole, rifatte da zero: corpo a pillola con fondo piatto, tre gonfiori
- * sovrapposti, un tocco di luce in alto e un'ombra sotto. Niente sfocatura -
- * bordi netti e morbidi.
- *
- * **Come compare una massa senza schioccare.** Nessuna delle due risposte ovvie
- * basta da sola: con la sola opacita' compare un fantasma **a grandezza piena**
- * al cinque per cento, che l'occhio legge come un errore di resa e non come una
- * cosa che arriva; con la sola scala compare un punto **pienamente opaco** che
- * si gonfia, cioe' uno schiocco con una rampa incollata davanti. Servono
- * entrambe, con l'alfa **al quadrato** perche' la massa resti tenue finche' e'
- * piccola.
+ * Le nuvole: corpo a pillola con fondo piatto, tre gonfiori, un tocco di luce
+ * in alto e un'ombra sotto, bordi netti. Una massa compare crescendo di scala
+ * e con l'alfa al quadrato, cosi' resta tenue finche' e' piccola.
  */
 private fun DrawScope.nuvole(
     sx: Float,
@@ -1088,21 +982,9 @@ private fun DrawScope.nuvole(
         val pianoPasso = when (n.piano) { 0 -> 0.5f; 2 -> 1.3f; else -> 1f }
         val ombra = lerp(SalaTokens.neutral900.copy(alpha = 0.07f), Color(0xFF121824).copy(alpha = 0.18f), palette.buio)
 
-        // **L'evaporazione delle ore calde.** Quando il sole e' alto sopra un
-        // cielo aperto, i cumuli di bel tempo si sfilacciano: non spariscono,
-        // si fanno piu' tenui e un po' piu' larghi. Qui l'opacita' scende
-        // dall'intero a quattro quinti e la massa si allarga del tre per
-        // cento.
-        //
-        // **Non e' agganciata all'orologio ma all'altezza del sole**, e la
-        // differenza conta: "le due del pomeriggio" e' il picco d'insolazione a
-        // luglio in pianura padana e non lo e' a dicembre, ne' a Nairobi, ne'
-        // a Bergen - e questa app apre tutte e tre. L'altezza del sole il picco
-        // ce l'ha per costruzione, dove e quando che sia, e d'inverno non lo
-        // raggiunge mai: il cielo non evapora, che e' esattamente giusto.
-        //
-        // Solo a cielo aperto: sotto un fronte non evapora niente, e vederlo
-        // schiarire a mezzogiorno sarebbe il disegno che smentisce il dato.
+        // L'evaporazione delle ore calde: col sole alto e il cielo aperto i
+        // cumuli si fanno piu' tenui e un po' piu' larghi. Legata all'altezza
+        // del sole e non all'orologio, cosi' vale a ogni latitudine e stagione.
         val evaporazione = SunClock.smoothstep(0.62f, 0.88f, sky.altitude) *
             (1f - scena.copertura).coerceIn(0f, 1f)
 
@@ -1113,14 +995,14 @@ private fun DrawScope.nuvole(
             pianoAlfa
         val w = n.w * sx * scala
         val h = w * 0.46f
-        // **La deriva scorre, e non torna indietro.** La velocita' e' quella
+        // La deriva scorre, e non torna indietro. La velocita' e' quella
         // del cielo aperto finche' il cielo e' aperto, e sale col fronte; il
         // resto lo fa il tempo, che va avanti e basta.
         //
         // Il `mod` riporta dentro chi esce a destra: senza, dopo un'ora di app
         // aperta le cinque masse sarebbero tutte fuori schermo e il cielo
         // sarebbe vuoto. La corsa e' larga quanto lo schermo piu' la nuvola
-        // piu' larga, cosi' rientra da sinistra **dopo** essere sparita del
+        // piu' larga, cosi' rientra da sinistra dopo essere sparita del
         // tutto, e non a meta'.
         val velocita = lerp(DERIVA_SERENO, DERIVA_FRONTE, scena.copertura) * n.passo * pianoPasso
         val corsa = RIF_L + 260f
@@ -1129,7 +1011,7 @@ private fun DrawScope.nuvole(
         // Il fondo della nuvola, da cui tutti i pezzi si misurano verso l'alto.
         val fondo = n.y * sy + h + dy
 
-        // **Una forma sola, non quattro pezzi.** Corpo e gonfiori erano
+        // Una forma sola, non quattro pezzi. Corpo e gonfiori erano
         // disegnati uno per uno, ciascuno con la sua trasparenza: dove si
         // sovrapponevano l'alfa si sommava, e ogni nuvola mostrava i contorni
         // dei suoi cerchi. In mezzo c'era il "tocco di luce", un disco piu'
@@ -1215,44 +1097,17 @@ private fun DrawScope.colline(sx: Float, sy: Float, palette: SalaPalette, piega:
 }
 
 /**
- * Pioggia, grandine e neve: **non si mescolano, si sovrappongono.**
+ * Pioggia, grandine e neve: non si mescolano, si sovrappongono (cosi' viene il
+ * nevischio). Le corsie sono quelle di [Corsie], le stesse delle vibrazioni,
+ * per restare in fase con cio' che si sente in mano.
  *
- * Sono tre segni genuinamente diversi, e interpolare fra un tratto e un fiocco
- * non da' niente. Due cadute che condividono corsie e orologio e sfumano l'una
- * nell'altra sono esattamente com'e' fatto il nevischio, e non costano una riga
- * di geometria nuova.
- *
- * Le corsie sono quelle di [Corsie], **le stesse che decidono le vibrazioni**:
- * un contatore suo andrebbe in fase per un po' e poi scivolerebbe, e una
- * vibrazione fuori tempo rispetto a cio' che si vede e' peggio di nessuna
- * vibrazione.
- *
- * ## Perche' "non pioveva" pur piovendo
- *
- * Il difetto e' arrivato da chi l'app la usa: *l'animazione della pioggia non
- * succede quando dovrebbe*. Succedeva. Solo che era invisibile, per due
- * ragioni che si sommavano:
- *
- * - **erano quattordici segni in tutto**, uno per corsia, e la scheda ne copre
- *   la meta' bassa: sette tratti su uno schermo intero non sono una pioggia,
- *   sono graffi. Adesso ogni corsia porta una fila di gocce ([Corsie.ripetizioni])
- *   e i segni visibili diventano quattro volte tanti, senza toccare il battito
- *   che si sente in mano.
- * - **erano dipinti con `acqua`**, un azzurro medio tarato sul cielo di
- *   giorno. Di notte il cielo sta fra `#0D1420` e `#2B2F3D`: quell'azzurro ci
- *   finisce dentro, e il contrasto contro il fondo scendeva sotto il due a uno.
- *   Adesso la tinta **schiarisce col buio** fino al bianco ghiaccio, che e' poi
- *   cio' che si vede davvero guardando la pioggia di notte - non l'acqua, la
- *   luce che ci rimbalza sopra.
- *
- * La fioritura sulla riga di caduta, che era il terzo pezzo, non torna: il
- * pannello arriva a meta' schermo e la riga dove le gocce toccherebbero sta
- * sotto di lui. Una cosa dipinta dove nessuno la vede e' peggio di una cosa
- * che manca, perche' costa e non si nota se si rompe.
+ * Ogni corsia porta una fila di gocce ([Corsie.ripetizioni]), e la tinta
+ * schiarisce col buio fino al bianco ghiaccio: con un segno per corsia e
+ * l'azzurro di giorno la pioggia di notte non si vedeva.
  */
 internal fun DrawScope.cioCheCade(scena: Scena, tempo: Float, tocchi: List<Tocco>, scroscio: Float) {
     if (scena.bagnato <= 0.01f) return
-    // Lo scroscio infittisce **solo la pioggia**: neve e grandine non si
+    // Lo scroscio infittisce solo la pioggia: neve e grandine non si
     // addensano a un colpo di dito, e non devono sembrare pioggia.
     val soloPioggia = (1f - scena.neve) * (1f - scena.ghiaccio)
     val bagnato = (scena.bagnato + 0.55f * scroscio * soloPioggia).coerceAtMost(1f)
@@ -1299,7 +1154,7 @@ internal fun DrawScope.cioCheCade(scena: Scena, tempo: Float, tocchi: List<Tocco
         }
     }
 
-    // **La tinta della pioggia schiarisce col buio e col fronte.** Di giorno e'
+    // La tinta della pioggia schiarisce col buio e col fronte. Di giorno e'
     // l'azzurro d'acqua di sempre; di notte, o sotto un cielo chiuso, tende al
     // bianco ghiaccio - che e' l'unico modo in cui una goccia si vede su un
     // fondo che e' gia' quasi nero.
@@ -1340,7 +1195,7 @@ internal fun DrawScope.cioCheCade(scena: Scena, tempo: Float, tocchi: List<Tocco
     perOgniGoccia(Caduta.GRANDINE, grandine) { x, y, prof, quota, _ ->
         val r = size.width * (0.0062f + 0.0078f * prof)
         val a = (quota * grandine * (0.55f + 0.45f * prof)).coerceIn(0f, 1f)
-        // **La scia corta, che prima non c'era.** Un chicco cade a novanta
+        // La scia corta, che prima non c'era. Un chicco cade a novanta
         // chilometri l'ora: fermo e tondo si legge come una pallina, non come
         // grandine. Basta un tratto di due diametri dietro di lui.
         drawLine(
@@ -1369,7 +1224,7 @@ internal fun DrawScope.cioCheCade(scena: Scena, tempo: Float, tocchi: List<Tocco
         val r = size.width * (0.0042f + 0.0072f * prof)
         val a = (quota * neve * (0.42f + 0.58f * prof)).coerceIn(0f, 1f)
         val libero = Offset(x + deriva, y)
-        // **Il soffio**: un tocco spinge i fiocchi vicini lontano dal dito e li
+        // Il soffio: un tocco spinge i fiocchi vicini lontano dal dito e li
         // fa girare un poco, poi la spinta svanisce e tornano a cadere.
         var spinta = Offset.Zero
         for (t in tocchi) {
@@ -1495,31 +1350,10 @@ internal const val DURATA_TOCCO = 1.6f
 private val LuceLampo = Color(0xFFE8F1FF)
 
 /**
- * Il fulmine: il cielo che si accende, l'alone, e **la saetta**.
- *
- * ### Cosa c'era prima
- *
- * Un alone tondo in alto a destra, sempre nello stesso punto, acceso da due
- * rampe lineari. Faceva il suo mestiere - dire "temporale" con la coda
- * dell'occhio - ma di un fulmine non aveva niente: nessun canale, nessuna
- * biforcazione, nessuno sfarfallio, e un centro fisso che dopo il secondo giro
- * si legge come una macchia dello schermo.
- *
- * ### Cosa c'e' adesso, in tre strati
- *
- * 1. **Il cielo intero si accende.** Un velo su tutta la tela, colline
- *    comprese: un fulmine illumina il paesaggio, non solo la nuvola che lo fa.
- * 2. **L'alone** attorno al punto da cui il canale scende, largo quanto lo
- *    schermo, che tiene insieme il velo e la saetta.
- * 3. **La saetta**, disegnata in quattro passate - alone largo e tenue,
- *    poi via via piu' stretto e piu' opaco, fino al nucleo bianco. E' cosi'
- *    che si dipinge una cosa che **emette** luce invece di rifletterla: il
- *    bianco puro al centro, il colore attorno.
- *
- * Il canale cambia a ogni colpo ([indiceLampo]) e resta lo stesso dentro un
- * colpo: le riprese di un fulmine riaccendono il canale gia' aperto, e vederne
- * uno nuovo a ogni sfarfallio sarebbe la cosa sbagliata detta due volte in
- * mezzo secondo.
+ * Il fulmine, in tre strati: il cielo intero che si accende (colline comprese),
+ * l'alone attorno al punto da cui scende il canale, e la saetta in quattro
+ * passate fino al nucleo bianco. Il canale cambia a ogni colpo ([indiceLampo])
+ * e resta lo stesso dentro un colpo.
  */
 private fun DrawScope.fulmine(tempo: Float, tempesta: Float) {
     if (tempesta <= 0.01f) return
@@ -1530,10 +1364,10 @@ private fun DrawScope.fulmine(tempo: Float, tempesta: Float) {
 
     // 1. Il velo su tutto.
     //
-    // **Ed e' meno forte di quanto verrebbe da fare.** Il riverbero di prima
+    // Ed e' meno forte di quanto verrebbe da fare. Il riverbero di prima
     // arrivava al novantacinque per cento di bianco: sullo scatto del temporale
     // la schermata era una macchia chiara in cui non si distingueva piu' ne'
-    // una nuvola ne' un chicco di grandine. Un fulmine vero **stacca** il
+    // una nuvola ne' un chicco di grandine. Un fulmine vero stacca il
     // paesaggio in controluce, non lo cancella: qui il velo schiarisce, e a
     // bucare il cielo ci pensa la saetta, che e' stretta e puo' permettersi il
     // bianco pieno.
@@ -1570,7 +1404,7 @@ private val NodiRamo = intArrayOf(4, 7)
 /**
  * Il canale, e i due rami che se ne staccano.
  *
- * I nodi sono dodici e lo zigzag e' laterale: un fulmine scende **dritto** e
+ * I nodi sono dodici e lo zigzag e' laterale: un fulmine scende dritto e
  * sbanda, non serpeggia. La deriva cresce col quadrato della discesa, cosi' la
  * parte alta e' quasi verticale e quella bassa si apre - che e' come si vedono.
  */
@@ -1608,7 +1442,7 @@ private fun DrawScope.saetta(n: Int, forza: Float, xAlto: Float) {
  * Le quattro passate che fanno una cosa che emette luce: larghezza e opacita'.
  *
  * Costante di file e non una lista dentro il disegno: era quattro coppie
- * nuove per ogni ramo di ogni saetta, **due volte per ciclo di lampo**.
+ * nuove per ogni ramo di ogni saetta, due volte per ciclo di lampo.
  */
 private val PassateLampo = listOf(
     0.070f to 0.13f,
