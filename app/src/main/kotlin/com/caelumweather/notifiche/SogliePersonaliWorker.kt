@@ -19,8 +19,7 @@ import com.caelumweather.MainActivity
 import com.caelumweather.R
 import com.caelumweather.data.HourForecast
 import com.caelumweather.data.Place
-import com.caelumweather.data.ScortaPrevisioni
-import com.caelumweather.data.WeatherRepository
+import com.caelumweather.data.PrevisioneCondivisa
 import com.caelumweather.data.key
 import com.caelumweather.lingua.tr
 import com.caelumweather.prefs.SalaWindUnit
@@ -78,13 +77,12 @@ class SogliePersonaliWorker(contesto: Context, parametri: WorkerParameters) : Co
         } else {
             emptyList()
         }
-        val (previsione, testo) = WeatherRepository(posto, modello).loadWithBody().getOrElse { return Result.retry() }
-        runCatching { ScortaPrevisioni.conserva(ScortaPrevisioni.file(contesto.noBackupFilesDir, posto, modello), testo) }
+        val (previsione, _) = PrevisioneCondivisa.carica(contesto.noBackupFilesDir, posto, modello).getOrElse { return ritentaSeServe(it) }
 
         val memoria = contesto.getSharedPreferences(MEMORIA, Context.MODE_PRIVATE)
         val scritture = memoria.edit()
         val daControllare = listOf(posto to previsione) + altre.mapNotNull { p ->
-            WeatherRepository(p, modello).load().getOrNull()?.let { p to it }
+            PrevisioneCondivisa.carica(contesto.noBackupFilesDir, p, modello).getOrNull()?.let { p to it.first }
         }
         daControllare.forEach { (luogo, prev) ->
             val adesso = prev.nowThere()

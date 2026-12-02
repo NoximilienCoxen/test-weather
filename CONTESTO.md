@@ -9139,3 +9139,77 @@ della settimana, riepilogo del mattino.
 Non verificato alla fonte: dal container Open-Meteo rispondeva "Daily API
 request limit exceeded", quindi non si sa in quale ora il modello vedesse la
 nebbia di domenica. Da provare sul telefono con la stessa localita'.
+
+## 87. La rete regge, allerte per codice paese, rilascio senza agganci
+
+Un giro di controllo completo dopo la PR #54, con quattro parti.
+
+**CI rossa su `main` dopo il merge**: i 21 test caduti erano tutte le classi
+Robolectric, che non riuscivano a scaricare `android-all` da Maven Central
+(429, come in §81.5). `app/build.gradle.kts` passa ai test
+`robolectric.dependency.repo.url` verso il mirror di Google, e il job `test`
+tiene in cache `~/.m2/repository/org/robolectric`.
+
+**La quota di Open-Meteo** (gratuita, per IP). Un telefono con widget e
+notifiche faceva 230-330 richieste al giorno, e un 429 o un "limit exceeded"
+diventava un errore generico, ritentato subito, con la pastiglia "SENZA RETE".
+Adesso:
+
+- `Http.kt`: `LimiteRichieste` per HTTP 429 e per i corpi che parlano di
+  quota; legge `Retry-After` (10 minuti se manca) e ferma tutto il dominio
+  (`open-meteo.com` conta insieme previsione, aria, mare e archivio).
+  `erroreOpenMeteo` fa lo stesso per i JSON con `"error": true`. Lo
+  User-Agent porta la versione vera (`impostaVersioneAgente`).
+- `PrevisioneCondivisa` (core): app, widget e notifiche leggono la scorta su
+  disco se ha meno di 20 minuti (25 per i widget), e solo altrimenti la rete.
+  Un lucchetto per file: due widget sullo stesso posto fanno una richiesta. Il
+  tiro per aggiornare e "Aggiorna adesso" forzano la rete.
+- Sulla quota il ViewModel smette di ritentare e la pastiglia dice "SERVIZIO
+  OCCUPATO"; i worker chiudono con `success()` invece di `retry()`
+  (`ritentaSeServe`).
+- "Pioggia in arrivo" (ogni 15 minuti) salta la rete se la scorta oraria,
+  vecchia al massimo 90 minuti, e' asciutta per le prossime 3 ore
+  (`puoBagnare`).
+- Col GPS, uno spostamento sotto 1 km tiene il posto di prima
+  (`restaDove`): niente scorta nuova e refresh doppio per pochi metri.
+- `probe-api` (circa 190 richieste) non gira piu' a ogni push: lunedi' alle
+  3:23 e a mano.
+- La ricerca localita' non mostra piu' il testo grezzo delle eccezioni.
+
+**Difetti visibili**:
+
+- Allerte: `Place.countryCode` (ISO, dalla geocodifica e da
+  `Address.countryCode`) decide la fonte in `fonteDi(country, codice)`. Prima
+  bastavano i nomi in italiano e inglese, e con il telefono in tedesco,
+  francese o spagnolo "Deutschland" o "Allemagne" non trovavano MeteoAlarm. I
+  posti salvati senza codice usano i nomi, ora anche nelle altre lingue.
+- Sala Aria, Sala Luna (emisfero), il riquadro delle impostazioni rapide
+  (handler delle eccezioni).
+- Titoli di Sala I: niente riferimenti geografici fissi, e le righe che
+  parlano di caldo o freddo solo se la temperatura lo conferma.
+- Onboarding: frasi dirette invece degli slogan, nelle 5 lingue.
+
+**Rilascio**:
+
+- `AGGANCI_CATTURA` nella debug solo con `-Pcattura=true`. L'APK di
+  `apk-latest` non ha piu' gli agganci: l'Activity e' esportata, e un'altra
+  app poteva far mostrare a Caelum un'allerta finta. Li chiedono il job
+  `screenshots` (artefatto `apk-cattura`), `profilo`, `scripts/profilo.sh` e
+  la skill `prova-sul-telefono`.
+- L'orologio in release non ripiega piu' sulla chiave di debug: senza
+  segreti esce non firmato, come il telefono.
+- Testi dello store senza le promesse in eccesso; tre scatti per it-IT ed
+  en-US in `fastlane/.../images/phoneScreenshots/`, dalla galleria del 28
+  novembre (prima dei titoli nuovi).
+
+**Commenti**: sfoltiti nei file piu' letti (`MainActivity`, `WeatherViewModel`,
+`SalaShell`, `SalaChrome`, `SalaCielo`, `Http.kt`, `WeatherRepository.kt`,
+`app/build.gradle.kts`, `build.yml`): via il grassetto e i racconti di versioni
+passate, resta il perche'. Solo commenti; i test lo confermano.
+
+Non provato sul telefono (nessun dispositivo collegato): il comportamento
+reale sotto quota esaurita, i widget sulla Home con la scorta condivisa, le
+notifiche di pioggia con il salto della rete, l'APK di `apk-latest` senza
+agganci (`--ei allerta 3` non deve avere effetto). Se gli utenti crescono, la
+quota gratuita per IP non basta comunque: piano a pagamento di Open-Meteo
+(PUBBLICAZIONE.md §5).

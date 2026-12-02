@@ -147,6 +147,7 @@ object DeviceLocation {
             country = address?.countryName,
             latitude = fix.latitude,
             longitude = fix.longitude,
+            countryCode = address?.countryCode,
         )
         if (dalTelefono.name != FALLBACK_NAME) return dalTelefono
         // Il telefono non sa dare un nome (senza servizi Google non risponde
@@ -222,10 +223,31 @@ fun conNomeTenuto(trovato: Place, prima: Place?): Place {
     if (trovato.name != DeviceLocation.FALLBACK_NAME || prima == null) return trovato
     if (prima.name == DeviceLocation.FALLBACK_NAME || prima.name.isBlank()) return trovato
     if (distanzaKm(trovato.latitude, trovato.longitude, prima.latitude, prima.longitude) > RAGGIO_KM) return trovato
-    return trovato.copy(name = prima.name, admin = prima.admin, country = prima.country)
+    return trovato.copy(
+        name = prima.name,
+        admin = prima.admin,
+        country = prima.country,
+        countryCode = trovato.countryCode ?: prima.countryCode,
+    )
 }
 
 private const val RAGGIO_KM = 10.0
+
+/**
+ * Il posto da salvare dopo una nuova posizione: quello di prima se il nuovo
+ * ha lo stesso nome ed e' a meno di [STESSO_POSTO_KM]. Una posizione
+ * approssimativa oscilla di qualche centinaio di metri fra un avvio e l'altro;
+ * senza questa soglia ogni apertura salverebbe coordinate nuove e la
+ * previsione si chiederebbe due volte.
+ */
+fun restaDove(trovato: Place, prima: Place?): Place {
+    if (prima == null || trovato.name != prima.name) return trovato
+    if (distanzaKm(trovato.latitude, trovato.longitude, prima.latitude, prima.longitude) > STESSO_POSTO_KM) return trovato
+    // Un posto salvato prima del codice del paese lo prende adesso, una volta.
+    return if (prima.countryCode == null && trovato.countryCode != null) prima.copy(countryCode = trovato.countryCode) else prima
+}
+
+private const val STESSO_POSTO_KM = 1.0
 
 internal fun distanzaKm(la1: Double, lo1: Double, la2: Double, lo2: Double): Double {
     val r = 6371.0

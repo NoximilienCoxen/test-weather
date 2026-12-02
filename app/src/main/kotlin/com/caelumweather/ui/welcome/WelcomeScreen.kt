@@ -120,7 +120,7 @@ fun WelcomeScreen(
                 color = inchiostro,
             )
             Text(
-                text = tr("Qui il tempo si guarda, non si legge.", "Here the weather is something you look at, not read.", "Hier schaut man das Wetter an, statt es zu lesen.", "Ici, le temps se regarde, il ne se lit pas.", "Aquí el tiempo se mira, no se lee."),
+                text = tr("Previsione, allerte e qualità dell'aria per dove sei.", "Forecast, warnings and air quality for where you are.", "Vorhersage, Warnungen und Luftqualität für deinen Ort.", "Prévisions, alertes et qualité de l'air là où tu es.", "Previsión, avisos y calidad del aire donde estás."),
                 style = SalaType.body,
                 color = inchiostro.copy(alpha = 0.8f),
                 modifier = Modifier.padding(top = 12.dp),
@@ -149,7 +149,7 @@ fun WelcomeScreen(
             // da un'app bloccata.
             if (state.locating) {
                 ScrittaCheRespira(
-                    testo = tr("GUARDANDO IL CIELO…", "LOOKING AT THE SKY…", "ICH SCHAUE IN DEN HIMMEL…", "JE REGARDE LE CIEL…", "MIRANDO AL CIELO…"),
+                    testo = tr("CERCO LA POSIZIONE…", "FINDING YOUR LOCATION…", "STANDORT WIRD GESUCHT…", "RECHERCHE DE LA POSITION…", "BUSCANDO TU UBICACIÓN…"),
                     modifier = Modifier.padding(top = 16.dp),
                 )
             } else {
@@ -173,7 +173,7 @@ fun WelcomeScreen(
                 onClick = { chiediPermesso.launch(Manifest.permission.ACCESS_COARSE_LOCATION) },
             )
             Pulsante(
-                testo = tr("Scegli prima una località", "Choose a place first", "Wähle zuerst einen Ort", "Choisissez d'abord un lieu", "Elige antes un lugar"),
+                testo = tr("Scegli prima una località", "Choose a place first", "Wähle zuerst einen Ort", "Choisis d'abord un lieu", "Elige antes un lugar"),
                 fondo = inchiostro.copy(alpha = if (notte) 0.14f else 0.07f),
                 inchiostro = inchiostro,
                 onClick = onChooseByHand,
@@ -185,9 +185,9 @@ fun WelcomeScreen(
 
 /** Cosa dice la riga in fondo, secondo cosa sta succedendo. */
 private fun cosaDice(state: UiState): String = when {
-    state.followsLocation -> tr("Trovato. Apro il cielo.", "Found you. Opening the sky.", "Gefunden. Ich öffne den Himmel.", "Trouvé. J'ouvre le ciel.", "Te encontré. Abro el cielo.")
-    state.locationUnavailable -> tr("Non riesco a trovarti: puoi scegliere la città a mano.", "I can't find you: you can choose the town by hand.", "Ich kann dich nicht finden: Du kannst die Stadt von Hand wählen.", "Je n'arrive pas à vous trouver : vous pouvez choisir la ville à la main.", "No consigo encontrarte: puedes elegir la ciudad a mano.")
-    else -> tr("Per aprire il cielo mi serve sapere da dove lo guardi.", "To open the sky I need to know where you are looking from.", "Um den Himmel zu öffnen, muss ich wissen, von wo aus du ihn ansiehst.", "Pour ouvrir le ciel, j'ai besoin de savoir d'où vous le regardez.", "Para abrir el cielo necesito saber desde dónde lo miras.")
+    state.followsLocation -> tr("Trovato: carico la previsione.", "Found you: loading the forecast.", "Gefunden: Die Vorhersage wird geladen.", "Trouvé : je charge la prévision.", "Encontrado: cargando la previsión.")
+    state.locationUnavailable -> tr("Non riesco a trovarti: puoi scegliere la città a mano.", "I can't find you: you can choose the town by hand.", "Ich kann dich nicht finden: Du kannst die Stadt von Hand wählen.", "Je n'arrive pas à te trouver : tu peux choisir la ville à la main.", "No consigo encontrarte: puedes elegir la ciudad a mano.")
+    else -> tr("Mi serve la tua posizione approssimativa, o scegli tu una città.", "I need your approximate location, or you can pick a town.", "Ich brauche deinen ungefähren Standort, oder du wählst eine Stadt.", "J'ai besoin de ta position approximative, ou choisis une ville.", "Necesito tu ubicación aproximada, o elige tú una ciudad.")
 }
 
 /**

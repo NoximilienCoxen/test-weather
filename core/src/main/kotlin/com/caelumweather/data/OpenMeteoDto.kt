@@ -89,6 +89,7 @@ data class GeocodingHit(
     /** Regione. L'API la chiama cosi' perche' esistono admin2, admin3... */
     val admin1: String? = null,
     val country: String? = null,
+    @SerialName("country_code") val countryCode: String? = null,
 )
 
 // Qui stavano `ArchiveResponse` e `ArchiveDailyDto`, i due tipi dell'API

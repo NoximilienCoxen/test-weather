@@ -11,6 +11,8 @@ import android.app.Application
 import android.util.Log
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
+import com.caelumweather.data.LimiteRichieste
+import com.caelumweather.data.PrevisioneCondivisa
 import com.caelumweather.data.AirQuality
 import com.caelumweather.data.AirQualityRepository
 import com.caelumweather.data.Mare
@@ -62,25 +64,14 @@ import kotlinx.coroutines.launch
 import kotlinx.serialization.SerializationException
 
 /**
- * Il guasto, detto a chi guarda lo schermo.
- *
- * `state.error` non e' una nota di diagnostica: finisce in tre punti
- * dell'interfaccia - la condizione della schermata principale, il vuoto delle
- * pagine di dettaglio, il vuoto del dettaglio di un giorno - e in uno di quelli
- * viene pure scritto tutto in maiuscolo. Il messaggio di un'eccezione li' dentro
- * non e' un'informazione: e' stato mostrato per davvero, ed erano sei righe di
- * JSON maiuscolo con dentro le coordinate di chi stava usando l'app, al posto
- * della parola che dice che tempo fa.
- *
- * Le categorie sono tre perche' tre sono le risposte diverse che puo' dare chi
- * legge: **la rete** (aspetta, o spostati), **il servizio** (non dipende da te),
- * **il resto** (riprova). Distinguere di piu' vorrebbe dire spiegare a chi
- * guarda un'app del meteo la differenza fra un timeout e un handshake TLS.
- *
- * Il dettaglio vero non si perde: va nel log, che e' il posto dove serve
- * davvero, insieme all'eccezione intera con la sua traccia.
+ * Il guasto, detto a chi guarda lo schermo: `state.error` finisce
+ * nell'interfaccia, quindi niente messaggi di eccezione (una volta erano righe
+ * di JSON con le coordinate). Tre categorie: la rete, il servizio, il resto.
+ * Il dettaglio vero va nel log.
  */
 internal fun failureMessage(failure: Throwable): String = when (failure) {
+    // Troppe richieste al servizio: la rete c'e', il servizio chiede di aspettare.
+    is LimiteRichieste -> tr("Servizio meteo occupato, riprovo più tardi", "Weather service busy, will retry later", "Wetterdienst ausgelastet, später erneut", "Service météo saturé, nouvel essai plus tard", "Servicio meteorológico saturado, se reintentará más tarde")
     // Formato illeggibile: la risposta e' arrivata, ma non e' quello che
     // dichiara di essere. Non c'e' niente che chi guarda possa fare.
     is SerializationException -> tr("Il servizio meteo ha risposto male", "The weather service sent a bad answer", "Der Wetterdienst hat fehlerhaft geantwortet", "Le service météo a mal répondu", "El servicio meteorológico respondió mal")
@@ -99,19 +90,13 @@ internal fun failureMessage(failure: Throwable): String = when (failure) {
 internal val VECCHIA_DOPO: Duration = Duration.ofMinutes(60)
 
 data class UiState(
-    // **Qui stavano `loading` e `refreshing`.** Distinguevano il primo carico
-    // dalla ricarica con dati gia' in mano, e li leggeva il segno in cima al
-    // feed. Sala non ha quel segno: dice di stare aspettando quando non ha una
-    // previsione, cioe' guardando `forecast`, che e' la stessa domanda fatta al
-    // dato invece che a una bandierina da tenere in fase con lui.
     /**
-     * Perche' non c'e' una previsione, **detto a chi guarda**.
-     *
-     * Ci arriva solo cio' che esce da [failureMessage]: e' testo da mostrare,
-     * non il messaggio di un'eccezione. Chi lo legge lo mette in scena cosi'
-     * com'e', maiuscolo compreso.
+     * Perche' non c'e' una previsione, detto a chi guarda: solo testo uscito da
+     * [failureMessage], mostrato cosi' com'e'.
      */
     val error: String? = null,
+    /** L'ultimo errore era un rifiuto per troppe richieste, non la rete. */
+    val servizioOccupato: Boolean = false,
     val forecast: Forecast? = null,
     /**
      * La qualita' dell'aria adesso, o nulla se non e' (ancora) arrivata.
@@ -131,7 +116,7 @@ data class UiState(
     val mare: Mare? = null,
     /**
      * La pioggia a quarti d'ora per le prossime due ore e mezza (Open-Meteo
-     * `minutely_15`), e l'ora di adesso **nel fuso della localita'**: la legge
+     * `minutely_15`), e l'ora di adesso nel fuso della localita': la legge
      * la riga "prossima ora" di Oggi. Vuota finche' non arriva, e per sempre
      * se non arriva: allora la riga non compare.
      */
@@ -146,7 +131,7 @@ data class UiState(
      * Le allerte in corso per la localita' mostrata, la piu' grave per prima.
      *
      * Come [air], sono un arricchimento che arriva dopo la previsione e per
-     * conto suo. A differenza di [air] hanno **due sorgenti**: i bollettini
+     * conto suo. A differenza di [air] hanno due sorgenti: i bollettini
      * ufficiali di MeteoAlarm dove ci sono, e le soglie calcolate sui dati gia'
      * scaricati dove non ci sono. Quale delle due lo dice ogni allerta con il
      * proprio `official`, perche' il peso delle due affermazioni e' diverso.
@@ -160,7 +145,7 @@ data class UiState(
     /**
      * Allerta imposta dall'esterno, solo per la verifica automatica.
      *
-     * Sta accanto a [forcedWeatherCode] e si applica **in lettura**, come lui:
+     * Sta accanto a [forcedWeatherCode] e si applica in lettura, come lui:
      * scriverla dentro [alerts] non sarebbe bastato, perche' il primo
      * caricamento che arriva sovrascrive quella lista con le allerte vere e lo
      * scatto uscirebbe senza fascia. Al lettore serve che resti finche' l'app
@@ -177,20 +162,9 @@ data class UiState(
      */
     val forcedWeatherCode: Int? = null,
     /**
-     * Nuvolosita' oraria imposta dall'esterno, in percentuale, solo per la
-     * verifica automatica. Nulla in uso normale: comanda il dato vero.
-     *
-     * **Senza di lei quattro scatti su quattro ritraevano lo stesso cielo.**
-     * Da quando la copertura, dove non cade niente, viene dalla nuvolosita'
-     * vera e non piu' da un pavimento per condizione, imporre il **codice** non
-     * cambia piu' quanto il cielo appare chiuso: `--ei meteo 2` e
-     * `--ei meteo 3` alla stessa ora danno due PNG identici byte per byte, e
-     * infatti li hanno dati. Il codice decide le parole, la nuvolosita' decide
-     * il cielo, e per fotografare il cielo bisogna poter imporre quella.
-     *
-     * E' esattamente il difetto che la sezione 2 di questo giro ha tolto dalla
-     * galleria - scatti che avevano smesso di ritrarre qualcosa - visto
-     * arrivare mentre nasceva.
+     * Nuvolosita' oraria imposta, in percentuale, solo per la verifica
+     * automatica (`EXTRA_CLOUDS`). Il codice decide le parole, la nuvolosita' il
+     * cielo: per fotografare il cielo serve imporre questa. Nulla in uso normale.
      */
     val forcedCloudCover: Int? = null,
     /**
@@ -202,34 +176,18 @@ data class UiState(
     val forcedPolline: Int? = null,
     /** L'altezza dell'onda imposta dalla cattura, in centimetri: vedi [mareMostrato]. */
     val forcedMare: Int? = null,
-    // **`forcedYawDeg` se n'e' andato, e la CI lo guidava ancora.** Portava
-    // l'angolo di `--ei giro` dalla riga di comando fino a qui, e qui si
-    // fermava: il lettore era `rememberGiro`, uscito col cielo di Organic. Sei
-    // scatti della galleria continuavano a chiedere un angolo e a ritrarre la
-    // scena ferma - lo stesso guasto che il commento di `capture.sh` racconta
-    // gia' al passato per la volta precedente.
     /**
      * Vero quando un aggancio di cattura e' stato applicato: le transizioni si
-     * compiono **all'istante** invece di passare per le loro molle.
-     *
-     * Non e' un capriccio di velocita', e' cio' che rende gli scatti
-     * riproducibili. Gli extra `--ei` si applicano in `onCreate`, prima della
-     * composizione, quindi non animano; ma la previsione arriva **dopo** il
-     * primo fotogramma, e muove altezza del sole, nuvolosita' e condizione.
-     * Con le molle, allo scatto sarebbero ancora in volo, e la galleria
-     * dipenderebbe da un `sleep` di un secondo che e' a qualche decimo
-     * dall'essere sbagliato. La galleria di questo progetto ha gia' mentito due
-     * volte, e le due volte nessuno se n'e' accorto per due giri interi.
-     *
-     * Vero solo sotto `BuildConfig.AGGANCI_CATTURA`, come tutti gli agganci.
+     * compiono all'istante invece di passare per le molle, cosi' gli scatti
+     * non dipendono da un `sleep`. Solo sotto `BuildConfig.AGGANCI_CATTURA`.
      */
     val animazioniIstantanee: Boolean = false,
     /**
      * Lo chiede chi guarda, dalle impostazioni: Sala I smette di muoversi in
      * permanenza e le vibrazioni tacciono.
      *
-     * Esiste perche' le stelle, gli uccelli e la pioggia sono **un'eccezione
-     * dichiarata** alla regola dei zero fotogrammi a schermo fermo: finche' la
+     * Esiste perche' le stelle, gli uccelli e la pioggia sono un'eccezione
+     * dichiarata alla regola dei zero fotogrammi a schermo fermo: finche' la
      * prima sala e' in vista, un orologio gira. Dichiararla senza lasciare una
      * via d'uscita sarebbe stato dichiararla a meta'.
      */
@@ -279,13 +237,13 @@ data class UiState(
     val locating: Boolean = false,
     /**
      * Vero quando l'ultimo tentativo non ha prodotto un posto: permesso
-     * negato, o nessun rilevamento in tempo utile. **Non e' un errore**, e'
+     * negato, o nessun rilevamento in tempo utile. Non e' un errore, e'
      * una risposta: si resta dove si era e lo si dice, senza riprovare da soli.
      */
     val locationUnavailable: Boolean = false,
     /**
      * Falso finche' il benvenuto non ha fatto il suo lavoro: e' la schermata
-     * che chiede dove sei, e prima non c'era **nessun momento** in cui l'app lo
+     * che chiede dove sei, e prima non c'era nessun momento in cui l'app lo
      * chiedesse. Chi non entrava nelle impostazioni restava per sempre
      * sull'ultima localita' impostata senza sapere che ce n'era un'altra.
      */
@@ -300,17 +258,9 @@ data class UiState(
     /** In quale sala si e', per il carosello verticale di Sala. */
     val room: SalaRoom = SalaRoom.OGGI,
     /**
-     * La sala chiesta **da fuori** - l'aggancio `--ei sezione` - finche' il
-     * carosello non ci e' arrivato. Nulla quando non c'e' niente in sospeso.
-     *
-     * **Sta in un campo suo e non dentro [room], dov'era prima.** `room` e' il
-     * campo che il carosello riscrive da se' a ogni pagina posata: tenendoci
-     * dentro anche la richiesta, la prima emissione del carosello - pagina
-     * zero, prima ancora che la richiesta fosse letta - la cancellava, e con
-     * lei l'unica traccia di dove si voleva andare. L'effetto che doveva
-     * portarcelo chiedeva "dove devo andare?" a un campo che nel frattempo gli
-     * rispondeva "dove sei già", e non si muoveva. In CI si vedeva cosi': sei
-     * scatti di sale diverse, tutti e sei della prima sala.
+     * La sala chiesta da fuori (`--ei sezione`) finche' il carosello non ci e'
+     * arrivato. In un campo suo e non in [room], che il carosello riscrive a
+     * ogni pagina posata e cancellerebbe la richiesta.
      */
     val roomRequest: SalaRoom? = null,
     /** L'interruttore Carta di Sala: Auto segue l'ora, gli altri due forzano. */
@@ -323,7 +273,7 @@ data class UiState(
     /**
      * Vero mentre sono aperte le note legali.
      *
-     * Come [locationsOpen] si apre **dalle impostazioni**, e come lei vive in
+     * Come [locationsOpen] si apre dalle impostazioni, e come lei vive in
      * un campo suo: due pannelli a schermo pieno che non si sovrappongono mai,
      * ma che l'indietro deve chiudere nell'ordine giusto.
      */
@@ -350,54 +300,27 @@ data class UiState(
     /** Le previsioni intere delle salvate, per il confronto fianco a fianco. */
     val favoritesForecast: Map<String, Forecast> = emptyMap(),
     /**
-     * Il mare delle salvate, per la riga del confronto. **Chiave presente e
-     * valore nullo = "qui non c'e' mare"**, chiave assente = non ancora chiesto:
+     * Il mare delle salvate, per la riga del confronto. Chiave presente e
+     * valore nullo = "qui non c'e' mare", chiave assente = non ancora chiesto:
      * sono due risposte diverse e la colonna le scrive diverse.
      */
     val favoritesMare: Map<String, Mare?> = emptyMap(),
     /** Il confronto fra le salvate, aperto da "Le località". */
     val confrontoOpen: Boolean = false,
 ) {
-    // ── Lo stato derivato ────────────────────────────────────────────────
+    // ── Lo stato derivato ──────────────────────────────────────────────
     //
-    // **Erano `get()` senza memoria, e costavano un fotogramma alla volta.**
-    // `shownHours`, `detailHour`, `detailDay` e i tre valori del sole
-    // riscandiscono le centosessantotto ore della previsione, e le schermate
-    // li leggono **una dozzina di volte per fotogramma**: la prima sala, la
-    // barra delle ore, il cielo, il dettaglio. Fin quando lo stato sta fermo
-    // non si nota; trascinando la barra delle ore ogni scalino emette uno
-    // stato nuovo, undici molle si ri-puntano, e per tutta la durata del gesto
-    // piu' i due secondi di assestamento **l'albero si ricompone a ogni
-    // fotogramma**, pagando ogni volta quelle dodici scansioni.
-    //
-    // Qui diventano valori calcolati **una volta per stato**. `UiState` e'
-    // immutabile e se ne costruisce uno nuovo a ogni emissione, quindi la
-    // memoria non puo' invecchiare: e' esattamente lunga quanto il dato che
-    // descrive.
-    //
-    // `LazyThreadSafetyMode.NONE` e non il `lazy` normale: i lettori di questi
-    // sei valori sono **tutti la composizione**, cioe' un filo solo, e la
-    // versione sincronizzata si porterebbe dietro un campo volatile e un ramo
-    // di doppio controllo per una sicurezza che qui non serve a nessuno. La
-    // previsione, che invece vive nel pacchetto dei dati e non ha promesso un
-    // filo solo, usa apposta un modo piu' prudente.
-    //
-    // Stando nel corpo della classe
-    // e non nel costruttore, queste proprieta' restano fuori da `equals`,
-    // `hashCode` e `copy`: due stati uguali restano uguali, e chi usa lo stato
-    // come chiave di un `remember` non si trova una memoria da confrontare.
-    //
-    // Il guadagno piu' grosso non e' il conto risparmiato ma la **stabilita'
-    // del riferimento**: `shownHours` adesso e' sempre la stessa lista, quindi
-    // `remember(hours, ...)` nella barra delle ore smette di confrontarne
-    // ventiquattro elemento per elemento solo per decidere di non fare niente.
-    //
-    // **`nowIndex` non e' in questo elenco, ed e' voluto.** Vedi la sua nota.
+    // Calcolato una volta per stato e non a ogni lettura: le schermate lo
+    // leggono una dozzina di volte per fotogramma, e trascinando la barra delle
+    // ore ogni fotogramma pagava le scansioni delle 168 ore. `UiState` e'
+    // immutabile, quindi la memoria non invecchia; nel corpo della classe resta
+    // fuori da `equals`/`copy`. `NONE` perche' legge solo la composizione.
+    // `nowIndex` resta un `get()`: vedi la sua nota.
 
     /**
      * Le allerte da mettere in scena: quella imposta se c'e', se no le vere.
      *
-     * Le schermate leggono **questa** e non [alerts], cosi' l'aggancio di
+     * Le schermate leggono questa e non [alerts], cosi' l'aggancio di
      * verifica non ha bisogno che nessuno se ne ricordi.
      */
     val shownAlerts: List<WeatherAlert>
@@ -435,7 +358,7 @@ data class UiState(
     val hour: HourForecast? get() = hours.getOrNull(selectedHour)
 
     /**
-     * L'ora da mostrare nel dettaglio: quella scelta, ma **sul giorno scelto**.
+     * L'ora da mostrare nel dettaglio: quella scelta, ma sul giorno scelto.
      *
      * [hours] copre solo oggi e [selectedHour] conta su quella lista, quindi
      * con un giorno diverso da oggi il dettaglio mostrava i valori di oggi
@@ -465,18 +388,9 @@ data class UiState(
         by lazy(LazyThreadSafetyMode.NONE) { forecast?.days?.getOrNull(selectedDay) }
 
     /**
-     * Le ore del giorno mostrato: quelle vere, non quelle di oggi.
-     *
-     * Sta qui accanto a [detailHour] e [detailDay] perche' e' la stessa
-     * domanda - **quale giorno sto guardando** - e perche' adesso la fa anche
-     * la prima schermata. Prima la faceva solo il feed, e la prima schermata
-     * era l'unica a non farla: si toccava una colonna della settimana e li'
-     * non cambiava niente.
-     *
-     * Puo' tornare vuota con un giorno che esiste: un modello a corto raggio
-     * si ferma attorno alle settantadue ore, e dal quarto giorno in poi ci sono
-     * i totali ma non le ore. Chi la legge lo dichiara invece di disegnare una
-     * giornata piatta.
+     * Le ore del giorno mostrato, non quelle di oggi. Puo' tornare vuota per un
+     * giorno che esiste (i modelli a corto raggio si fermano a ~72 ore): chi la
+     * legge lo dichiara invece di disegnare una giornata piatta.
      */
     val shownHours: List<com.caelumweather.data.HourForecast>
         by lazy(LazyThreadSafetyMode.NONE) {
@@ -484,18 +398,9 @@ data class UiState(
         }
 
     /**
-     * L'ora vera nella localita' mostrata, come indice nella barra.
-     *
-     * **Resta un `get()`, e non si memoizza.** E' il candidato piu' ovvio di
-     * tutti - chiama `Instant.now()` a ogni lettura - ed e' l'unico da non
-     * toccare: congelarlo per stato vuol dire che scavalcando l'ora **l'ora
-     * corrente non si sposta piu'**, e la pastiglia "torna a ora" continua a
-     * offrire un'ora che e' gia' adesso. E' la famiglia della trappola #7,
-     * gia' pagata **su questa stessa barra** (`SalaBarraOre`: *l'ora corrente
-     * era l'unica irraggiungibile*).
-     *
-     * Se un giorno dara' fastidio, la strada e' un campo scritto dal
-     * ViewModel a ogni emissione, non una memoria per istanza.
+     * L'ora vera nella localita' mostrata, come indice nella barra. Resta un
+     * `get()`: congelata per stato, l'ora corrente smetterebbe di avanzare e
+     * "torna a ora" offrirebbe un'ora passata (trappola #7).
      */
     val nowIndex: Int
         get() {
@@ -522,14 +427,9 @@ data class UiState(
 
     /**
      * Vero quando la previsione in scena non e' di adesso: l'ultima richiesta
-     * non e' arrivata, o quella in mano ha passato l'ora - tipicamente perche'
-     * viene dalla scorta su disco, aperta senza rete.
-     *
-     * La legge la pastiglia sotto l'intestazione, che dice "senza rete" e
-     * quando e' stata scaricata. Si guarda l'eta' e non solo l'errore perche'
-     * l'errore arriva dopo l'ultimo tentativo, cioe' decine di secondi dopo
-     * l'apertura: fino ad allora la previsione di ieri sera sarebbe passata per
-     * quella di adesso.
+     * non e' arrivata, o quella in mano viene dalla scorta su disco. La legge la
+     * pastiglia sotto l'intestazione. Si guarda anche l'eta', non solo l'errore,
+     * che arriva solo dopo l'ultimo tentativo.
      */
     val previsioneVecchia: Boolean
         get() {
@@ -562,8 +462,8 @@ data class UiState(
     /**
      * A che punto del viaggio sta l'astro, da quando sorge a quando tramonta.
      *
-     * Serve accanto all'altezza e non al posto suo: l'altezza dice **quanto e'
-     * alto**, questa da **che parte sta andando**. Con la sola altezza il sole
+     * Serve accanto all'altezza e non al posto suo: l'altezza dice quanto e'
+     * alto, questa da che parte sta andando. Con la sola altezza il sole
      * salirebbe e ridiscenderebbe dallo stesso lato, perche' alle otto e alle
      * sedici vale lo stesso numero.
      */
@@ -595,17 +495,9 @@ data class UiState(
     }
 
     /**
-     * Quanto e' coperto il cielo all'ora scelta.
-     *
-     * Sta accanto ai valori del sole e non dentro di loro perche' non e'
-     * astronomia: il sole sta dov'e' anche sotto le nuvole. Serve al fondo, che
-     * deve poter smettere di essere azzurro quando non c'e' niente di azzurro
-     * da mostrare.
-     *
-     * **Legge [forcedWeatherCode] per primo**, come fa gia' la scena. Senza,
-     * lo scatto di verifica del coperto usciva con la nuvola giusta sopra un
-     * cielo azzurro: la scena obbediva all'ora imposta e il fondo no, cioe'
-     * proprio la regola che quello scatto doveva dimostrare non si vedeva.
+     * Quanto e' coperto il cielo all'ora scelta, per il fondo. Legge
+     * [forcedWeatherCode] per primo, come la scena, se no lo scatto del coperto
+     * avrebbe la nuvola giusta sopra un cielo azzurro.
      */
     val skyCloudiness: Float
         get() = Wmo.cloudiness(forcedWeatherCode ?: hour?.weatherCode)
@@ -722,8 +614,8 @@ class WeatherViewModel(app: Application) : AndroidViewModel(app) {
      * volta sola e nessuno la ritentava. Capita davvero, all'avvio del telefono
      * o uscendo da una galleria.
      */
-    fun refresh() {
-        _state.update { it.copy(error = null) }
+    fun refresh(forzata: Boolean = false) {
+        _state.update { it.copy(error = null, servizioOccupato = false) }
         loading?.cancel()
         val place = _state.value.place
         val model = _state.value.model
@@ -746,22 +638,16 @@ class WeatherViewModel(app: Application) : AndroidViewModel(app) {
                     unAnnoFa = null,
                     alerts = emptyList(),
                     statoUfficiali = StatoAllerteUfficiali.IN_ATTESA,
-                    // Un fotogramma e' una fotografia di **un posto**, e
+                    // Un fotogramma e' una fotografia di un posto, e
                     // vale ancora meno dell'aria fuori da quello: la
                 )
             }
         }
         loading = viewModelScope.launch {
-            // **Prima la scorta, poi la rete.** Se di questo posto non c'e'
-            // ancora niente in scena, si mostra subito l'ultima previsione
-            // buona rimasta su disco: senza rete l'app apre su quella invece
-            // che sui trattini, e con la rete la si vede per il secondo che la
-            // risposta ci mette ad arrivare. Quanto e' vecchia lo dice la
-            // pastiglia sotto l'intestazione (`previsioneVecchia`).
-            //
-            // Le allerte ufficiali non si conservano: un bollettino di ieri
-            // mostrato come in corso e' un avviso dove non c'e'. Si calcolano
-            // solo le soglie, dagli stessi numeri che la schermata mostra.
+            // Prima la scorta, poi la rete: senza rete l'app apre sull'ultima
+            // previsione buona invece che sui trattini. Le allerte ufficiali non
+            // si conservano (un bollettino di ieri non e' in corso): si calcolano
+            // solo le soglie.
             if (altroPosto) {
                 leggiScorta(place, model)?.let { conservata ->
                     mettiInScena(conservata)
@@ -769,14 +655,21 @@ class WeatherViewModel(app: Application) : AndroidViewModel(app) {
                 }
             }
             var wait = FIRST_RETRY_MS
-            val repository = WeatherRepository(place, model)
+            val base = getApplication<Application>().noBackupFilesDir
             repeat(MAX_ATTEMPTS) { attempt ->
-                val outcome = repository.loadWithBody()
+                // La scorta recente vale come una risposta (la scrive anche
+                // il widget); il tiro per aggiornare chiede sempre alla rete.
+                val outcome = PrevisioneCondivisa.carica(
+                    base,
+                    place,
+                    model,
+                    maxMinuti = if (forzata) 0 else PrevisioneCondivisa.FRESCA_MINUTI,
+                )
                 outcome
-                    .onSuccess { (forecast, body) ->
+                    .onSuccess { (forecast, _) ->
                         // L'unico log dell'app, e non serve a chi sviluppa:
-                        // serve alla cattura in CI, che finora aspettava **a
-                        // tempo** che i dati arrivassero. Un'attesa a tempo e'
+                        // serve alla cattura in CI, che finora aspettava a
+                        // tempo che i dati arrivassero. Un'attesa a tempo e'
                         // una scommessa sulla rete del runner, e la scommessa
                         // si perde: otto secondi non bastavano, quattordici
                         // nemmeno, e a diciannove uno scatto su undici e'
@@ -786,31 +679,13 @@ class WeatherViewModel(app: Application) : AndroidViewModel(app) {
                         Log.i(TAG, "previsione pronta: ${forecast.hours.size} ore")
                         mettiInScena(forecast)
                         _state.update { it.copy(aggiornandoAMano = false) }
-                        // Su disco per la prossima apertura senza rete, e per
-                        // il widget, che la trova fresca e non chiede niente.
-                        launch(Dispatchers.IO) {
-                            runCatching { ScortaPrevisioni.conserva(fileScorta(place, model), body) }
-                        }
-
-                        // La qualita' dell'aria vive su un altro host: si
-                        // chiede a parte e senza far aspettare nessuno. Se
-                        // non arriva, la pagina ARIA lo dichiara invece di
-                        // mostrare una colonna di trattini muti.
-                        //
-                        // **`launch` e non `viewModelScope.launch`**, e la
-                        // differenza non e' di stile. Da `viewModelScope`
-                        // questo lavoro nascerebbe fratello di `loading`
-                        // invece che figlio, e `loading?.cancel()` non lo
-                        // toccherebbe: cambiando citta' mentre la richiesta e'
-                        // in volo, la risposta della citta' **precedente**
-                        // arriverebbe dopo l'azzeramento qui sopra e si
-                        // scriverebbe nello stato nuovo. Le polveri di Forli'
-                        // sotto il nome di Bergen, e nessun modo di
-                        // accorgersene: il dato non porta con se' il posto da
-                        // cui viene. Figlio del job giusto, si annulla con lui.
+                        // La qualita' dell'aria, a parte e senza far aspettare.
+                        // `launch` figlio di questo job e non `viewModelScope`:
+                        // cambiando citta' si annulla con lui, e la risposta della
+                        // citta' precedente non finisce nello stato nuovo.
 
                         launch {
-                            // **Due tentativi, non uno.** Nella galleria del 16
+                            // Due tentativi, non uno. Nella galleria del 16
                             // novembre la richiesta dell'aria falliva in cinque
                             // avvii su dodici, a caso, mentre le altre richieste
                             // dello stesso avvio arrivavano: un host diverso, con
@@ -859,7 +734,7 @@ class WeatherViewModel(app: Application) : AndroidViewModel(app) {
                             }
                         }
 
-                        // Un anno fa, dall'archivio: **una** richiesta, e solo
+                        // Un anno fa, dall'archivio: una richiesta, e solo
                         // se questa localita' e questa data non ce l'hanno gia'
                         // in memoria. Stessa regola del mare: figlio di questo
                         // lavoro, nessuno lo aspetta, se non arriva la riga
@@ -878,27 +753,11 @@ class WeatherViewModel(app: Application) : AndroidViewModel(app) {
                             }
                         }
 
-                        // Le allerte: prima i bollettini ufficiali, e le
-                        // soglie a coprire cio' che quelli non dicono.
-                        //
-                        // Le derivate si calcolano **subito e in ogni
-                        // caso**, perche' sono gratis - i numeri sono gia'
-                        // qui - e perche' cosi' la fascia compare senza
-                        // aspettare una risposta di rete. Quando
-                        // l'ufficiale arriva, rimpiazza le derivate dello
-                        // stesso fenomeno.
-                        // **Gli interruttori filtrano qui, e prima non filtravano
-                        // niente.** Le quattro voci "Pioggia intensa",
-                        // "Temporali", "Raggi UV sopra 6" e "Vento forte"
-                        // stavano nelle impostazioni, si accendevano e si
-                        // spegnevano, si ricordavano fra un avvio e l'altro - e
-                        // non le leggeva nessuno. Un interruttore che non
-                        // comanda niente e' peggio di un interruttore assente:
-                        // insegna a non fidarsi anche degli altri.
-                        //
-                        // Filtrano le **calcolate** e non le ufficiali, ed e'
-                        // una scelta: un'allerta del servizio meteorologico non la
-                        // si nasconde perche' un interruttore e' giu'.
+                        // Le allerte: le soglie calcolate subito (i numeri sono
+                        // gia' qui), poi le ufficiali che rimpiazzano quelle dello
+                        // stesso fenomeno. Gli interruttori delle impostazioni
+                        // filtrano solo le calcolate: un'allerta ufficiale non si
+                        // nasconde.
                         val derived = derivedAlerts(forecast, SoglieAvvisi.da(_state.value.soglie)).filter { permessa(it) }
                         _state.update { it.copy(alerts = derived) }
                         // `launch` figlio, non `viewModelScope`: vedi la nota
@@ -924,7 +783,7 @@ class WeatherViewModel(app: Application) : AndroidViewModel(app) {
                                     Log.w(TAG, "allerte ufficiali non arrivate per ${place.name}: $failure", failure)
                                     // Il feed ufficiale non ha risposto: si
                                     // resta sulle allerte derivate dai dati
-                                    // gia' scaricati, e **si dice perche'**:
+                                    // gia' scaricati, e si dice perche':
                                     // fuori copertura non e' un guasto, e un
                                     // guasto non e' una giornata tranquilla.
                                     val stato = if (failure is WeatherAlertsRepository.OutOfCoverage) {
@@ -936,51 +795,16 @@ class WeatherViewModel(app: Application) : AndroidViewModel(app) {
                                 }
                         }
 
-                        // **Qui c'era la Norma storica, e se n'e' andata.**
-                        //
-                        // Caricava la media della temperatura degli ultimi
-                        // dieci anni e la scriveva in `DayForecast.normTemp`.
-                        // Quel campo non lo leggeva **nessuno**: due sole
-                        // occorrenze in tutto il progetto, la dichiarazione e
-                        // questa scrittura. Il grafico che la mostrava - citato
-                        // al presente dal commento che stava qui, "il grafico
-                        // la mostra solo quando c'è" - era gia' stato tolto
-                        // dalla schermata, e il percorso dati e' rimasto
-                        // acceso da solo.
-                        //
-                        // Non era gratis: `loadNorm` faceva **dieci richieste
-                        // HTTP in fila** all'archivio, una per anno, a ogni
-                        // previsione andata a buon fine. Con dieci secondi di
-                        // timeout l'una, fino a cento secondi di rete e di
-                        // batteria per riempire un campo che non compariva da
-                        // nessuna parte.
-                        //
-                        // Portava con se' anche un errore di conto mai visto,
-                        // perche' il valore non si vedeva: la media divideva
-                        // sempre per dieci, mentre gli anni che non
-                        // rispondevano venivano scartati in silenzio. Tre anni
-                        // persi su dieci davano una Norma piu' bassa del trenta
-                        // per cento, senza un segnale.
-                        //
-                        // Se la Norma dovesse tornare, torna **con il grafico
-                        // che la mostra**, non prima: e allora il divisore
-                        // conta i campioni veri.
+                        // Niente media storica ("Norma"): costava dieci richieste
+                        // all'archivio a ogni previsione per un campo che nessuna
+                        // schermata mostrava. Se torna, torna col grafico.
                     }
                     .onFailure { failure ->
-                        val lastAttempt = attempt == MAX_ATTEMPTS - 1
-                        // Il dettaglio tecnico esce di qui e va nel log: e' il
-                        // solo posto in cui serve, ed e' il solo posto in cui
-                        // prima non c'era. Cio' che finisce in `error` lo legge
-                        // chi guarda lo schermo, e non e' questo.
-                        //
-                        // L'eccezione compare **due volte**, come testo e come
-                        // oggetto, e non e' una svista: `Log.getStackTraceString`
-                        // torna la stringa vuota se nella catena c'e' una
-                        // `UnknownHostException` - lo fa apposta, per non
-                        // riempire il log ogni volta che manca la rete. Cioe'
-                        // proprio nel caso piu' frequente il terzo argomento non
-                        // stampa niente, e senza il nome scritto nel messaggio
-                        // resterebbe una riga che dice solo che e' andata male.
+                        // Un rifiuto per quota non si ritenta: si aspetta.
+                        val lastAttempt = attempt == MAX_ATTEMPTS - 1 || failure is LimiteRichieste
+                        // Il dettaglio tecnico va nel log. L'eccezione compare
+                        // anche come testo: `Log.getStackTraceString` tace se
+                        // nella catena c'e' una `UnknownHostException`.
                         Log.w(
                             TAG,
                             "previsione non arrivata " +
@@ -998,9 +822,10 @@ class WeatherViewModel(app: Application) : AndroidViewModel(app) {
                                 } else {
                                     null
                                 },
+                                servizioOccupato = failure is LimiteRichieste,
                                 aggiornandoAMano = it.aggiornandoAMano && !lastAttempt,
-                                // **L'aria si chiede solo dopo una previsione
-                                // arrivata**: se la previsione non arriva, non
+                                // L'aria si chiede solo dopo una previsione
+                                // arrivata: se la previsione non arriva, non
                                 // parte nemmeno lei, e la sala dell'aria restava
                                 // su "In arrivo" per sempre - anche con la
                                 // previsione salvata in vista, senza rete.
@@ -1009,7 +834,7 @@ class WeatherViewModel(app: Application) : AndroidViewModel(app) {
                             )
                         }
                     }
-                if (outcome.isSuccess) return@launch
+                if (outcome.isSuccess || outcome.exceptionOrNull() is LimiteRichieste) return@launch
                 delay(wait)
                 wait *= 2
             }
@@ -1020,7 +845,7 @@ class WeatherViewModel(app: Application) : AndroidViewModel(app) {
      * Ricarica se quello che si ha in mano ha passato la sua eta'.
      *
      * La chiama il ritorno in primo piano. Senza, `refresh()` partiva solo
-     * all'avvio e al cambio di localita' e **nient'altro la richiamava mai**:
+     * all'avvio e al cambio di localita' e nient'altro la richiamava mai:
      * un'app lasciata aperta ieri sera mostrava ieri sera, senza modo di
      * accorgersene ne' di ricaricare se non chiudendola.
      */
@@ -1040,7 +865,7 @@ class WeatherViewModel(app: Application) : AndroidViewModel(app) {
      */
     fun aggiornaAMano() {
         _state.update { it.copy(aggiornandoAMano = true) }
-        refresh()
+        refresh(forzata = true)
     }
 
     fun apriBollettino() = _state.update { it.copy(bollettinoAperto = true) }
@@ -1065,7 +890,7 @@ class WeatherViewModel(app: Application) : AndroidViewModel(app) {
             val hour = when {
                 // L'aggancio di verifica vince su tutto.
                 forced != null -> forced.coerceIn(0, last)
-                // Su una **ricarica** l'ora scelta resta quella: chi stava
+                // Su una ricarica l'ora scelta resta quella: chi stava
                 // guardando le sei di sera non deve ritrovarsi sbalzato ad
                 // adesso solo perche' e' arrivata una risposta dalla rete.
                 current.forecast != null -> current.selectedHour.coerceIn(0, last)
@@ -1109,7 +934,7 @@ class WeatherViewModel(app: Application) : AndroidViewModel(app) {
         }
 
     /**
-     * Riporta la schermata al presente: l'ora vera **e** il giorno di oggi.
+     * Riporta la schermata al presente: l'ora vera e il giorno di oggi.
      *
      * Il giorno ci e' entrato quando la prima scheda ha smesso di raccontare
      * sempre oggi. Da allora ci si puo' allontanare su due assi, e un tasto che
@@ -1186,17 +1011,6 @@ class WeatherViewModel(app: Application) : AndroidViewModel(app) {
         loadFavoritesWeather()
     }
 
-    /**
-     * Chiude la lista e **si porta via la ricerca**, come fa gia'
-     * [closeSettings]: riaprendola si riparte da vuoto invece che dall'ultima
-     * parola digitata, che era un risultato di mezz'ora prima presentato come
-     * se fosse di adesso.
-     *
-     * Chi chiude torna a cio' che sta sotto - le impostazioni se e' entrato da
-     * li', il cielo se ha toccato il nome della citta' in cima. Non serve
-     * ricordarselo: e' il pannello sotto che ricompare, e per questo i due
-     * blocchi in `SalaShell` hanno l'ordine che hanno.
-     */
     /** Apre le note legali, dalle impostazioni. */
     fun openLegali() = _state.update { it.copy(legaliOpen = true) }
 
@@ -1222,14 +1036,8 @@ class WeatherViewModel(app: Application) : AndroidViewModel(app) {
 
     /**
      * Il meteo attuale di ogni localita' salvata, per la sua iconcina in "Le
-     * località".
-     *
-     * Una richiesta per localita', in parallelo: e' la stessa chiamata della
-     * previsione principale, presa per intero e tenuto solo `current` -
-     * ripetere qui un endpoint a parte non aggiungerebbe niente che
-     * `WeatherRepository` non sappia gia' fare, e la risposta e' piccola.
-     * Fallisce in silenzio localita' per localita': una non raggiungibile non
-     * deve svuotare le altre.
+     * localita'": una richiesta per localita', in parallelo; una che non
+     * risponde non svuota le altre.
      */
     private var favoritesJob: Job? = null
 
@@ -1244,7 +1052,7 @@ class WeatherViewModel(app: Application) : AndroidViewModel(app) {
         val stato = _state.value
         val adesso = System.currentTimeMillis()
 
-        // La localita' che si sta gia' guardando ce l'abbiamo **gia'**: la sua
+        // La localita' che si sta gia' guardando ce l'abbiamo gia': la sua
         // previsione e' in `forecast`. Richiederla era una chiamata di rete
         // ogni volta che si apriva un pannello, per un dato che stava un campo
         // piu' in la'.
@@ -1288,17 +1096,12 @@ class WeatherViewModel(app: Application) : AndroidViewModel(app) {
     }
 
     /**
-     * Un'allerta finta, solo per la verifica automatica.
-     *
-     * Sta accanto a `forceWeatherCode` e `forceYaw` e per la stessa ragione: i
-     * difetti di un riquadro che compare col maltempo si vedono **col
-     * maltempo**, e aspettare che la Protezione Civile emetta un avviso su
-     * Forli' non e' un piano di verifica. Il ricarico successivo la sostituisce
-     * con quelle vere, che e' il comportamento giusto - non e' uno stato in cui
-     * l'app possa restare bloccata.
+     * Un'allerta finta, solo per la verifica automatica: i difetti del riquadro
+     * delle allerte si vedono solo col maltempo. Il ricarico successivo la
+     * sostituisce con quelle vere.
      */
     fun forceAlert(level: Int) {
-        // **Lo zero e' l'avviso calcolato**, e non e' un valore di ripiego: da
+        // Lo zero e' l'avviso calcolato, e non e' un valore di ripiego: da
         // quando fascia, pallino e bollettino distinguono le due fonti - segno
         // diverso, colore diverso, parola diversa - la differenza e' qualcosa
         // che si guarda, e quindi qualcosa da fotografare. Aspettare di
@@ -1372,14 +1175,8 @@ class WeatherViewModel(app: Application) : AndroidViewModel(app) {
     }
 
     /**
-     * Salva una localita'. **Aggiunge e basta.**
-     *
-     * Esiste perche' `onAdd` e `onRemove` puntavano tutti e due a
-     * [toggleFavorite], che aggiunge se manca e **toglie se c'e'**: toccare una
-     * citta' gia' salvata nei risultati della ricerca la cancellava in
-     * silenzio, e chi guardava aveva appena chiesto il contrario. Un
-     * interruttore va bene dove si vede lo stato che inverte; sotto un comando
-     * che dice "aggiungi" e' una trappola.
+     * Salva una localita'. Aggiunge e basta: con [toggleFavorite] toccare una
+     * citta' gia' salvata nei risultati la cancellava.
      */
     fun addFavorite(place: Place) {
         if (_state.value.favorites.any { it.key == place.key }) return
@@ -1399,7 +1196,7 @@ class WeatherViewModel(app: Application) : AndroidViewModel(app) {
     // riga, in un posto in cui nessuno andava a cercarla.
 
     /**
-     * Mostra la citta' di un widget **senza cambiare quella dell'app**.
+     * Mostra la citta' di un widget senza cambiare quella dell'app.
      *
      * Toccando il widget di Fontevivo con Noceto nell'app ci si aspetta
      * Fontevivo; salvarla, pero', vorrebbe dire trovarsi Fontevivo anche
@@ -1438,7 +1235,7 @@ class WeatherViewModel(app: Application) : AndroidViewModel(app) {
         // L'ora ricordata apparteneva al posto di prima. Tenerla significherebbe
         // aprire Singapore fermi sull'ora di Forli'.
         pendingHour = null
-        // **Scegliere una citta' chiude la lista.** Restarci era un comando che
+        // Scegliere una citta' chiude la lista. Restarci era un comando che
         // sembrava non aver fatto niente: la riga scelta si segnava e basta, e
         // il cielo nuovo stava dietro un pannello che nessuno aveva chiesto di
         // tenere aperto. La ricerca se ne va con lei, per la ragione scritta in
@@ -1471,7 +1268,10 @@ class WeatherViewModel(app: Application) : AndroidViewModel(app) {
                         it.copy(
                             searching = false,
                             results = emptyList(),
-                            searchError = failure.message ?: tr("Ricerca non riuscita", "Search failed", "Suche fehlgeschlagen", "La recherche a échoué", "La búsqueda ha fallado"),
+                            searchError = when (failure) {
+                                is LimiteRichieste, is IOException, is SerializationException -> failureMessage(failure)
+                                else -> tr("Ricerca non riuscita", "Search failed", "Suche fehlgeschlagen", "La recherche a échoué", "La búsqueda ha fallado")
+                            },
                         )
                     }
                 }
@@ -1485,19 +1285,9 @@ class WeatherViewModel(app: Application) : AndroidViewModel(app) {
     }
 
     /**
-     * Aggancio per la cattura automatica: sceglie il giorno che il dettaglio
-     * racconta.
-     *
-     * Esiste perche' sceglierlo col dito **non si puo' fare in modo
-     * affidabile**: la striscia dei giorni sta in cima al foglio, quindi
-     * bisogna prima aprire il foglio, e la trascinata necessaria a farlo fa
-     * morire l'emulatore della CI (vedi CONTESTO, trappola sull'emulatore).
-     * E' lo stesso motivo per cui esiste l'aggancio sul giro: certi stati col
-     * dito, li', non si raggiungono.
-     *
-     * **Sceglie il giorno e basta, non apre piu' niente.** Il dettaglio di un
-     * giorno non e' piu' una schermata: e' il foglio, letto su un altro giorno.
-     * Chi scatta apre il foglio come lo aprirebbe chiunque.
+     * Aggancio per la cattura automatica: sceglie il giorno che il foglio
+     * racconta. Col dito servirebbe una trascinata che fa cadere l'emulatore
+     * della CI. Non apre niente: chi scatta apre il foglio.
      */
     fun requestDay(index: Int) {
         pendingDay = index
@@ -1573,19 +1363,14 @@ class WeatherViewModel(app: Application) : AndroidViewModel(app) {
                     return@launch
                 }
                 _state.update { it.copy(locating = false, locationUnavailable = false) }
-                // Da qui in poi comanda il flusso delle preferenze, come per una
-                // localita' scelta a mano: una sola strada per cambiare posto.
-                //
-                // **Qui non si azzera `pendingHour`, a differenza di
-                // `choosePlace`.** La localizzazione dell'avvio parte da sola e
-                // di solito finisce prima della previsione: azzerandolo, l'ora
-                // chiesta con `--ei ora` si perdeva prima di poter essere
-                // applicata, e l'aggancio non spostava niente nemmeno a freddo.
-                // Una localita' scelta a mano e' un'altra cosa - li' chi
-                // guarda ha cambiato idea, e l'ora vecchia non vale piu'.
-                // Se stavolta il geocoder non ha dato un nome, si tiene quello
-                // del posto in cui si era, se e' vicino (`conNomeTenuto`).
-                prefs.setPlace(com.caelumweather.data.conNomeTenuto(found, _state.value.place), following = true)
+                // Da qui comanda il flusso delle preferenze, come per una
+                // localita' scelta a mano. Qui non si azzera `pendingHour`: la
+                // localizzazione dell'avvio finisce di solito prima della
+                // previsione, e l'ora di `--ei ora` andrebbe persa. Se il geocoder
+                // non da' un nome, si tiene quello del posto vicino (`conNomeTenuto`).
+                val attuale = _state.value.place
+                val nuovo = com.caelumweather.data.conNomeTenuto(found, attuale)
+                prefs.setPlace(com.caelumweather.data.restaDove(nuovo, attuale), following = true)
             } catch (e: CancellationException) {
                 // Un tentativo nuovo ha appena cancellato questo (vedi
                 // `locating?.cancel()` sopra): non e' un fallimento, e va
@@ -1620,7 +1405,7 @@ class WeatherViewModel(app: Application) : AndroidViewModel(app) {
     /**
      * Dichiara che questa esecuzione e' una cattura automatica.
      *
-     * La chiama `MainActivity` quando **un qualsiasi** aggancio `--ei` e' stato
+     * La chiama `MainActivity` quando un qualsiasi aggancio `--ei` e' stato
      * applicato, quindi solo sotto `BuildConfig.AGGANCI_CATTURA`. Da qui in poi
      * i passaggi si compiono all'istante: vedi [UiState.animazioniIstantanee].
      */
@@ -1751,7 +1536,7 @@ class WeatherViewModel(app: Application) : AndroidViewModel(app) {
         /**
          * Quanto vale il tempo di una localita' salvata prima di richiederlo.
          *
-         * Prima non c'era scadenza e non c'era memoria: **ogni** apertura del
+         * Prima non c'era scadenza e non c'era memoria: ogni apertura del
          * pannello rifaceva N previsioni complete, anche riaprendolo un secondo
          * dopo averlo chiuso. Un quarto d'ora e' abbondante per un'iconcina e
          * un numero tondo di gradi.

@@ -103,6 +103,7 @@ object LocalitaVicine {
                     ?.let { Locale("", it).getDisplayCountry(Lingue.locale).ifBlank { null } },
                 latitude = la,
                 longitude = lo,
+                countryCode = paesi[meglio].ifBlank { null },
             )
         }
 

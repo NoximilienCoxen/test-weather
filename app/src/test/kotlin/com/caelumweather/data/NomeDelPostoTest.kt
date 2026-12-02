@@ -1,6 +1,7 @@
 package com.caelumweather.data
 
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertSame
 import org.junit.Test
 
 /**
@@ -44,5 +45,20 @@ class NomeDelPostoTest {
     fun `la distanza e' in chilometri veri`() {
         // In linea d'aria (la strada ne fa 76).
         assertEquals(63.0, distanzaKm(44.2226, 12.0407, 44.4949, 11.3426), 3.0)
+    }
+
+    @Test
+    fun `una posizione che oscilla di poco non cambia il posto salvato`() {
+        val ondeggiata = casa.copy(latitude = 44.2260, longitude = 12.0450)
+        assertSame(casa, restaDove(ondeggiata, casa))
+    }
+
+    @Test
+    fun `un posto nuovo, o lontano, si salva`() {
+        val lontano = casa.copy(latitude = 44.30, longitude = 12.10)
+        assertSame(lontano, restaDove(lontano, casa))
+        val altroNome = casa.copy(name = "Forlimpopoli", latitude = 44.2240)
+        assertSame(altroNome, restaDove(altroNome, casa))
+        assertSame(casa, restaDove(casa, null))
     }
 }

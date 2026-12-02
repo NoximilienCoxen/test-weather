@@ -13,6 +13,7 @@ import java.time.LocalDateTime
 import java.time.OffsetDateTime
 import java.time.ZoneId
 import java.time.ZoneOffset
+import java.util.Locale
 
 /**
  * Le allerte ufficiali, da MeteoAlarm.
@@ -94,8 +95,8 @@ class WeatherAlertsRepository(
             // Una fonte per area del mondo. Fuori da tutte non c'e' un feed da
             // interrogare, e non e' un errore: si dichiara e basta, cosi' chi
             // chiama sa che deve cavarsela con le soglie.
-            when (fonteDi(place.country)) {
-                FonteAllerte.METEOALARM -> caricaMeteoAlarm(checkNotNull(countrySlug(place.country)))
+            when (fonteDi(place.country, place.countryCode)) {
+                FonteAllerte.METEOALARM -> caricaMeteoAlarm(checkNotNull(countrySlug(place.country, place.countryCode)))
                 FonteAllerte.NWS -> NwsAlerts.load(place, fuso).also {
                     Log.i("meteo", "National Weather Service: ${it.size} per ${place.name}")
                 }
@@ -178,80 +179,71 @@ class WeatherAlertsRepository(
         private const val MAX_DETAILS = 3
 
         /**
-         * Il nome del paese come lo scrive l'indirizzo del feed.
-         *
-         * MeteoAlarm non usa i codici ISO nell'URL ma il nome inglese in
-         * minuscolo, coi trattini al posto degli spazi. La mappa parte dai nomi
-         * italiani perche' e' cosi' che `Place.country` arriva dalla
-         * geocodifica di Open-Meteo, interrogata con `language=it`.
-         *
-         * Un paese che non c'e' torna nullo e non tira a indovinare: uno slug
-         * inventato darebbe un 404, cioe' un guasto, dove la verita' e'
-         * semplicemente "qui non c'è copertura".
+         * Il nome del paese come lo scrive l'indirizzo del feed di MeteoAlarm:
+         * inglese, minuscolo, coi trattini. Nullo fuori copertura, senza tirare
+         * a indovinare (uno slug inventato darebbe un 404).
          */
-        fun countrySlug(country: String?): String? =
-            COUNTRIES[country?.trim()?.lowercase() ?: return null]
+        fun countrySlug(country: String?, codice: String? = null): String? =
+            METEOALARM[codicePaese(country, codice)]
+
+        /** Quale canale serve il paese. */
+        fun fonteDi(country: String?, codice: String? = null): FonteAllerte =
+            when (codicePaese(country, codice)) {
+                in METEOALARM -> FonteAllerte.METEOALARM
+                "US" -> FonteAllerte.NWS
+                "CA" -> FonteAllerte.ECCC
+                "JP" -> FonteAllerte.JMA
+                // Tutti gli altri, e un posto senza paese: l'IFRC trova il
+                // paese dalle coordinate, e fuori copertura lo dice lui.
+                else -> FonteAllerte.IFRC
+            }
 
         /**
-         * Quale canale serve il paese, o nullo se nessuno.
-         *
-         * Il nome arriva in italiano dalla geocodifica di Open-Meteo e nella
-         * lingua del telefono dalla posizione: per questo ci sono le due forme.
+         * Il codice ISO del paese: quello dato dalla fonte se c'e', se no dal
+         * nome. Il nome arriva nella lingua dell'app (geocodifica di
+         * Open-Meteo) o del telefono (geocoder), quindi si riconosce in tutte
+         * e cinque le lingue dell'app e in quella del telefono.
          */
-        fun fonteDi(country: String?): FonteAllerte {
-            val nome = country?.trim()?.lowercase() ?: return FonteAllerte.IFRC
-            return when {
-                COUNTRIES.containsKey(nome) -> FonteAllerte.METEOALARM
-                nome in STATI_UNITI -> FonteAllerte.NWS
-                nome == "canada" -> FonteAllerte.ECCC
-                nome == "giappone" || nome == "japan" -> FonteAllerte.JMA
-                // Tutti gli altri (e un posto senza paese, sopra): l'IFRC
-                // trova il paese dalle coordinate. Fuori copertura lo dice lui.
-                else -> FonteAllerte.IFRC
+        fun codicePaese(country: String?, codice: String? = null): String? {
+            codice?.trim()?.uppercase(Locale.ROOT)?.takeIf { it.length == 2 }?.let { return it }
+            val nome = country?.trim()?.lowercase(Locale.ROOT)?.takeIf { it.isNotEmpty() } ?: return null
+            return ALIAS[nome] ?: NOMI[nome]
+        }
+
+        private val NOMI: Map<String, String> by lazy {
+            val lingue = (listOf("it", "en", "de", "fr", "es") + Locale.getDefault().language).distinct()
+            buildMap {
+                for (iso in Locale.getISOCountries()) {
+                    val paese = Locale("", iso)
+                    for (lingua in lingue) {
+                        putIfAbsent(paese.getDisplayCountry(Locale(lingua)).lowercase(Locale.ROOT), iso)
+                    }
+                }
             }
         }
 
-        private val STATI_UNITI = setOf(
-            "stati uniti", "stati uniti d'america", "usa", "united states", "united states of america",
+        /** Le forme che le fonti usano e le tabelle di Java no. */
+        private val ALIAS: Map<String, String> = mapOf(
+            "stati uniti" to "US", "stati uniti d'america" to "US", "usa" to "US",
+            "united states" to "US", "united states of america" to "US",
+            "the netherlands" to "NL", "paesi bassi" to "NL",
+            "czech republic" to "CZ", "repubblica ceca" to "CZ",
+            "macedonia del nord" to "MK", "north macedonia" to "MK",
+            "bosnia ed erzegovina" to "BA", "bosnia and herzegovina" to "BA",
+            "regno unito" to "GB", "united kingdom" to "GB",
         )
 
-        private val COUNTRIES: Map<String, String> = mapOf(
-            "italia" to "italy", "italy" to "italy",
-            "austria" to "austria",
-            "belgio" to "belgium", "belgium" to "belgium",
-            "bosnia ed erzegovina" to "bosnia-herzegovina", "bosnia and herzegovina" to "bosnia-herzegovina",
-            "bulgaria" to "bulgaria",
-            "cipro" to "cyprus", "cyprus" to "cyprus",
-            "croazia" to "croatia", "croatia" to "croatia",
-            "danimarca" to "denmark", "denmark" to "denmark",
-            "estonia" to "estonia",
-            "finlandia" to "finland", "finland" to "finland",
-            "francia" to "france", "france" to "france",
-            "germania" to "germany", "germany" to "germany",
-            "grecia" to "greece", "greece" to "greece",
-            "irlanda" to "ireland", "ireland" to "ireland",
-            "islanda" to "iceland", "iceland" to "iceland",
-            "lettonia" to "latvia", "latvia" to "latvia",
-            "lituania" to "lithuania", "lithuania" to "lithuania",
-            "lussemburgo" to "luxembourg", "luxembourg" to "luxembourg",
-            "macedonia del nord" to "north-macedonia", "north macedonia" to "north-macedonia",
-            "malta" to "malta",
-            "moldavia" to "moldova", "moldova" to "moldova",
-            "montenegro" to "montenegro",
-            "norvegia" to "norway", "norway" to "norway",
-            "paesi bassi" to "netherlands", "netherlands" to "netherlands", "the netherlands" to "netherlands",
-            "polonia" to "poland", "poland" to "poland",
-            "portogallo" to "portugal", "portugal" to "portugal",
-            "regno unito" to "united-kingdom", "united kingdom" to "united-kingdom",
-            "repubblica ceca" to "czechia", "czechia" to "czechia", "czech republic" to "czechia",
-            "romania" to "romania",
-            "serbia" to "serbia",
-            "slovacchia" to "slovakia", "slovakia" to "slovakia",
-            "slovenia" to "slovenia",
-            "spagna" to "spain", "spain" to "spain",
-            "svezia" to "sweden", "sweden" to "sweden",
-            "svizzera" to "switzerland", "switzerland" to "switzerland",
-            "ungheria" to "hungary", "hungary" to "hungary",
+        /** I paesi di MeteoAlarm, col nome che il feed usa nell'indirizzo. */
+        private val METEOALARM: Map<String, String> = mapOf(
+            "IT" to "italy", "AT" to "austria", "BE" to "belgium", "BA" to "bosnia-herzegovina",
+            "BG" to "bulgaria", "CY" to "cyprus", "HR" to "croatia", "DK" to "denmark",
+            "EE" to "estonia", "FI" to "finland", "FR" to "france", "DE" to "germany",
+            "GR" to "greece", "IE" to "ireland", "IS" to "iceland", "LV" to "latvia",
+            "LT" to "lithuania", "LU" to "luxembourg", "MK" to "north-macedonia", "MT" to "malta",
+            "MD" to "moldova", "ME" to "montenegro", "NO" to "norway", "NL" to "netherlands",
+            "PL" to "poland", "PT" to "portugal", "GB" to "united-kingdom", "CZ" to "czechia",
+            "RO" to "romania", "RS" to "serbia", "SK" to "slovakia", "SI" to "slovenia",
+            "ES" to "spain", "SE" to "sweden", "CH" to "switzerland", "HU" to "hungary",
         )
     }
 }

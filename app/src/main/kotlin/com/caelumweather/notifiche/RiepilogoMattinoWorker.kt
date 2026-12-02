@@ -23,10 +23,10 @@ import com.caelumweather.R
 import com.caelumweather.data.AlertLevel
 import com.caelumweather.data.DayForecast
 import com.caelumweather.data.HourForecast
-import com.caelumweather.data.ScortaPrevisioni
 import com.caelumweather.data.WeatherAlert
 import com.caelumweather.data.WeatherAlertsRepository
-import com.caelumweather.data.WeatherRepository
+import com.caelumweather.data.LimiteRichieste
+import com.caelumweather.data.PrevisioneCondivisa
 import com.caelumweather.data.Wmo
 import com.caelumweather.data.scartoDaIeri
 import com.caelumweather.data.scartoDaIeriEsteso
@@ -73,15 +73,15 @@ class RiepilogoMattinoWorker(contesto: Context, parametri: WorkerParameters) : C
             // Lo stesso modello dell'app: il riepilogo non deve dire un'altra
             // massima da quella che si legge aprendola.
             val modello = impostazioni.model
-            val risposta = WeatherRepository(posto, modello).loadWithBody().getOrNull()
+            val esito = PrevisioneCondivisa.carica(contesto.noBackupFilesDir, posto, modello)
+            val risposta = esito.getOrNull()
             if (risposta == null) {
                 // Qualche tentativo, poi si lascia perdere: un riepilogo delle
                 // sette che arriva a mezzogiorno non e' piu' un riepilogo, e
                 // `inTempo` lo scarterebbe comunque.
-                if (runAttemptCount < TENTATIVI) return Result.retry()
+                if (runAttemptCount < TENTATIVI && esito.exceptionOrNull() !is LimiteRichieste) return Result.retry()
             } else {
-                val (previsione, testo) = risposta
-                runCatching { ScortaPrevisioni.conserva(ScortaPrevisioni.file(contesto.noBackupFilesDir, posto, modello), testo) }
+                val (previsione, _) = risposta
                 val oggi = previsione.days.firstOrNull()
                 if (oggi != null) {
                     // Le allerte sono un di piu': se la fonte non risponde, il

@@ -11,13 +11,10 @@ import java.time.LocalDateTime
 import kotlin.math.roundToInt
 
 /**
- * Accesso a Open-Meteo con la sola HttpURLConnection della piattaforma.
- * Nessuna libreria di rete: la richiesta e' una sola e la risposta e' piccola.
+ * La previsione da Open-Meteo, con la HttpURLConnection della piattaforma.
  *
- * Le temperature arrivano sempre in gradi Celsius e la conversione avviene al
- * momento di scriverle. Chiedere i Fahrenheit all'API significherebbe rifare
- * l'intera richiesta per cambiare un'unita' di misura, cioe' restare fermi
- * davanti a una schermata vuota per una scelta che e' solo di scrittura.
+ * Le temperature arrivano sempre in Celsius e si convertono solo a schermo:
+ * cambiare unita' non richiede una nuova richiesta.
  */
 class WeatherRepository(
     private val place: Place = Place.FORLI,
@@ -34,24 +31,14 @@ class WeatherRepository(
     suspend fun load(): Result<Forecast> = loadWithBody().map { it.first }
 
     /**
-     * La previsione insieme alla risposta grezza da cui e' stata letta.
-     *
-     * Per chi deve conservarla: i widget tengono l'ultima risposta buona su
-     * disco e la rileggono con [parse] quando la rete non c'e' (vedi
-     * `widget/WidgetForecast.kt`). Conservare il testo e non la [Forecast]
-     * evita di dover serializzare il modello, e riletto passa dallo stesso
-     * parser di una risposta fresca. Il testo si restituisce solo dopo averlo
-     * letto: una risposta d'errore non diventa mai "l'ultima buona".
+     * La previsione insieme al testo da cui e' stata letta, per chi la conserva
+     * su disco ([ScortaPrevisioni]) e la rilegge con [parse]. Un errore non
+     * diventa mai "l'ultima buona": il testo torna solo dopo una lettura riuscita.
      */
     suspend fun loadWithBody(): Result<Pair<Forecast, String>> = withContext(Dispatchers.IO) {
         runCatching {
-            // Una coordinata non finita non si concatena in un URL: `NaN` ci
-            // finisce come testo, Open-Meteo lo rimanda indietro dentro il JSON
-            // e il fallimento si presenta come un errore di lettura del
-            // formato, dove non c'e' niente da capire. Meglio fermarsi qui, con
-            // il nome di chi ha portato il numero. La sorgente vera si tura a
-            // monte (vedi `DeviceLocation.describe`): questa e' la rete di
-            // sicurezza per una localita' salvata quando la falla c'era ancora.
+            // Una coordinata non finita finirebbe nell'URL come "NaN" e
+            // tornerebbe come errore di formato: meglio fermarsi qui.
             require(place.hasFiniteCoordinates) {
                 "Coordinate non utilizzabili per ${place.name}: " +
                     "${place.latitude}, ${place.longitude}"
@@ -64,7 +51,7 @@ class WeatherRepository(
     /** Legge una risposta di Open-Meteo, fresca o conservata. */
     fun parse(body: String): Forecast {
         val dto = json.decodeFromString<OpenMeteoResponse>(body)
-        if (dto.error == true) error(dto.reason ?: "Open-Meteo ha risposto con un errore")
+        if (dto.error == true) erroreOpenMeteo(dto.reason, "Open-Meteo")
         return dto.toForecast(place)
     }
 
@@ -73,14 +60,9 @@ class WeatherRepository(
         append("?latitude=").append(place.latitude)
         append("&longitude=").append(place.longitude)
         append("&timezone=auto")
-        // Otto e non sette: la striscia della settimana in fondo alla schermata
-        // principale mostra oggi piu' sette giorni. Open-Meteo arriva a sedici,
-        // quindi l'ottavo non costa una richiesta in piu' ne' un endpoint
-        // diverso - allunga soltanto la lista che gia' arriva.
+        // Oggi piu' sette giorni: la striscia della settimana.
         append("&forecast_days=8")
-        // Ieri, per poter dire "3 gradi piu' di ieri": stessa richiesta, una
-        // colonna in piu'. Chi legge la risposta lo stacca dalla settimana
-        // (`toForecast`), che continua a cominciare da oggi.
+        // Ieri, per "3 gradi piu' di ieri"; `toForecast` lo stacca dalla settimana.
         append("&past_days=1")
         append("&wind_speed_unit=ms")
         modelsQueryValue()?.let { append("&models=").append(it) }
@@ -90,15 +72,9 @@ class WeatherRepository(
     }
 
     /**
-     * Quale modello passare all'API.
-     *
-     * Con AUTO si lascia `best_match` di Open-Meteo: sceglie lui il modello
-     * piu' adatto per la posizione richiesta e garantisce sempre 7 giorni
-     * completi nel blocco `daily`. ICON-2I (ARPAE/ItaliaMeteo) e' piu'
-     * preciso per l'Italia nelle prime 72 ore, ma copre solo ~3 giorni nel
-     * blocco `daily` — i giorni 4-7 tornano con tempMax/tempMin nulli e la
-     * curva settimanale si interrompe a meta'. Per questo non viene piu'
-     * forzato in automatico: chi lo vuole lo sceglie dalle impostazioni.
+     * Il modello da chiedere. AUTO lascia `best_match`, che sceglie per la
+     * posizione e da' sempre i giorni completi; ICON-2I e' piu' preciso in
+     * Italia ma copre solo ~3 giorni, quindi lo si sceglie a mano.
      */
     private fun modelsQueryValue(): String? =
         if (model != WeatherModel.AUTO) model.apiValue else null
@@ -111,17 +87,7 @@ class WeatherRepository(
             "temperature_2m,relative_humidity_2m,apparent_temperature,dew_point_2m," +
                 "precipitation,weather_code,wind_speed_10m,wind_direction_10m,wind_gusts_10m,is_day"
 
-        /**
-         * Le grandezze orarie.
-         *
-         * La seconda meta' dell'elenco e' quella che mancava, e non era una
-         * dimenticanza innocua: senza vento orario il grafico del vento in
-         * modalita' GIORNO usciva vuoto, e umidita', rugiada e UV venivano
-         * presi dal blocco `current` - cioe' da adesso - e mostrati sotto
-         * un'intestazione che dichiarava tutt'altra ora.
-         *
-         * Costano poco: la risposta e' colonnare, e sono numeri.
-         */
+        /** Le grandezze orarie: servono ai grafici di ogni ora, non solo di adesso. */
         const val HOURLY_VARS =
             "temperature_2m,apparent_temperature,weather_code,precipitation," +
                 "precipitation_probability,is_day," +
@@ -137,19 +103,7 @@ class WeatherRepository(
                 "relative_humidity_2m_mean,dew_point_2m_mean,precipitation_hours," +
                 "rain_sum,snowfall_sum,sunshine_duration,sunrise,sunset"
 
-        // **Qui stava `loadNorm`, la media storica degli ultimi dieci anni.**
-        // Scriveva in `DayForecast.normTemp`, che non leggeva nessuno da quando
-        // il grafico che la mostrava e' uscito dalla schermata. Costava dieci
-        // richieste in fila all'archivio a ogni previsione, e la sua media
-        // divideva per dieci anche quando dieci anni non avevano risposto.
-        // Rimossa insieme a `ARCHIVE_ENDPOINT`, `NORM_YEARS`, `simpleHttpGet`,
-        // `ArchiveResponse` e `ArchiveDailyDto`. Se torna, torna col grafico.
-
-        /**
-         * Ricerca di localita' per nome, sempre su Open-Meteo e sempre senza
-         * chiave. Vive qui e non in una classe a parte perche' e' la stessa
-         * fonte: separarle darebbe l'idea di due servizi diversi.
-         */
+        /** Ricerca di localita' per nome, sulla geocodifica di Open-Meteo (senza chiave). */
         suspend fun search(query: String): Result<List<Place>> = withContext(Dispatchers.IO) {
             runCatching {
                 val trimmed = query.trim()
@@ -160,9 +114,7 @@ class WeatherRepository(
                     // I nomi dei posti nella lingua dell'app: "Londra" o "London".
                     append("&count=8&language=").append(tr("it", "en", "de", "fr", "es")).append("&format=json")
                 }
-                // Otto secondi e non dieci: qui si sta scrivendo in una
-                // casella, e chi scrive aspetta meno volentieri di chi ha
-                // appena aperto l'app.
+                // Otto secondi: chi scrive in una casella aspetta meno volentieri.
                 val body = httpGet(url, fonte = "la ricerca località", timeoutMs = 8_000)
                 val parsed = lenientJson
                     .decodeFromString<GeocodingResponse>(body)
@@ -173,6 +125,7 @@ class WeatherRepository(
                         country = hit.country,
                         latitude = hit.latitude,
                         longitude = hit.longitude,
+                        countryCode = hit.countryCode,
                     )
                 }
             }
@@ -181,33 +134,18 @@ class WeatherRepository(
 }
 
 /**
- * La barra racconta la giornata, non la settimana: l'API ne restituisce
- * centosessantotto, ma centosessantotto tratti in una barra sola sono
- * illeggibili.
- *
- * **Il taglio riguarda la barra, non la risposta.** Prima le altre
- * centoquarantaquattro venivano buttate via qui, e con loro qualunque
- * possibilita' di disegnare l'andamento orario di un giorno che non fosse
- * oggi: il dettaglio di mercoledi' non aveva niente da mostrare perche' il
- * repository aveva gia' deciso che non serviva a nessuno.
+ * La barra mostra una giornata: le prime ventiquattro ore. La risposta intera
+ * resta in `Forecast.allHours` per i grafici degli altri giorni.
  */
 private const val HOURS_IN_DAY = 24
 
 private fun <T> List<T>.at(index: Int): T? = getOrNull(index)
 
 /**
- * Quanta parte del cielo si vede coperta, non quanta ne conta il modello.
- *
- * **La nuvolosita' totale mette sullo stesso piano un velo di cirri e un
- * banco di strati.** Una giornata con cirri all'ottanta per cento e' una
- * giornata di sole, e la sala la dipingeva grigia sotto "Nuvole di passaggio"
- * mentre fuori splendeva: e' successo davvero. Le nubi basse e medie
- * contano per intero; le alte per un quarto, perche' il sole le attraversa.
- * Le quote si sommano come coperture indipendenti, che e' come le combina
- * il modello stesso: la probabilita' che un punto del cielo sia libero e' il
- * prodotto di quelle delle tre quote.
- *
- * Senza le quote - un modello che non le da' - resta il totale.
+ * Quanta parte del cielo si vede coperta. Le nubi basse e medie contano per
+ * intero, le alte per un quarto (il sole le attraversa: cirri all'80% sono una
+ * giornata di sole). Le quote si combinano come coperture indipendenti.
+ * Senza le quote resta il totale.
  */
 fun nuvolositaVisibile(totale: Int?, bassa: Int?, media: Int?, alta: Int?): Int? {
     if (bassa == null && media == null && alta == null) return totale
@@ -217,41 +155,19 @@ fun nuvolositaVisibile(totale: Int?, bassa: Int?, media: Int?, alta: Int?): Int?
 }
 
 /**
- * Il codice di un giorno, corretto quando dice precipitazione e i millimetri
- * no.
+ * Il codice meteo di un giorno, rifatto dalle sue ore quando quello del
+ * modello inganna. Il `weather_code` giornaliero di Open-Meteo e' il peggiore
+ * della giornata: un'ora di instabilita' sotto il decimo di millimetro da'
+ * "rovesci" a un giorno asciutto, e un'ora di nebbia o le nuvole della sera
+ * fanno "nebbia" o "coperto" di un giorno di sole.
  *
- * **Open-Meteo puo' dare "rovesci" a un giorno con zero millimetri.** Il 5
- * ottobre 2026 a Noceto la striscia mostrava le gocce su "oggi" mentre la sala
- * della pioggia diceva 0,0 mm e nessuna precipitazione attesa; nella cattura
- * della CI su Forli' il 6 ottobre aveva `weather_code` 80 con
- * `precipitation_sum` 0,0 e zero ore di precipitazione. Il codice giornaliero
- * e' il peggiore della giornata secondo il modello, e basta un'ora di
- * instabilita' sotto la soglia del decimo di millimetro per accenderlo.
- *
- * Solo con un totale **di zero esatto**: un decimo di millimetro e' una
- * pioviggine vera, e un totale che manca non autorizza a correggere niente.
- * Vale anche per i temporali: un temporale senza una goccia e' il caso piu'
- * raro, e l'avviso calcolato "Temporali" non deve accendersi su quello.
- *
- * **Lo stesso "peggiore della giornata" rovina anche i giorni asciutti.**
- * Parma, domenica 29 novembre 2026: le ore dicevano "Sereno" dalla
- * mezzanotte alle sei di sera, la striscia della settimana metteva su
- * domenica la nuvola con la nebbia e il riquadro scriveva "nebbia". Il
- * codice del giorno era 45, e nessuna ora visibile lo confermava; lo stesso
- * succede quando bastano le nuvole delle ultime ore della sera per fare
- * "coperto" di un giorno di sole.
- *
- * Quindi, quando il giorno e' asciutto (o lo e' diventato per la regola
- * sopra), il codice si rifa' dalle **ore di luce** di quel giorno, che sono
- * quelle a cui si pensa guardando l'icona di un giorno:
- * - nebbia solo se c'e' in almeno [ORE_DI_NEBBIA] di quelle ore: un'ora sola
- *   e' rumore del modello, tre sono una mattinata nel grigio;
- * - altrimenti il cielo della nuvolosita' visibile media, con le stesse
- *   soglie dei titoli delle ore (`cielo` in Racconto.kt), cosi' il giorno e le
- *   sue ore non possono dire due cieli diversi.
- *
- * Senza ore resta il codice del modello; se il modello diceva precipitazione
- * con zero millimetri, "coperto".
+ * - Con precipitazione vera (anche 0,1 mm) o un totale che manca, resta il
+ *   codice del modello.
+ * - Altrimenti decidono le ore di luce: nebbia solo se c'e' in almeno
+ *   [ORE_DI_NEBBIA] ore, se no la nuvolosita' visibile media con le stesse
+ *   soglie di `cielo` in Racconto.kt, cosi' il giorno e le sue ore non dicono
+ *   due cieli diversi.
+ * - Senza ore resta il codice del modello, o "coperto" se diceva pioggia.
  */
 fun codiceDelGiorno(codice: Int?, precipitazione: Double?, ore: List<HourForecast>): Int? {
     val bagnato = Wmo.family(codice).isWet()
@@ -284,24 +200,10 @@ fun codiceDelGiorno(codice: Int?, precipitazione: Double?, ore: List<HourForecas
 const val ORE_DI_NEBBIA = 3
 
 /**
- * Il codice di un'ora (o di adesso), corretto quando dice precipitazione e i
- * millimetri di quell'ora sono zero esatto. E' [codiceDelGiorno] un gradino
- * piu' giu', e serviva per la stessa ragione.
- *
- * **Il caso vero**: Forli', 15 novembre 2026, ore 13. Sala I scriveva
- * "Rovescio di meta' pomeriggio - Pioggia in corso" e faceva piovere il cielo;
- * la sala della pioggia, alla stessa ora, "0,0 mm, probabilita' 18 %, nessuna
- * precipitazione nelle prossime dodici ore". Le due leggevano due grandezze
- * diverse della stessa risposta: il `weather_code` dell'ora (rovesci) e la sua
- * `precipitation` (zero). Il codice giornaliero era gia' corretto dal 6
- * ottobre; quello orario no, ed e' lui che decidono titolo, scena, barra delle
- * ore e widget.
- *
- * Solo con zero esatto, come per il giorno: un decimo di millimetro e' una
- * pioggerella vera, e un valore che manca non autorizza a correggere. Al posto
- * del codice va il cielo che le nuvole dicono: coperto, molto nuvoloso o
- * poco nuvoloso; senza nuvolosita', coperto. Mai sereno: un modello che
- * vedeva instabilita' non vedeva un cielo limpido.
+ * Il codice di un'ora, corretto quando dice precipitazione e i millimetri di
+ * quell'ora sono zero esatto: al suo posto il cielo delle nuvole (coperto,
+ * molto o poco nuvoloso; coperto senza nuvolosita'), mai sereno.
+ * Decide titolo, scena, barra delle ore e widget.
  */
 fun codiceDellOra(codice: Int?, precipitazione: Double?, nuvolosita: Int?): Int? {
     val bagnato = Wmo.family(codice) in setOf(Wmo.Family.PIOGGIA, Wmo.Family.NEVE, Wmo.Family.TEMPORALE)
@@ -384,13 +286,9 @@ fun OpenMeteoResponse.toForecast(place: Place): Forecast {
         )
     }.orEmpty()
 
-    // **La settimana comincia da oggi, anche quando la risposta comincia da
-    // ieri.** Tutto cio' che conta indici - l'ora scelta, il giorno toccato, i
-    // widget - da' per scontato che il primo giorno sia oggi e la prima ora la
-    // sua mezzanotte. "Oggi" e' quello della localita', letto dal blocco
-    // `current`, non quello del telefono: a Tokyo e' gia' domani. Una scorta
-    // vecchia, salvata prima di `past_days`, non ha niente da staccare e passa
-    // com'e'.
+    // La settimana comincia da oggi anche quando la risposta comincia da ieri:
+    // tutto cio' che conta indici lo da' per scontato. "Oggi" e' quello del
+    // posto (blocco `current`), non del telefono.
     val oggiLi = current?.time?.take(10)?.let { runCatching { LocalDate.parse(it) }.getOrNull() }
     val staccato = oggiLi?.takeIf { oggi -> days.any { it.date == oggi } && days.first().date < oggi }
     val ieri = staccato?.let { oggi -> days.lastOrNull { it.date == oggi.minusDays(1) } }
@@ -425,8 +323,7 @@ fun OpenMeteoResponse.toForecast(place: Place): Forecast {
     )
 }
 
-// Il nome e' rimasto `italianShort` per non spostare i chiamanti: adesso dice
-// la sigla nella lingua dell'app (CONTESTO §49).
+// La sigla del giorno nella lingua dell'app (il nome e' rimasto per i chiamanti).
 private fun DayOfWeek.italianShort(): String = when (this) {
     DayOfWeek.MONDAY -> tr("LUN", "MON", "MO", "LUN", "LUN")
     DayOfWeek.TUESDAY -> tr("MAR", "TUE", "DI", "MAR", "MAR")
@@ -438,15 +335,8 @@ private fun DayOfWeek.italianShort(): String = when (this) {
 }
 
 /**
- * Il lettore JSON delle due chiamate accessorie, costruito una volta sola.
- *
- * Costruire un `Json` non e' gratis - il compilatore stesso lo segnala - e
- * questo veniva rifatto a ogni ricerca di localita' e a ogni richiesta della
- * norma storica, cioe' proprio dove si digita una lettera per volta.
- *
- * E' separato da quello dell'istanza (`json`, piu' permissivo) apposta: quello
- * legge la previsione, che ha campi nulli e valori da correggere; questi due
- * leggono risposte semplici e non hanno bisogno delle stesse concessioni.
+ * Il lettore JSON della ricerca, costruito una volta sola: si chiama a ogni
+ * lettera digitata. Piu' severo di quello della previsione.
  */
 private val lenientJson = Json {
     ignoreUnknownKeys = true

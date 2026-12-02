@@ -18,8 +18,8 @@ import androidx.work.WorkerParameters
 import com.caelumweather.MainActivity
 import com.caelumweather.R
 import com.caelumweather.data.HourForecast
-import com.caelumweather.data.ScortaPrevisioni
-import com.caelumweather.data.WeatherRepository
+import com.caelumweather.data.LimiteRichieste
+import com.caelumweather.data.PrevisioneCondivisa
 import com.caelumweather.data.Wmo
 import com.caelumweather.lingua.Lingue
 import com.caelumweather.lingua.tr
@@ -56,12 +56,12 @@ class OmbrelloWorker(contesto: Context, parametri: WorkerParameters) : Coroutine
         if (inTempo(adesso, ora) && PioggiaInArrivoWorker.puoNotificare(contesto)) {
             val posto = impostazioni.place
             val modello = impostazioni.model
-            val risposta = WeatherRepository(posto, modello).loadWithBody().getOrNull()
+            val esito = PrevisioneCondivisa.carica(contesto.noBackupFilesDir, posto, modello)
+            val risposta = esito.getOrNull()
             if (risposta == null) {
-                if (runAttemptCount < TENTATIVI) return Result.retry()
+                if (runAttemptCount < TENTATIVI && esito.exceptionOrNull() !is LimiteRichieste) return Result.retry()
             } else {
-                val (previsione, testo) = risposta
-                runCatching { ScortaPrevisioni.conserva(ScortaPrevisioni.file(contesto.noBackupFilesDir, posto, modello), testo) }
+                val (previsione, _) = risposta
                 val qui = previsione.nowThere()
                 testiOmbrello(posto.name, previsione.hoursOf(qui.toLocalDate()), qui)?.let { (titolo, corpo) ->
                     notifica(contesto, titolo, corpo)

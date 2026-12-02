@@ -11,6 +11,7 @@ import androidx.work.OneTimeWorkRequestBuilder
 import androidx.work.PeriodicWorkRequestBuilder
 import androidx.work.WorkManager
 import androidx.work.WorkerParameters
+import com.caelumweather.data.LimiteRichieste
 import java.util.concurrent.TimeUnit
 
 /**
@@ -36,6 +37,7 @@ class AggiornaWidgetWorker(contesto: Context, parametri: WorkerParameters) : Cor
         val prefs = WidgetPrefs(contesto)
         var tentati = 0
         var riusciti = 0
+        var occupato = false
         WidgetKind.entries.filter { it.needsPlace }.forEach { kind ->
             val ids = runCatching { manager.getGlanceIds(kind.widget().javaClass) }.getOrDefault(emptyList())
             ids.forEach { glanceId ->
@@ -46,11 +48,14 @@ class AggiornaWidgetWorker(contesto: Context, parametri: WorkerParameters) : Cor
                 // mentre questo lavoro gira la rete c'e'.
                 if (kind == WidgetKind.ARIA || kind == WidgetKind.MARE) return@forEach
                 tentati++
-                if (WidgetForecast.scarica(contesto, posto)) riusciti++
+                WidgetForecast.scarica(contesto, posto)
+                    .onSuccess { riusciti++ }
+                    .onFailure { if (it is LimiteRichieste) occupato = true }
             }
         }
         repaintWidgets(contesto)
-        return if (tentati > 0 && riusciti == 0) Result.retry() else Result.success()
+        // Su un rifiuto per quota non si ritenta: ci pensa il prossimo giro.
+        return if (tentati > 0 && riusciti == 0 && !occupato) Result.retry() else Result.success()
     }
 
     companion object {

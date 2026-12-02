@@ -397,6 +397,7 @@ class SettingsPrefs(private val context: Context) {
                 country = prefs[KEY_COUNTRY],
                 latitude = latitude,
                 longitude = longitude,
+                countryCode = prefs[KEY_COUNTRY_CODE],
             ).takeIf { it.hasFiniteCoordinates } ?: Place.FORLI
         } else {
             Place.FORLI
@@ -481,6 +482,7 @@ class SettingsPrefs(private val context: Context) {
             prefs[KEY_LON] = place.longitude
             place.admin?.let { prefs[KEY_ADMIN] = it } ?: prefs.remove(KEY_ADMIN)
             place.country?.let { prefs[KEY_COUNTRY] = it } ?: prefs.remove(KEY_COUNTRY)
+            place.countryCode?.let { prefs[KEY_COUNTRY_CODE] = it } ?: prefs.remove(KEY_COUNTRY_CODE)
         }
     }
 
@@ -630,6 +632,7 @@ class SettingsPrefs(private val context: Context) {
         val KEY_NAME = stringPreferencesKey("localita_nome")
         val KEY_ADMIN = stringPreferencesKey("localita_regione")
         val KEY_COUNTRY = stringPreferencesKey("localita_paese")
+        val KEY_COUNTRY_CODE = stringPreferencesKey("localita_paese_codice")
         val KEY_LAT = doublePreferencesKey("localita_lat")
         val KEY_LON = doublePreferencesKey("localita_lon")
         val KEY_UNIT = stringPreferencesKey("unita")

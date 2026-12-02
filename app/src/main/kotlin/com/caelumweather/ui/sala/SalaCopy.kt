@@ -7,57 +7,48 @@ import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.ui.Modifier
 import com.caelumweather.prefs.CaptionStyle
 
-/**
- * Le didascalie di Sala I: titolo e corpo per ognuna delle ventiquattro
- * combinazioni fase x tempo, portate dal prototipo. Sono testo, non dati —
- * i numeri che le accompagnano (temperatura, ora, percepiti) restano quelli
- * veri della previsione.
+/*
+ * Le didascalie di Sala I: titolo e corpo per ogni combinazione fase x tempo,
+ * usati quando il racconto delle ore (Racconto.kt) non ha un titolo suo.
  */
+// I titoli dicono solo cio' che il codice del tempo e l'ora sanno: niente
+// paesaggi, durate o temperature che i dati non confermano.
 private val SalaTitles: Map<SalaCondition, Map<SalaPhase, String>> get() = mapOf(
     SalaCondition.SERENO to mapOf(
-        SalaPhase.ALBA to tr("Alba limpida sopra la pianura", "Clear dawn over the plain", "Klare Morgendämmerung über der Ebene", "Aube limpide sur la plaine", "Amanecer limpio sobre la llanura"),
-        SalaPhase.GIORNO to tr("Pieno sole, aria calda", "Full sun, warm air", "Volle Sonne, warme Luft", "Plein soleil, air chaud", "Pleno sol, aire cálido"),
-        SalaPhase.TRAMONTO to tr("Tramonto senza una nuvola", "Sunset without a cloud", "Sonnenuntergang ohne eine Wolke", "Coucher de soleil sans un nuage", "Atardecer sin una nube"),
-        SalaPhase.NOTTE to tr("Notte serena, aria ferma", "Clear night, still air", "Klare Nacht, ruhige Luft", "Nuit claire, air calme", "Noche despejada, aire en calma"),
+        SalaPhase.ALBA to tr("Alba serena", "Clear dawn", "Klare Morgendämmerung", "Aube dégagée", "Amanecer despejado"),
+        SalaPhase.GIORNO to tr("Cielo sereno", "Clear sky", "Klarer Himmel", "Ciel dégagé", "Cielo despejado"),
+        SalaPhase.TRAMONTO to tr("Tramonto senza nuvole", "Cloudless sunset", "Wolkenloser Sonnenuntergang", "Coucher de soleil sans nuages", "Atardecer sin nubes"),
+        SalaPhase.NOTTE to tr("Notte serena", "Clear night", "Klare Nacht", "Nuit claire", "Noche despejada"),
     ),
     SalaCondition.NUVOLOSO to mapOf(
-        SalaPhase.ALBA to tr("Luce filtrata dalle nubi alte", "Light filtered by high clouds", "Licht, gefiltert von hohen Wolken", "Lumière filtrée par les nuages élevés", "Luz filtrada por las nubes altas"),
-        SalaPhase.GIORNO to tr("Nuvole di passaggio", "Passing clouds", "Durchziehende Wolken", "Nuages de passage", "Nubes de paso"),
-        SalaPhase.TRAMONTO to tr("Cielo coperto verso sera", "Clouding over towards evening", "Bedeckt gegen Abend", "Ciel couvert vers le soir", "Cielo cubierto hacia la tarde"),
-        // Diceva "niente stelle", e da questo giro le stelle si vedono
-        // **attraverso** le nuvole - le nubi non le spengono, le coprono. Una
-        // didascalia che smentisce cio' che si ha sotto gli occhi toglie
-        // credito anche alle altre sei.
-        SalaPhase.NOTTE to tr("Notte coperta, poche stelle", "Overcast night, few stars", "Bedeckte Nacht, wenige Sterne", "Nuit couverte, peu d'étoiles", "Noche cubierta, pocas estrellas"),
+        SalaPhase.ALBA to tr("Alba tra le nuvole", "Cloudy dawn", "Bewölkte Morgendämmerung", "Aube nuageuse", "Amanecer nublado"),
+        SalaPhase.GIORNO to tr("Cielo nuvoloso", "Cloudy sky", "Bewölkter Himmel", "Ciel nuageux", "Cielo nuboso"),
+        SalaPhase.TRAMONTO to tr("Sera nuvolosa", "Cloudy evening", "Bewölkter Abend", "Soirée nuageuse", "Tarde nublada"),
+        SalaPhase.NOTTE to tr("Notte nuvolosa", "Cloudy night", "Bewölkte Nacht", "Nuit nuageuse", "Noche nublada"),
     ),
     SalaCondition.PIOGGIA to mapOf(
-        SalaPhase.ALBA to tr("Piove dalle prime luci", "Raining since first light", "Regen seit dem ersten Licht", "Il pleut depuis les premières lueurs", "Llueve desde las primeras luces"),
-        SalaPhase.GIORNO to tr("Rovescio di metà pomeriggio", "Mid-afternoon shower", "Schauer am Nachmittag", "Averse de milieu d'après-midi", "Chubasco de media tarde"),
-        SalaPhase.TRAMONTO to tr("Pioggia fino a notte", "Rain until nightfall", "Regen bis in die Nacht", "Pluie jusqu'à la nuit", "Lluvia hasta la noche"),
+        SalaPhase.ALBA to tr("Pioggia all'alba", "Rain at dawn", "Regen in der Morgendämmerung", "Pluie à l'aube", "Lluvia al amanecer"),
+        SalaPhase.GIORNO to tr("Piove", "Raining", "Es regnet", "Il pleut", "Llueve"),
+        SalaPhase.TRAMONTO to tr("Pioggia in serata", "Rain this evening", "Regen am Abend", "Pluie en soirée", "Lluvia por la tarde"),
         SalaPhase.NOTTE to tr("Pioggia nella notte", "Rain in the night", "Regen in der Nacht", "Pluie dans la nuit", "Lluvia en la noche"),
     ),
-    // **Qui c'era la grandine, e sopra una nevicata si leggeva "Pioggia".** I
-    // codici della neve - 71, 73, 75 - cadevano in PIOGGIA, e quelli dei
-    // rovesci di neve - 77, 85, 86 - in una "grandine" che i codici WMO di
-    // questa app non hanno mai contenuto. Adesso la neve ha le sue parole, e la
-    // grandine resta dov'e' davvero: dentro il temporale che la fa.
     SalaCondition.NEVE to mapOf(
-        SalaPhase.ALBA to tr("Neve dalle prime luci", "Snow since first light", "Schnee seit dem ersten Licht", "Neige depuis les premières lueurs", "Nieve desde las primeras luces"),
+        SalaPhase.ALBA to tr("Neve all'alba", "Snow at dawn", "Schnee in der Morgendämmerung", "Neige à l'aube", "Nieve al amanecer"),
         SalaPhase.GIORNO to tr("Nevica", "Snowing", "Es schneit", "Il neige", "Nieva"),
-        SalaPhase.TRAMONTO to tr("Neve fino a sera", "Snow until evening", "Schnee bis zum Abend", "Neige jusqu'au soir", "Nieve hasta la tarde"),
+        SalaPhase.TRAMONTO to tr("Neve in serata", "Snow this evening", "Schnee am Abend", "Neige en soirée", "Nieve por la tarde"),
         SalaPhase.NOTTE to tr("Neve nella notte", "Snow in the night", "Schnee in der Nacht", "Neige dans la nuit", "Nieve en la noche"),
     ),
     SalaCondition.TEMPORALE to mapOf(
         SalaPhase.ALBA to tr("Temporale all'alba", "Thunderstorm at dawn", "Gewitter in der Morgendämmerung", "Orage à l'aube", "Tormenta al amanecer"),
-        SalaPhase.GIORNO to tr("Temporale sul pomeriggio", "Afternoon thunderstorm", "Gewitter am Nachmittag", "Orage dans l'après-midi", "Tormenta por la tarde"),
-        SalaPhase.TRAMONTO to tr("Temporale al tramonto", "Thunderstorm at sunset", "Gewitter bei Sonnenuntergang", "Orage au coucher du soleil", "Tormenta al atardecer"),
-        SalaPhase.NOTTE to tr("Temporale notturno", "Night-time thunderstorm", "Nächtliches Gewitter", "Orage nocturne", "Tormenta nocturna"),
+        SalaPhase.GIORNO to tr("Temporale", "Thunderstorm", "Gewitter", "Orage", "Tormenta"),
+        SalaPhase.TRAMONTO to tr("Temporale in serata", "Thunderstorm this evening", "Gewitter am Abend", "Orage en soirée", "Tormenta por la tarde"),
+        SalaPhase.NOTTE to tr("Temporale nella notte", "Thunderstorm in the night", "Gewitter in der Nacht", "Orage dans la nuit", "Tormenta en la noche"),
     ),
     SalaCondition.TEMPORALE_GRANDINE to mapOf(
         SalaPhase.ALBA to tr("Temporale e grandine all'alba", "Thunderstorm and hail at dawn", "Gewitter und Hagel in der Morgendämmerung", "Orage et grêle à l'aube", "Tormenta y granizo al amanecer"),
         SalaPhase.GIORNO to tr("Temporale con grandine", "Thunderstorm with hail", "Gewitter mit Hagel", "Orage avec grêle", "Tormenta con granizo"),
-        SalaPhase.TRAMONTO to tr("Temporale e grandine a sera", "Thunderstorm and hail in the evening", "Gewitter und Hagel am Abend", "Orage et grêle le soir", "Tormenta y granizo al anochecer"),
-        SalaPhase.NOTTE to tr("Temporale e grandine di notte", "Thunderstorm and hail at night", "Gewitter und Hagel in der Nacht", "Orage et grêle la nuit", "Tormenta y granizo de noche"),
+        SalaPhase.TRAMONTO to tr("Temporale e grandine in serata", "Thunderstorm and hail this evening", "Gewitter und Hagel am Abend", "Orage et grêle en soirée", "Tormenta y granizo por la tarde"),
+        SalaPhase.NOTTE to tr("Temporale e grandine nella notte", "Thunderstorm and hail in the night", "Gewitter und Hagel in der Nacht", "Orage et grêle dans la nuit", "Tormenta y granizo en la noche"),
     ),
 )
 
