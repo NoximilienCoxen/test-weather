@@ -1,43 +1,43 @@
 === modelli accettati (dall'errore su un nome inventato) ===
-{"error":true,"reason":"Invalid value: Cannot initialize MultiDomains from invalid String value zzz"}
+{"reason":"Invalid value: Cannot initialize MultiDomains from invalid String value zzz","error":true}
 
 === copertura reale sui due punti ===
   best_match
-    Noceto   48/48 ore  quota 74.0 m  prime [6.3, 6.1, 6.1]
-    Forli    48/48 ore  quota 40.0 m  prime [7.2, 6.9, 6.6]
+    Noceto   48/48 ore  quota 74.0 m  prime [-2.5, -2.8, -2.9]
+    Forli    48/48 ore  quota 40.0 m  prime [0.1, -0.3, -0.7]
   italia_meteo_arpae_icon_2i
-    Noceto   48/48 ore  quota 74.0 m  prime [5.9, 5.5, 4.6]
-    Forli    48/48 ore  quota 40.0 m  prime [7.4, 6.7, 6.5]
+    Noceto   48/48 ore  quota 74.0 m  prime [-1.5, -1.4, -1.4]
+    Forli    48/48 ore  quota 40.0 m  prime [0.9, 0.5, 0.4]
   icon_d2
-    Noceto   48/48 ore  quota 74.0 m  prime [6.3, 6.1, 6.1]
-    Forli    48/48 ore  quota 40.0 m  prime [7.2, 6.9, 6.6]
+    Noceto   48/48 ore  quota 74.0 m  prime [-2.5, -2.8, -2.9]
+    Forli    48/48 ore  quota 40.0 m  prime [0.1, -0.3, -0.7]
   icon_eu
-    Noceto   48/48 ore  quota 74.0 m  prime [5.7, 5.6, 5.5]
-    Forli    48/48 ore  quota 40.0 m  prime [6.6, 6.5, 6.4]
+    Noceto   48/48 ore  quota 74.0 m  prime [-2.9, -2.9, -2.8]
+    Forli    48/48 ore  quota 40.0 m  prime [-1.0, -1.2, -1.5]
   icon_seamless
-    Noceto   48/48 ore  quota 74.0 m  prime [6.3, 6.1, 6.1]
-    Forli    48/48 ore  quota 40.0 m  prime [7.2, 6.9, 6.6]
+    Noceto   48/48 ore  quota 74.0 m  prime [-2.5, -2.8, -2.9]
+    Forli    48/48 ore  quota 40.0 m  prime [0.1, -0.3, -0.7]
   ecmwf_ifs025
-    Noceto   48/48 ore  quota 74.0 m  prime [5.8, 5.4, 4.9]
-    Forli    48/48 ore  quota 40.0 m  prime [6.5, 6.5, 6.6]
+    Noceto   48/48 ore  quota 74.0 m  prime [-1.1, -0.6, 0.3]
+    Forli    48/48 ore  quota 40.0 m  prime [-0.9, -0.8, -0.5]
   ecmwf_aifs025_single
-    Noceto   48/48 ore  quota 74.0 m  prime [6.0, 5.8, 5.5]
-    Forli    48/48 ore  quota 40.0 m  prime [6.5, 6.2, 5.8]
+    Noceto   48/48 ore  quota 74.0 m  prime [-1.8, -2.2, -2.6]
+    Forli    48/48 ore  quota 40.0 m  prime [-1.3, -1.8, -2.3]
   meteofrance_seamless
-    Noceto   48/48 ore  quota 74.0 m  prime [4.4, 3.8, 3.3]
-    Forli    48/48 ore  quota 40.0 m  prime [7.2, 7.1, 6.4]
+    Noceto   48/48 ore  quota 74.0 m  prime [0.9, 0.0, -0.6]
+    Forli    48/48 ore  quota 40.0 m  prime [1.9, 1.5, 1.3]
   arpae_cosmo_5m
-    Noceto    HTTP 400  {"error":true,"reason":"ARPAE COSMO models are not available anymore"}
+    Noceto    HTTP 400  {"reason":"ARPAE COSMO models are not available anymore","error":true}
     Forli     HTTP 400  {"error":true,"reason":"ARPAE COSMO models are not available anymore"}
   gfs_seamless
-    Noceto   48/48 ore  quota 74.0 m  prime [7.2, 7.1, 6.9]
-    Forli    48/48 ore  quota 40.0 m  prime [7.7, 7.8, 7.9]
+    Noceto   48/48 ore  quota 74.0 m  prime [1.4, 1.4, 1.4]
+    Forli    48/48 ore  quota 40.0 m  prime [1.9, 1.5, 1.3]
   knmi_seamless
-    Noceto   48/48 ore  quota 74.0 m  prime [6.0, 4.6, 5.0]
-    Forli    48/48 ore  quota 40.0 m  prime [6.9, 6.1, 6.1]
+    Noceto   48/48 ore  quota 74.0 m  prime [-1.6, -1.6, -2.2]
+    Forli    48/48 ore  quota 40.0 m  prime [0.7, 0.3, 0.2]
   ukmo_seamless
-    Noceto   48/48 ore  quota 74.0 m  prime [6.5, 5.6, 6.4]
-    Forli    48/48 ore  quota 40.0 m  prime [6.1, 6.2, 6.2]
+    Noceto   48/48 ore  quota 74.0 m  prime [-1.6, -1.8, -2.5]
+    Forli    48/48 ore  quota 40.0 m  prime [-1.0, -1.2, -1.4]
 
 === modelli regionali fuori dal loro dominio ===
   italia_meteo_arpae_icon_2i
@@ -46,15 +46,15 @@
     Singapore HTTP 400  {"reason":"No data is available for this location","error":true}
     NewYork   HTTP 400  {"reason":"No data is available for this location","error":true}
   icon_d2
-    Londra   48/48 ore  quota 29.0 m  prime [4.8, 5.2, 5.5]
+    Londra   48/48 ore  quota 29.0 m  prime [12.9, 13.2, 13.1]
     Bergen    HTTP 400  {"reason":"No data is available for this location","error":true}
-    Singapore HTTP 400  {"reason":"No data is available for this location","error":true}
-    NewYork   HTTP 400  {"error":true,"reason":"No data is available for this location"}
+    Singapore HTTP 400  {"error":true,"reason":"No data is available for this location"}
+    NewYork   HTTP 400  {"reason":"No data is available for this location","error":true}
   meteofrance_seamless
-    Londra   48/48 ore  quota 29.0 m  prime [5.2, 6.2, 5.5]
-    Bergen   48/48 ore  quota 17.0 m  prime [4.8, 5.0, 5.1]
-    Singapore 48/48 ore  quota 39.0 m  prime [26.0, 26.2, 26.6]
-    NewYork  48/48 ore  quota 27.0 m  prime [7.7, 7.3, 6.8]
+    Londra   48/48 ore  quota 29.0 m  prime [12.1, 12.4, 12.8]
+    Bergen   48/48 ore  quota 17.0 m  prime [10.1, 9.9, 9.5]
+    Singapore 48/48 ore  quota 39.0 m  prime [27.4, 27.6, 27.9]
+    NewYork  48/48 ore  quota 27.0 m  prime [6.2, 5.6, 5.1]
 
 === chi risponde sotto best_match, nel mondo ===
   Tokyo          best_match = jma_seamless

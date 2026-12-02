@@ -10,67 +10,257 @@
     "type": "FeatureCollection",
     "features": [
         {
-            "id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.c189e7c8c1888e0b34c08b271e4a8052d7b8990e.002.1",
+            "id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.66175c22a547f30ccd9d6f0773045122346dfdd6.002.1",
             "type": "Feature",
             "geometry": null,
             "properties": {
-                "@id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.c189e7c8c1888e0b34c08b271e4a8052d7b8990e.002.1",
+                "@id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.66175c22a547f30ccd9d6f0773045122346dfdd6.002.1",
                 "@type": "wx:Alert",
-                "id": "urn:oid:2.49.0.1.840.0.c189e7c8c1888e0b34c08b271e4a8052d7b8990e.002.1",
-                "areaDesc": "Central Siskiyou County",
+                "id": "urn:oid:2.49.0.1.840.0.66175c22a547f30ccd9d6f0773045122346dfdd6.002.1",
+                "areaDesc": "Ventura County Beaches",
                 "geocode": {
                     "SAME": [
-                        "006093"
+                        "006111"
                     ],
                     "UGC": [
-                        "CAZ081"
+                        "CAZ354"
                     ]
                 },
                 "affectedZones": [
-                    "https://api.weather.gov/zones/forecast/CAZ081"
+                    "https://api.weather.gov/zones/forecast/CAZ354"
                 ],
                 "references": [
                     {
-                        "@id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.c5e8b1677e778e1fcea584ee9ea9f20fe5aa2f34.002.1",
-                        "identifier": "urn:oid:2.49.0.1.840.0.c5e8b1677e778e1fcea584ee9ea9f20fe5aa2f34.002.1",
+                        "@id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.0d84e4cda7ec193be9599d004b2c538e4e58c4bf.002.1",
+                        "identifier": "urn:oid:2.49.0.1.840.0.0d84e4cda7ec193be9599d004b2c538e4e58c4bf.002.1",
                         "sender": "w-nws.webmaster@noaa.gov",
-                        "sent": "2026-11-28T01:05:00-08:00"
+                        "sent": "2026-12-01T19:44:00-08:00"
                     },
                     {
-                        "@id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.7478cb89c25376a41784dc01a6338551315877c1.002.1",
-                        "identifier": "urn:oid:2.49.0.1.840.0.7478cb89c25376a41784dc01a6338551315877c1.002.1",
+                        "@id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.9ce280a2c678e235f0eb295bcde3f75d4b1db894.002.1",
+                        "identifier": "urn:oid:2.49.0.1.840.0.9ce280a2c678e235f0eb295bcde3f75d4b1db894.002.1",
                         "sender": "w-nws.webmaster@noaa.gov",
-                        "sent": "2026-11-28T08:55:00-08:00"
+                        "sent": "2026-12-01T19:48:00-08:00"
                     }
                 ],
-                "sent": "2026-11-28T12:52:00-08:00",
-                "effective": "2026-11-28T12:52:00-08:00",
-                "onset": "2026-11-29T04:00:00-08:00",
-                "expires": "2026-11-29T04:00:00-08:00",
-                "ends": "2026-11-30T01:00:00-08:00",
+                "sent": "2026-12-02T13:30:00-08:00",
+                "effective": "2026-12-02T13:30:00-08:00",
+                "onset": "2026-12-02T13:30:00-08:00",
+                "expires": "2026-12-03T03:00:00-08:00",
+                "ends": "2026-12-03T03:00:00-08:00",
+                "status": "Actual",
+                "messageType": "Update",
+                "category": "Met",
+                "severity": "Minor",
+                "certainty": "Likely",
+                "urgency": "Expected",
+                "event": "High Surf Advisory",
+                "sender": "w-nws.webmaster@noaa.gov",
+                "senderName": "NWS Los Angeles/Oxnard CA",
+                "headline": "High Surf Advisory issued December 2 at 1:30PM PST until December 3 at 3:00AM PST by NWS Los Angeles/Oxnard CA",
+                "description": "* WHAT...Large breaking waves of 5 to 8 feet with local sets to 10\nfeet and dangerous rip currents.\n\n* WHERE...Ventura County Beaches.\n\n* WHEN...Until 3 AM PST Thursday.\n\n* IMPACTS...There is an increased risk for ocean drowning. Rip\ncurrents can pull swimmers and surfers out to sea. Large\nbreaking waves can cause injury, wash people off beaches and\nrocks, and capsize small boats near shore.\n\n* ADDITIONAL DETAILS...Around high tide, there may be some minor\ncoastal flooding. Additional High Surf Advisories are likely as\nearly as late Thursday night.",
+                "instruction": "Remain out of the water due to dangerous surf conditions, or stay\nnear occupied lifeguard towers. Rock jetties can be deadly in\nsuch conditions, stay off the rocks.",
+                "response": "Avoid",
+                "note": null,
+                "parameters": {
+                    "AWIPSidentifier": [
+                        "CFWLOX"
+                    ],
+                    "WMOidentifier": [
+                        "WHUS46 KLOX 022130"
+                    ],
+                    "NWSheadline": [
+                        "HIGH SURF ADVISORY NOW IN EFFECT UNTIL 3 AM PST THURSDAY"
+                    ],
+                    "BLOCKCHANNEL": [
+                        "EAS",
+                        "NWEM",
+                        "CMAS"
+                    ],
+                    "VTEC": [
+                        "/O.EXT.KLOX.SU.Y.0028.000000T0000Z-261203T1100Z/"
+                    ],
+                    "eventEndingTime": [
+                        "2026-12-03T03:00:00-08:00"
+                    ],
+                    "expiredReferences": [
+                        "w-nws.webmaster@noaa.gov,urn:oid:2.49.0.1.840.0.1a2243d6148a74a5c511480b97187db374fde4a6.002.1,2026-12-01T08:27:00-08:00 w-nws.webmaster@noaa.gov,urn:oid:2.49.0.1.840.0.b745678f9427afcc1f9d2b3d605959c88893b170.002.1,2026-11-30T10:46:00-08:00"
+                    ]
+                },
+                "scope": "Public",
+                "code": "IPAWSv1.0",
+                "language": "en-US",
+                "web": "http://www.weather.gov",
+                "eventCode": {
+                    "SAME": [
+                        "NWS"
+                    ],
+                    "NationalWeatherService": [
+                        "SUY"
+                    ]
+                }
+            }
+        },
+        {
+            "id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.66175c22a547f30ccd9d6f0773045122346dfdd6.003.1",
+            "type": "Feature",
+            "geometry": null,
+            "properties": {
+                "@id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.66175c22a547f30ccd9d6f0773045122346dfdd6.003.1",
+                "@type": "wx:Alert",
+                "id": "urn:oid:2.49.0.1.840.0.66175c22a547f30ccd9d6f0773045122346dfdd6.003.1",
+                "areaDesc": "Catalina and Santa Barbara Islands; Malibu Coast; Los Angeles County Beaches",
+                "geocode": {
+                    "SAME": [
+                        "006037"
+                    ],
+                    "UGC": [
+                        "CAZ087",
+                        "CAZ362",
+                        "CAZ366"
+                    ]
+                },
+                "affectedZones": [
+                    "https://api.weather.gov/zones/forecast/CAZ087",
+                    "https://api.weather.gov/zones/forecast/CAZ362",
+                    "https://api.weather.gov/zones/forecast/CAZ366"
+                ],
+                "references": [
+                    {
+                        "@id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.0d84e4cda7ec193be9599d004b2c538e4e58c4bf.003.1",
+                        "identifier": "urn:oid:2.49.0.1.840.0.0d84e4cda7ec193be9599d004b2c538e4e58c4bf.003.1",
+                        "sender": "w-nws.webmaster@noaa.gov",
+                        "sent": "2026-12-01T19:44:00-08:00"
+                    },
+                    {
+                        "@id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.9ce280a2c678e235f0eb295bcde3f75d4b1db894.003.1",
+                        "identifier": "urn:oid:2.49.0.1.840.0.9ce280a2c678e235f0eb295bcde3f75d4b1db894.003.1",
+                        "sender": "w-nws.webmaster@noaa.gov",
+                        "sent": "2026-12-01T19:48:00-08:00"
+                    }
+                ],
+                "sent": "2026-12-02T13:30:00-08:00",
+                "effective": "2026-12-02T13:30:00-08:00",
+                "onset": "2026-12-02T13:30:00-08:00",
+                "expires": "2026-12-03T03:00:00-08:00",
+                "ends": "2026-12-03T03:00:00-08:00",
+                "status": "Actual",
+                "messageType": "Update",
+                "category": "Met",
+                "severity": "Minor",
+                "certainty": "Likely",
+                "urgency": "Expected",
+                "event": "High Surf Advisory",
+                "sender": "w-nws.webmaster@noaa.gov",
+                "senderName": "NWS Los Angeles/Oxnard CA",
+                "headline": "High Surf Advisory issued December 2 at 1:30PM PST until December 3 at 3:00AM PST by NWS Los Angeles/Oxnard CA",
+                "description": "* WHAT...Large breaking waves of 4 to 7 feet with local sets to 10\nfeet and dangerous rip currents.\n\n* WHERE...Catalina and Santa Barbara Islands, Malibu Coast and\nLos Angeles County Beaches.\n\n* WHEN...Until 3 AM PST Thursday.\n\n* IMPACTS...There is an increased risk for ocean drowning. Rip\ncurrents can pull swimmers and surfers out to sea. Large\nbreaking waves can cause injury, wash people off beaches and\nrocks, and capsize small boats near shore.\n\n* ADDITIONAL DETAILS...Around high tide, there may be some minor\ncoastal flooding. Additional High Surf Advisories are possible\nas early as late Thursday night.",
+                "instruction": "Remain out of the water due to dangerous surf conditions, or stay\nnear occupied lifeguard towers. Rock jetties can be deadly in\nsuch conditions, stay off the rocks.",
+                "response": "Avoid",
+                "note": null,
+                "parameters": {
+                    "AWIPSidentifier": [
+                        "CFWLOX"
+                    ],
+                    "WMOidentifier": [
+                        "WHUS46 KLOX 022130"
+                    ],
+                    "NWSheadline": [
+                        "HIGH SURF ADVISORY NOW IN EFFECT UNTIL 3 AM PST THURSDAY"
+                    ],
+                    "BLOCKCHANNEL": [
+                        "EAS",
+                        "NWEM",
+                        "CMAS"
+                    ],
+                    "VTEC": [
+                        "/O.EXT.KLOX.SU.Y.0028.000000T0000Z-261203T1100Z/"
+                    ],
+                    "eventEndingTime": [
+                        "2026-12-03T03:00:00-08:00"
+                    ],
+                    "expiredReferences": [
+                        "w-nws.webmaster@noaa.gov,urn:oid:2.49.0.1.840.0.1a2243d6148a74a5c511480b97187db374fde4a6.003.1,2026-12-01T08:27:00-08:00 w-nws.webmaster@noaa.gov,urn:oid:2.49.0.1.840.0.b745678f9427afcc1f9d2b3d605959c88893b170.003.1,2026-11-30T10:46:00-08:00"
+                    ]
+                },
+                "scope": "Public",
+                "code": "IPAWSv1.0",
+                "language": "en-US",
+                "web": "http://www.weather.gov",
+                "eventCode": {
+                    "SAME": [
+                        "NWS"
+                    ],
+                    "NationalWeatherService": [
+                        "SUY"
+                    ]
+                }
+            }
+        },
+        {
+            "id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.66175c22a547f30ccd9d6f0773045122346dfdd6.004.1",
+            "type": "Feature",
+            "geometry": null,
+            "properties": {
+                "@id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.66175c22a547f30ccd9d6f0773045122346dfdd6.004.1",
+                "@type": "wx:Alert",
+                "id": "urn:oid:2.49.0.1.840.0.66175c22a547f30ccd9d6f0773045122346dfdd6.004.1",
+                "areaDesc": "Santa Barbara County Southwestern Coast; Santa Barbara County Southeastern Coast",
+                "geocode": {
+                    "SAME": [
+                        "006083"
+                    ],
+                    "UGC": [
+                        "CAZ349",
+                        "CAZ350"
+                    ]
+                },
+                "affectedZones": [
+                    "https://api.weather.gov/zones/forecast/CAZ349",
+                    "https://api.weather.gov/zones/forecast/CAZ350"
+                ],
+                "references": [
+                    {
+                        "@id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.0d84e4cda7ec193be9599d004b2c538e4e58c4bf.004.1",
+                        "identifier": "urn:oid:2.49.0.1.840.0.0d84e4cda7ec193be9599d004b2c538e4e58c4bf.004.1",
+                        "sender": "w-nws.webmaster@noaa.gov",
+                        "sent": "2026-12-01T19:44:00-08:00"
+                    },
+                    {
+                        "@id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.9ce280a2c678e235f0eb295bcde3f75d4b1db894.004.1",
+                        "identifier": "urn:oid:2.49.0.1.840.0.9ce280a2c678e235f0eb295bcde3f75d4b1db894.004.1",
+                        "sender": "w-nws.webmaster@noaa.gov",
+                        "sent": "2026-12-01T19:48:00-08:00"
+                    }
+                ],
+                "sent": "2026-12-02T13:30:00-08:00",
+                "effective": "2026-12-02T13:30:00-08:00",
+                "onset": "2026-12-02T13:30:00-08:00",
+                "expires": "2026-12-03T03:00:00-08:00",
+                "ends": "2026-12-03T03:00:00-08:00",
                 "status": "Actual",
                 "messageType": "Update",
                 "category": "Met",
                 "severity": "Moderate",
                 "certainty": "Likely",
                 "urgency": "Expected",
-                "event": "Wind Advisory",
+                "event": "Beach Hazards Statement",
                 "sender": "w-nws.webmaster@noaa.gov",
-                "senderName": "NWS Medford OR",
-                "headline": "Wind Advisory issued November 28 at 12:52PM PST until November 30 at 1:00AM PST by NWS Medford OR",
-                "description": "* WHAT...South winds 25 to 35 mph with gusts up to 55 mph expected.\n\n* WHERE...Central Siskiyou County. This includes Weed, Gazelle,\nGrenada, and Montague.  This includes portions of Interstate 5 and\nHighway 97.\n\n* WHEN...From 4 AM Sunday to 1 AM PST Monday. Winds will be strongest\nduring the late morning and afternoon.\n\n* IMPACTS...Gusty winds will blow around unsecured objects. Tree\nlimbs could be blown down and a few power outages may result.",
-                "instruction": "Winds this strong can make driving difficult, especially for high\nprofile vehicles. Use extra caution.",
-                "response": "Execute",
+                "senderName": "NWS Los Angeles/Oxnard CA",
+                "headline": "Beach Hazards Statement issued December 2 at 1:30PM PST until December 3 at 3:00AM PST by NWS Los Angeles/Oxnard CA",
+                "description": "* WHAT...Dangerous rip currents and breaking waves due to\nelevated surf expected.\n\n* WHERE...Santa Barbara County Southwestern Coast and Santa\nBarbara County Southeastern Coast.\n\n* WHEN...Through late tonight.\n\n* IMPACTS...There is an increased risk of ocean drowning. Rip\ncurrents can pull swimmers and surfers out to sea. Waves can\nwash people off beaches and rocks, and capsize small boats\nnearshore.\n\n* ADDITIONAL DETAILS...Surf heights of 3 to 6 feet are expected\nwith highest surf on west-facing beaches. Around high tide,\nthere may be some minor coastal flooding.",
+                "instruction": "Remain out of the water due to hazardous swimming conditions, or\nstay near occupied lifeguard towers. Rock jetties can be deadly\nin such conditions, stay off the rocks.",
+                "response": "Avoid",
                 "note": null,
                 "parameters": {
                     "AWIPSidentifier": [
-                        "NPWMFR"
+                        "CFWLOX"
                     ],
                     "WMOidentifier": [
-                        "WWUS76 KMFR 282052"
+                        "WHUS46 KLOX 022130"
                     ],
                     "NWSheadline": [
-                        "WIND ADVISORY REMAINS IN EFFECT FROM 4 AM SUNDAY TO 1 AM PST MONDAY"
+                        "BEACH HAZARDS STATEMENT NOW IN EFFECT THROUGH LATE TONIGHT"
                     ],
                     "BLOCKCHANNEL": [
                         "EAS",
@@ -78,13 +268,13 @@
                         "CMAS"
                     ],
                     "VTEC": [
-                        "/O.CON.KMFR.WI.Y.0026.261129T1200Z-261130T0900Z/"
+                        "/O.EXT.KLOX.BH.S.0028.000000T0000Z-261203T1100Z/"
                     ],
                     "eventEndingTime": [
-                        "2026-11-30T01:00:00-08:00"
+                        "2026-12-03T03:00:00-08:00"
                     ],
                     "expiredReferences": [
-                        "w-nws.webmaster@noaa.gov,urn:oid:2.49.0.1.840.0.86e78d33b6ec3cd7e91b9e33da65fdc3d2399790.001.1,2026-11-27T14:49:00-08:00 w-nws.webmaster@noaa.gov,urn:oid:2.49.0.1.840.0.1cc88861b88f8fdf1952c02700a96bf780fb99aa.001.1,2026-11-27T19:47:00-08:00"
+                        "w-nws.webmaster@noaa.gov,urn:oid:2.49.0.1.840.0.1a2243d6148a74a5c511480b97187db374fde4a6.004.1,2026-12-01T08:27:00-08:00 w-nws.webmaster@noaa.gov,urn:oid:2.49.0.1.840.0.b745678f9427afcc1f9d2b3d605959c88893b170.004.1,2026-11-30T10:46:00-08:00"
                     ]
                 },
                 "scope": "Public",
@@ -96,60 +286,76 @@
                         "NWS"
                     ],
                     "NationalWeatherService": [
-                        "WIY"
+                        "BHS"
                     ]
                 }
             }
         },
         {
-            "id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.d9ed76c3573b8f38e4ef4c01b717bdd931684747.002.1",
+            "id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.66175c22a547f30ccd9d6f0773045122346dfdd6.001.1",
             "type": "Feature",
             "geometry": null,
             "properties": {
-                "@id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.d9ed76c3573b8f38e4ef4c01b717bdd931684747.002.1",
+                "@id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.66175c22a547f30ccd9d6f0773045122346dfdd6.001.1",
                 "@type": "wx:Alert",
-                "id": "urn:oid:2.49.0.1.840.0.d9ed76c3573b8f38e4ef4c01b717bdd931684747.002.1",
-                "areaDesc": "Coastal Del Norte",
+                "id": "urn:oid:2.49.0.1.840.0.66175c22a547f30ccd9d6f0773045122346dfdd6.001.1",
+                "areaDesc": "San Luis Obispo County Beaches; Santa Barbara County Central Coast Beaches",
                 "geocode": {
                     "SAME": [
-                        "006015"
+                        "006079",
+                        "006083"
                     ],
                     "UGC": [
-                        "CAZ101"
+                        "CAZ340",
+                        "CAZ346"
                     ]
                 },
                 "affectedZones": [
-                    "https://api.weather.gov/zones/forecast/CAZ101"
+                    "https://api.weather.gov/zones/forecast/CAZ340",
+                    "https://api.weather.gov/zones/forecast/CAZ346"
                 ],
-                "references": [],
-                "sent": "2026-11-28T12:42:00-08:00",
-                "effective": "2026-11-28T12:42:00-08:00",
-                "onset": "2026-11-29T13:00:00-08:00",
-                "expires": "2026-11-28T23:15:00-08:00",
-                "ends": "2026-11-30T06:00:00-08:00",
+                "references": [
+                    {
+                        "@id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.0d84e4cda7ec193be9599d004b2c538e4e58c4bf.001.1",
+                        "identifier": "urn:oid:2.49.0.1.840.0.0d84e4cda7ec193be9599d004b2c538e4e58c4bf.001.1",
+                        "sender": "w-nws.webmaster@noaa.gov",
+                        "sent": "2026-12-01T19:44:00-08:00"
+                    },
+                    {
+                        "@id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.9ce280a2c678e235f0eb295bcde3f75d4b1db894.001.1",
+                        "identifier": "urn:oid:2.49.0.1.840.0.9ce280a2c678e235f0eb295bcde3f75d4b1db894.001.1",
+                        "sender": "w-nws.webmaster@noaa.gov",
+                        "sent": "2026-12-01T19:48:00-08:00"
+                    }
+                ],
+                "sent": "2026-12-02T13:30:00-08:00",
+                "effective": "2026-12-02T13:30:00-08:00",
+                "onset": "2026-12-02T13:30:00-08:00",
+                "expires": "2026-12-03T03:00:00-08:00",
+                "ends": "2026-12-03T03:00:00-08:00",
                 "status": "Actual",
-                "messageType": "Alert",
+                "messageType": "Update",
                 "category": "Met",
-                "severity": "Moderate",
+                "severity": "Minor",
                 "certainty": "Likely",
                 "urgency": "Expected",
-                "event": "Wind Advisory",
+                "event": "High Surf Advisory",
                 "sender": "w-nws.webmaster@noaa.gov",
-                "senderName": "NWS Eureka CA",
-                "headline": "Wind Advisory issued November 28 at 12:42PM PST until November 30 at 6:00AM PST by NWS Eureka CA",
-                "description": "* WHAT...South winds 20 to 30 mph with gusts up to 50 mph expected.\n\n* WHERE...Del Norte Coast.\n\n* WHEN...From 1 PM Sunday to 6 AM PST Monday.\n\n* IMPACTS...Wind gusts will be particularly strong along windward\nridges and exposed coastal headlands. There is an increased risk of\ntree branches and other debris on roadways. Gusty winds will blow\naround unsecured objects. Tree limbs could be blown down and a few\npower outages may result.",
-                "instruction": "Winds this strong can make driving difficult, especially for high\nprofile vehicles. Use extra caution.\n\nSecure outdoor objects.",
-                "response": "Execute",
+                "senderName": "NWS Los Angeles/Oxnard CA",
+                "headline": "High Surf Advisory issued December 2 at 1:30PM PST until December 3 at 3:00AM PST by NWS Los Angeles/Oxnard CA",
+                "description": "* WHAT...Large breaking waves of 8 to 12 feet with local sets to\n15 feet with dangerous rip currents.\n\n* WHERE...San Luis Obispo County Beaches and Santa Barbara\nCounty Central Coast Beaches.\n\n* WHEN...Until 3 AM PST Thursday.\n\n* IMPACTS...There is an increased risk for ocean drowning. Rip\ncurrents can pull swimmers and surfers out to sea. Large\nbreaking waves can cause injury, wash people off beaches and\nrocks, and capsize small boats near shore.\n\n* ADDITIONAL DETAILS...Around high tide, there may be some minor\ncoastal flooding. Additional High Surf Advisories are likely as\nearly as late Thursday night.",
+                "instruction": "Remain out of the water due to dangerous surf conditions, or stay\nnear occupied lifeguard towers. Rock jetties can be deadly in\nsuch conditions, stay off the rocks.",
+                "response": "Avoid",
                 "note": null,
                 "parameters": {
                     "AWIPSidentifier": [
-                        "NPWEKA"
+                        "CFWLOX"
                     ],
                     "WMOidentifier": [
-                        "WWUS76 KEKA 282042"
+                        "WHUS46 KLOX 022130"
                     ],
                     "NWSheadline": [
-                        "WIND ADVISORY IN EFFECT FROM 1 PM SUNDAY TO 6 AM PST MONDAY"
+                        "HIGH SURF ADVISORY NOW IN EFFECT UNTIL 3 AM PST THURSDAY"
                     ],
                     "BLOCKCHANNEL": [
                         "EAS",
@@ -157,10 +363,13 @@
                         "CMAS"
                     ],
                     "VTEC": [
-                        "/O.NEW.KEKA.WI.Y.0011.261129T2100Z-261130T1400Z/"
+                        "/O.EXT.KLOX.SU.Y.0028.000000T0000Z-261203T1100Z/"
                     ],
                     "eventEndingTime": [
-                        "2026-11-30T06:00:00-08:00"
+                        "2026-12-03T03:00:00-08:00"
+                    ],
+                    "expiredReferences": [
+                        "w-nws.webmaster@noaa.gov,urn:oid:2.49.0.1.840.0.1a2243d6148a74a5c511480b97187db374fde4a6.001.1,2026-12-01T08:27:00-08:00 w-nws.webmaster@noaa.gov,urn:oid:2.49.0.1.840.0.b745678f9427afcc1f9d2b3d605959c88893b170.001.1,2026-11-30T10:46:00-08:00"
                     ]
                 },
                 "scope": "Public",
@@ -172,143 +381,65 @@
                         "NWS"
                     ],
                     "NationalWeatherService": [
-                        "WIY"
+                        "SUY"
                     ]
                 }
             }
         },
         {
-            "id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.d9ed76c3573b8f38e4ef4c01b717bdd931684747.001.1",
+            "id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.2bbc701c77c72d24382ec5c597d7c6aa1986f9a5.001.1",
             "type": "Feature",
             "geometry": null,
             "properties": {
-                "@id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.d9ed76c3573b8f38e4ef4c01b717bdd931684747.001.1",
+                "@id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.2bbc701c77c72d24382ec5c597d7c6aa1986f9a5.001.1",
                 "@type": "wx:Alert",
-                "id": "urn:oid:2.49.0.1.840.0.d9ed76c3573b8f38e4ef4c01b717bdd931684747.001.1",
-                "areaDesc": "Interior Del Norte; Southwestern Humboldt; Northeastern Interior Humboldt; Southeastern Interior Humboldt",
+                "id": "urn:oid:2.49.0.1.840.0.2bbc701c77c72d24382ec5c597d7c6aa1986f9a5.001.1",
+                "areaDesc": "Coastal Del Norte; Northern Coastal Humboldt; Southwestern Humboldt",
                 "geocode": {
                     "SAME": [
                         "006015",
                         "006023"
                     ],
                     "UGC": [
-                        "CAZ102",
-                        "CAZ104",
-                        "CAZ105",
-                        "CAZ106"
+                        "CAZ101",
+                        "CAZ103",
+                        "CAZ104"
                     ]
                 },
                 "affectedZones": [
-                    "https://api.weather.gov/zones/forecast/CAZ102",
-                    "https://api.weather.gov/zones/forecast/CAZ104",
-                    "https://api.weather.gov/zones/forecast/CAZ105",
-                    "https://api.weather.gov/zones/forecast/CAZ106"
+                    "https://api.weather.gov/zones/forecast/CAZ101",
+                    "https://api.weather.gov/zones/forecast/CAZ103",
+                    "https://api.weather.gov/zones/forecast/CAZ104"
                 ],
                 "references": [],
-                "sent": "2026-11-28T12:42:00-08:00",
-                "effective": "2026-11-28T12:42:00-08:00",
-                "onset": "2026-11-29T09:00:00-08:00",
-                "expires": "2026-11-28T23:15:00-08:00",
-                "ends": "2026-11-30T06:00:00-08:00",
+                "sent": "2026-12-02T13:18:00-08:00",
+                "effective": "2026-12-02T13:18:00-08:00",
+                "onset": "2026-12-03T13:00:00-08:00",
+                "expires": "2026-12-02T21:30:00-08:00",
+                "ends": "2026-12-04T13:00:00-08:00",
                 "status": "Actual",
                 "messageType": "Alert",
                 "category": "Met",
-                "severity": "Moderate",
+                "severity": "Minor",
                 "certainty": "Likely",
                 "urgency": "Expected",
-                "event": "Wind Advisory",
+                "event": "High Surf Advisory",
                 "sender": "w-nws.webmaster@noaa.gov",
                 "senderName": "NWS Eureka CA",
-                "headline": "Wind Advisory issued November 28 at 12:42PM PST until November 30 at 6:00AM PST by NWS Eureka CA",
-                "description": "* WHAT...South winds 20 to 30 mph with gusts up to 55 mph expected.\n\n* WHERE...Humboldt Interior, Interior Del Norte, and Southwestern\nHumboldt.\n\n* WHEN...From 9 AM Sunday to 6 AM PST Monday.\n\n* IMPACTS...Wind gusts will be particularly strong along windward\nridges and exposed coastal headlands. There is an increased risk of\ntree branches and other debris on roadways. Gusty winds will blow\naround unsecured objects. Tree limbs could be blown down and a few\npower outages may result.",
-                "instruction": "Winds this strong can make driving difficult, especially for high\nprofile vehicles. Use extra caution.\n\nSecure outdoor objects.",
-                "response": "Execute",
-                "note": null,
-                "parameters": {
-                    "AWIPSidentifier": [
-                        "NPWEKA"
-                    ],
-                    "WMOidentifier": [
-                        "WWUS76 KEKA 282042"
-                    ],
-                    "NWSheadline": [
-                        "WIND ADVISORY IN EFFECT FROM 9 AM SUNDAY TO 6 AM PST MONDAY"
-                    ],
-                    "BLOCKCHANNEL": [
-                        "EAS",
-                        "NWEM",
-                        "CMAS"
-                    ],
-                    "VTEC": [
-                        "/O.NEW.KEKA.WI.Y.0011.261129T1700Z-261130T1400Z/"
-                    ],
-                    "eventEndingTime": [
-                        "2026-11-30T06:00:00-08:00"
-                    ]
-                },
-                "scope": "Public",
-                "code": "IPAWSv1.0",
-                "language": "en-US",
-                "web": "http://www.weather.gov",
-                "eventCode": {
-                    "SAME": [
-                        "NWS"
-                    ],
-                    "NationalWeatherService": [
-                        "WIY"
-                    ]
-                }
-            }
-        },
-        {
-            "id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.909f754997d30e6b795438daef4d2de622e40ed8.002.1",
-            "type": "Feature",
-            "geometry": null,
-            "properties": {
-                "@id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.909f754997d30e6b795438daef4d2de622e40ed8.002.1",
-                "@type": "wx:Alert",
-                "id": "urn:oid:2.49.0.1.840.0.909f754997d30e6b795438daef4d2de622e40ed8.002.1",
-                "areaDesc": "San Francisco",
-                "geocode": {
-                    "SAME": [
-                        "006075"
-                    ],
-                    "UGC": [
-                        "CAZ006"
-                    ]
-                },
-                "affectedZones": [
-                    "https://api.weather.gov/zones/forecast/CAZ006"
-                ],
-                "references": [],
-                "sent": "2026-11-28T12:40:00-08:00",
-                "effective": "2026-11-28T12:40:00-08:00",
-                "onset": "2026-11-29T04:00:00-08:00",
-                "expires": "2026-11-28T20:45:00-08:00",
-                "ends": "2026-11-30T20:00:00-08:00",
-                "status": "Actual",
-                "messageType": "Alert",
-                "category": "Met",
-                "severity": "Moderate",
-                "certainty": "Likely",
-                "urgency": "Expected",
-                "event": "Beach Hazards Statement",
-                "sender": "w-nws.webmaster@noaa.gov",
-                "senderName": "NWS San Francisco CA",
-                "headline": "Beach Hazards Statement issued November 28 at 12:40PM PST until November 30 at 8:00PM PST by NWS San Francisco CA",
-                "description": "* WHAT...Up to 1.7 ft of inundation above ground level is possible\nin low-lying areas near shorelines and tidal waterways.\n\n* WHERE...San Francisco County.\n\n* WHEN...Until 5 PM PST Sunday.\n\n* IMPACTS...High tides will result in flooding of low-lying\ninfrastructure, isolated road closures, and coastal erosion.\nRising tides will bring water and waves farther up the beach\nthan normal, restricting escape from beaches and coastal areas.\n\n* ADDITIONAL DETAILS...At the San Francisco tidal gauge, high tide\nis expected to be 1.6 ft above normal (7.5 ft MLLW) at 1:28 PM\nSaturday, and 0.9 ft above normal (6.8 ft MLLW) at 2:32 PM\nSunday. These predictions include up to 1.3 ft of surge that\nwill enhance the astronomical tide and flooding threat. High\ntide varies up to 90 minutes earlier or later along the Pacific\nCoast and through the San Francisco Bay, respectively.",
-                "instruction": "If travel is required, allow extra time as some roads may be\nclosed. Do not drive around barricades or through water of\nunknown depth. Take the necessary actions to protect flood-prone\nproperty.\n\nStay off of jetties, piers, rocks, and other waterside\ninfrastructure. Remain out of the water to avoid hazardous surf\nand NEVER turn your back on the ocean. Monitor local weather,\nsurf and tide forecasts at www.weather.gov/mtr.",
+                "headline": "High Surf Advisory issued December 2 at 1:18PM PST until December 4 at 1:00PM PST by NWS Eureka CA",
+                "description": "* WHAT...Large breaking waves of 20 to 25 feet.\n\n* WHERE...Coastal Del Norte, Northern Coastal Humboldt and\nSouthwestern Humboldt Counties.\n\n* WHEN...From 1 PM Thursday to 1 PM PST Friday. .\n\n* IMPACTS...Dangerous surf conditions and localized beach erosion.\nBeachcombing is highly discouraged!",
+                "instruction": "Large breaking waves along the coast will lead to increased wave\nrun-up on beaches with waves topping and washing over large rocks\nand jetties. These large waves can be erratic and unpredictable.\nUse extra caution near the surf zone as these large waves will be\ncapable of sweeping people into the frigid and turbulent ocean\nwater. Mariners traversing the bar are urged to exercise extreme\ncaution or stay in port until the threat subsides. Please contact\nthe U.S. Coast Guard for information regarding harbor and bar\nclosures.",
                 "response": "Avoid",
                 "note": null,
                 "parameters": {
                     "AWIPSidentifier": [
-                        "CFWMTR"
+                        "CFWEKA"
                     ],
                     "WMOidentifier": [
-                        "WHUS46 KMTR 282040"
+                        "WHUS46 KEKA 022118"
                     ],
                     "NWSheadline": [
-                        "COASTAL FLOOD ADVISORY REMAINS IN EFFECT UNTIL 5 PM PST SUNDAY... ...BEACH HAZARDS STATEMENT IN EFFECT FROM LATE TONIGHT THROUGH MONDAY EVENING"
+                        "HIGH SURF ADVISORY IN EFFECT FROM 1 PM THURSDAY TO 1 PM PST FRIDAY"
                     ],
                     "BLOCKCHANNEL": [
                         "EAS",
@@ -316,10 +447,10 @@
                         "CMAS"
                     ],
                     "VTEC": [
-                        "/O.NEW.KMTR.BH.S.0027.261129T1200Z-261201T0400Z/"
+                        "/O.NEW.KEKA.SU.Y.0006.261203T2100Z-261204T2100Z/"
                     ],
                     "eventEndingTime": [
-                        "2026-11-30T20:00:00-08:00"
+                        "2026-12-04T13:00:00-08:00"
                     ]
                 },
                 "scope": "Public",
@@ -331,39 +462,186 @@
                         "NWS"
                     ],
                     "NationalWeatherService": [
-                        "BHS"
+                        "SUY"
                     ]
                 }
             }
         },
         {
-            "id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.909f754997d30e6b795438daef4d2de622e40ed8.003.1",
+            "id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.0bed3f623ae98c6e6ae36ed687ea7a9557ffae9d.001.1",
+            "type": "Feature",
+            "geometry": {
+                "type": "Polygon",
+                "coordinates": [
+                    [
+                        [
+                            -116.24,
+                            35.86
+                        ],
+                        [
+                            -116.24,
+                            35.85
+                        ],
+                        [
+                            -116.23,
+                            35.84
+                        ],
+                        [
+                            -116.22,
+                            35.81
+                        ],
+                        [
+                            -116.21,
+                            35.81
+                        ],
+                        [
+                            -116.22,
+                            35.84
+                        ],
+                        [
+                            -116.22,
+                            35.85
+                        ],
+                        [
+                            -116.23,
+                            35.86
+                        ],
+                        [
+                            -116.24,
+                            35.86
+                        ]
+                    ]
+                ]
+            },
+            "properties": {
+                "@id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.0bed3f623ae98c6e6ae36ed687ea7a9557ffae9d.001.1",
+                "@type": "wx:Alert",
+                "id": "urn:oid:2.49.0.1.840.0.0bed3f623ae98c6e6ae36ed687ea7a9557ffae9d.001.1",
+                "areaDesc": "Inyo, CA",
+                "geocode": {
+                    "SAME": [
+                        "006027"
+                    ],
+                    "UGC": [
+                        "CAC027"
+                    ]
+                },
+                "affectedZones": [
+                    "https://api.weather.gov/zones/county/CAC027"
+                ],
+                "references": [
+                    {
+                        "@id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.d41e9a11b623e75367cce0f7bf4b2f3bfc26ffc3.001.1",
+                        "identifier": "urn:oid:2.49.0.1.840.0.d41e9a11b623e75367cce0f7bf4b2f3bfc26ffc3.001.1",
+                        "sender": "w-nws.webmaster@noaa.gov",
+                        "sent": "2026-12-02T09:55:00-08:00"
+                    }
+                ],
+                "sent": "2026-12-02T11:52:00-08:00",
+                "effective": "2026-12-02T11:52:00-08:00",
+                "onset": "2026-12-02T11:52:00-08:00",
+                "expires": "2026-12-02T14:00:00-08:00",
+                "ends": "2026-12-02T14:00:00-08:00",
+                "status": "Actual",
+                "messageType": "Update",
+                "category": "Met",
+                "severity": "Severe",
+                "certainty": "Likely",
+                "urgency": "Expected",
+                "event": "Flood Warning",
+                "sender": "w-nws.webmaster@noaa.gov",
+                "senderName": "NWS Las Vegas NV",
+                "headline": "Flood Warning issued December 2 at 11:52AM PST until December 2 at 2:00PM PST by NWS Las Vegas NV",
+                "description": "* WHAT...Small stream flooding caused by excessive rainfall\ncontinues.\n\n* WHERE...Southeastern Inyo County in south central California...\n\n* WHEN...Until 200 PM PST.\n\n* IMPACTS...Flooding of rivers, creeks, streams, and other low-lying\nand flood-prone locations is imminent or occurring.\n\n* ADDITIONAL DETAILS...\n- At 1152 AM PST, USGS river gauge on the Amargosa River at Tecopa\nreported minor flood stage of 13.83 ft. Flooding is already\noccurring in the warned area.\n- This includes the following streams and drainages...\nAmargosa River.\n- Some locations that will experience flooding include...\nFlooding is likely occurring across Old Spanish Trails Highway.\n- http://www.weather.gov/safety/flood",
+                "instruction": "Turn around, don't drown when encountering flooded roads. Most flood\ndeaths occur in vehicles.",
+                "response": "Avoid",
+                "note": null,
+                "parameters": {
+                    "AWIPSidentifier": [
+                        "FLWVEF"
+                    ],
+                    "WMOidentifier": [
+                        "WGUS45 KVEF 021952"
+                    ],
+                    "NWSheadline": [
+                        "FLOOD WARNING NOW IN EFFECT UNTIL 2 PM PST THIS AFTERNOON"
+                    ],
+                    "BLOCKCHANNEL": [
+                        "EAS",
+                        "NWEM",
+                        "CMAS"
+                    ],
+                    "EAS-ORG": [
+                        "WXR"
+                    ],
+                    "VTEC": [
+                        "/O.EXT.KVEF.FA.W.0009.000000T0000Z-261202T2200Z/"
+                    ],
+                    "eventEndingTime": [
+                        "2026-12-02T14:00:00-08:00"
+                    ],
+                    "expiredReferences": [
+                        "w-nws.webmaster@noaa.gov,urn:oid:2.49.0.1.840.0.0e45adad38ed8444be8eb9076f4eb0acacd76cfa.001.1,2026-12-02T07:52:00-08:00 w-nws.webmaster@noaa.gov,urn:oid:2.49.0.1.840.0.25af57f2eb42fd25f2c1021f6080c5309cf9721c.001.1,2026-12-02T05:42:00-08:00 w-nws.webmaster@noaa.gov,urn:oid:2.49.0.1.840.0.f5c2bd9d6883a9620faa21dc1ba453c62baa7129.001.1,2026-12-02T03:45:00-08:00 w-nws.webmaster@noaa.gov,urn:oid:2.49.0.1.840.0.f0c6d9d0d62703ed16100b11f775bbd20a87b5da.001.1,2026-12-02T01:48:00-08:00 w-nws.webmaster@noaa.gov,urn:oid:2.49.0.1.840.0.9c9eabbb3315bb3e3a68f74f9e9d7f7d6d34b5d1.001.1,2026-12-01T23:54:00-08:00 w-nws.webmaster@noaa.gov,urn:oid:2.49.0.1.840.0.2a14868282ca71b89d75add39cfd6e1c7210232a.001.1,2026-12-01T21:58:00-08:00 w-nws.webmaster@noaa.gov,urn:oid:2.49.0.1.840.0.7eadba4e11e5958ea195faa1f70eb57db6212be4.001.1,2026-12-01T19:56:00-08:00 w-nws.webmaster@noaa.gov,urn:oid:2.49.0.1.840.0.3be9bd190dc10c2e813a99ff1a10bb7755250bbd.001.1,2026-12-01T17:06:00-08:00"
+                    ]
+                },
+                "scope": "Public",
+                "code": "IPAWSv1.0",
+                "language": "en-US",
+                "web": "http://www.weather.gov",
+                "eventCode": {
+                    "SAME": [
+                        "FLW"
+                    ],
+                    "NationalWeatherService": [
+                        "FAW"
+                    ]
+                }
+            }
+        },
+        {
+            "id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.1bcd9e26b169becd39282a066f93814683bf9e7a.001.3",
             "type": "Feature",
             "geometry": null,
             "properties": {
-                "@id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.909f754997d30e6b795438daef4d2de622e40ed8.003.1",
+                "@id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.1bcd9e26b169becd39282a066f93814683bf9e7a.001.3",
                 "@type": "wx:Alert",
-                "id": "urn:oid:2.49.0.1.840.0.909f754997d30e6b795438daef4d2de622e40ed8.003.1",
-                "areaDesc": "Southern Monterey Bay and Big Sur Coast",
+                "id": "urn:oid:2.49.0.1.840.0.1bcd9e26b169becd39282a066f93814683bf9e7a.001.3",
+                "areaDesc": "San Francisco; Southern Monterey Bay and Big Sur Coast",
                 "geocode": {
                     "SAME": [
+                        "006075",
                         "006053"
                     ],
                     "UGC": [
+                        "CAZ006",
                         "CAZ530"
                     ]
                 },
                 "affectedZones": [
+                    "https://api.weather.gov/zones/forecast/CAZ006",
                     "https://api.weather.gov/zones/forecast/CAZ530"
                 ],
-                "references": [],
-                "sent": "2026-11-28T12:40:00-08:00",
-                "effective": "2026-11-28T12:40:00-08:00",
-                "onset": "2026-11-29T04:00:00-08:00",
-                "expires": "2026-11-28T20:45:00-08:00",
-                "ends": "2026-11-30T20:00:00-08:00",
+                "references": [
+                    {
+                        "@id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.e9e28e2653a0f27fa04391883214410f20e7e93f.001.1",
+                        "identifier": "urn:oid:2.49.0.1.840.0.e9e28e2653a0f27fa04391883214410f20e7e93f.001.1",
+                        "sender": "w-nws.webmaster@noaa.gov",
+                        "sent": "2026-11-30T08:42:00-08:00"
+                    },
+                    {
+                        "@id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.f51a282a417c9d1746e190196a8785f59589ff9d.001.2",
+                        "identifier": "urn:oid:2.49.0.1.840.0.f51a282a417c9d1746e190196a8785f59589ff9d.001.2",
+                        "sender": "w-nws.webmaster@noaa.gov",
+                        "sent": "2026-12-01T11:17:00-08:00"
+                    }
+                ],
+                "sent": "2026-12-02T11:13:00-08:00",
+                "effective": "2026-12-02T11:13:00-08:00",
+                "onset": "2026-12-02T11:13:00-08:00",
+                "expires": "2026-12-02T21:00:00-08:00",
+                "ends": "2026-12-02T21:00:00-08:00",
                 "status": "Actual",
-                "messageType": "Alert",
+                "messageType": "Update",
                 "category": "Met",
                 "severity": "Moderate",
                 "certainty": "Likely",
@@ -371,8 +649,8 @@
                 "event": "Beach Hazards Statement",
                 "sender": "w-nws.webmaster@noaa.gov",
                 "senderName": "NWS San Francisco CA",
-                "headline": "Beach Hazards Statement issued November 28 at 12:40PM PST until November 30 at 8:00PM PST by NWS San Francisco CA",
-                "description": "* WHAT...Up to 1.7 ft of inundation above ground level is possible\nin low-lying areas near shorelines and tidal waterways.\n\n* WHERE...Southern Monterey Bay and Big Sur Coast County.\n\n* WHEN...Until 5 PM PST Sunday.\n\n* IMPACTS...High tides will result in flooding of low-lying\ninfrastructure, isolated road closures, and coastal erosion.\nRising tides will bring water and waves farther up the beach\nthan normal, restricting escape from beaches and coastal areas.\n\n* ADDITIONAL DETAILS...At the San Francisco tidal gauge, high tide\nis expected to be 1.6 ft above normal (7.5 ft MLLW) at 1:28 PM\nSaturday, and 0.9 ft above normal (6.8 ft MLLW) at 2:32 PM\nSunday. These predictions include up to 1.3 ft of surge that\nwill enhance the astronomical tide and flooding threat. High\ntide varies up to 90 minutes earlier or later along the Pacific\nCoast and through the San Francisco Bay, respectively.",
+                "headline": "Beach Hazards Statement issued December 2 at 11:13AM PST until December 2 at 9:00PM PST by NWS San Francisco CA",
+                "description": "* WHAT...For the Coastal Flood Advisory, Up to 1.5 ft of\ninundation above ground level is possible in low-lying areas\nnear shorelines and tidal waterways. For the first Beach Hazards\nStatement, An increased risk for sneaker waves and strong rip\ncurrents with breaking waves of 15 to 20 ft. For the second\nBeach Hazards Statement, An increased risk for sneaker waves and\nstrong rip currents with breaking waves of 15 to 20 ft\nexpected.\n\n* WHERE...San Francisco and Southern Monterey Bay and Big Sur\nCoast.\n\n* WHEN...For the Coastal Flood Advisory, until 2 PM PST Tuesday.\nFor the first Beach Hazards Statement, until 9 PM PST this\nevening. For the second Beach Hazards Statement, from late\nThursday night through late Friday night.\n\n* IMPACTS...High tides will result in flooding of low-lying\ninfrastructure, isolated road closures, and coastal erosion.\nRising tides will bring water and waves farther up the beach\nthan normal, restricting escape from beaches and coastal\nareas. Waves can sweep across the shoreline without warning,\npulling people into the sea from beaches, jetties, and rocks.\n\n* ADDITIONAL DETAILS...At the San Francisco tidal gauge, high tide\nis expected to be 1.3 ft above normal (7.1 ft MLLW) at 7:12 AM\nThursday, 1.2 ft above normal (7.0 ft MLLW) at 7:50 AM Friday,\n1.4 ft above normal (7.2 ft MLLW) at 8:25 AM Saturday, 1.5 ft\nabove normal (7.3 ft MLLW) at 8:59 AM Sunday, 1.5 ft above\nnormal (7.3 ft MLLW) at 9:32 AM Monday, 1.4 ft above normal (7.2\nft MLLW) at 10:05 AM Tuesday. These predictions include up to\n1.2 ft of surge that will enhance the astronomical tide and\nflooding threat. High tide varies up to 90 minutes earlier or\nlater along the Pacific Coast and through the San Francisco Bay,\nrespectively.",
                 "instruction": "If travel is required, allow extra time as some roads may be\nclosed. Do not drive around barricades or through water of\nunknown depth. Take the necessary actions to protect flood-prone\nproperty.\n\nStay off of jetties, piers, rocks, and other waterside\ninfrastructure. Remain out of the water to avoid hazardous surf\nand NEVER turn your back on the ocean. Monitor local weather,\nsurf and tide forecasts at www.weather.gov/mtr.",
                 "response": "Avoid",
                 "note": null,
@@ -381,10 +659,10 @@
                         "CFWMTR"
                     ],
                     "WMOidentifier": [
-                        "WHUS46 KMTR 282040"
+                        "WHUS46 KMTR 021913"
                     ],
                     "NWSheadline": [
-                        "COASTAL FLOOD ADVISORY REMAINS IN EFFECT UNTIL 5 PM PST SUNDAY... ...BEACH HAZARDS STATEMENT IN EFFECT FROM LATE TONIGHT THROUGH MONDAY EVENING"
+                        "COASTAL FLOOD ADVISORY NOW IN EFFECT UNTIL 2 PM PST TUESDAY... ...BEACH HAZARDS STATEMENT REMAINS IN EFFECT UNTIL 9 PM PST THIS EVENING... ...BEACH HAZARDS STATEMENT IN EFFECT FROM LATE THURSDAY NIGHT THROUGH LATE FRIDAY NIGHT"
                     ],
                     "BLOCKCHANNEL": [
                         "EAS",
@@ -392,10 +670,13 @@
                         "CMAS"
                     ],
                     "VTEC": [
-                        "/O.NEW.KMTR.BH.S.0027.261129T1200Z-261201T0400Z/"
+                        "/O.CON.KMTR.BH.S.0027.000000T0000Z-261203T0500Z/"
                     ],
                     "eventEndingTime": [
-                        "2026-11-30T20:00:00-08:00"
+                        "2026-12-02T21:00:00-08:00"
+                    ],
+                    "expiredReferences": [
+                        "w-nws.webmaster@noaa.gov,urn:oid:2.49.0.1.840.0.749f6d51b7890bad16d7f5ded8627dd46cda0a01.001.2,2026-11-30T23:45:00-08:00 w-nws.webmaster@noaa.gov,urn:oid:2.49.0.1.840.0.1018485aba3010f86a8c6595bf351e1c0b934ed4.001.1,2026-11-29T19:12:00-08:00 w-nws.webmaster@noaa.gov,urn:oid:2.49.0.1.840.0.2d5abedbcefae01ea0a07652d007aaa3a4dce0f7.002.2,2026-11-29T16:39:00-08:00 w-nws.webmaster@noaa.gov,urn:oid:2.49.0.1.840.0.2d5abedbcefae01ea0a07652d007aaa3a4dce0f7.001.2,2026-11-29T16:39:00-08:00 w-nws.webmaster@noaa.gov,urn:oid:2.49.0.1.840.0.feed9223f4e1f0aa6fa02bd51c5e84bfba59facf.002.2,2026-11-28T23:35:00-08:00 w-nws.webmaster@noaa.gov,urn:oid:2.49.0.1.840.0.feed9223f4e1f0aa6fa02bd51c5e84bfba59facf.001.2,2026-11-28T23:35:00-08:00 w-nws.webmaster@noaa.gov,urn:oid:2.49.0.1.840.0.f1fb30ffdb9b389aba4c6803a10976e1e61c62cc.003.2,2026-11-28T15:40:00-08:00 w-nws.webmaster@noaa.gov,urn:oid:2.49.0.1.840.0.f1fb30ffdb9b389aba4c6803a10976e1e61c62cc.002.2,2026-11-28T15:40:00-08:00 w-nws.webmaster@noaa.gov,urn:oid:2.49.0.1.840.0.4ff0cef8f3d09ee7eff5064e0d1bb3e918721b3e.003.2,2026-11-28T15:42:00-08:00 w-nws.webmaster@noaa.gov,urn:oid:2.49.0.1.840.0.4ff0cef8f3d09ee7eff5064e0d1bb3e918721b3e.002.2,2026-11-28T15:42:00-08:00 w-nws.webmaster@noaa.gov,urn:oid:2.49.0.1.840.0.909f754997d30e6b795438daef4d2de622e40ed8.003.1,2026-11-28T12:40:00-08:00 w-nws.webmaster@noaa.gov,urn:oid:2.49.0.1.840.0.909f754997d30e6b795438daef4d2de622e40ed8.002.1,2026-11-28T12:40:00-08:00"
                     ]
                 },
                 "scope": "Public",
@@ -413,13 +694,191 @@
             }
         },
         {
-            "id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.909f754997d30e6b795438daef4d2de622e40ed8.001.1",
+            "id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.1bcd9e26b169becd39282a066f93814683bf9e7a.003.2",
             "type": "Feature",
             "geometry": null,
             "properties": {
-                "@id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.909f754997d30e6b795438daef4d2de622e40ed8.001.1",
+                "@id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.1bcd9e26b169becd39282a066f93814683bf9e7a.003.2",
                 "@type": "wx:Alert",
-                "id": "urn:oid:2.49.0.1.840.0.909f754997d30e6b795438daef4d2de622e40ed8.001.1",
+                "id": "urn:oid:2.49.0.1.840.0.1bcd9e26b169becd39282a066f93814683bf9e7a.003.2",
+                "areaDesc": "Coastal North Bay Including Point Reyes National Seashore; San Francisco Peninsula Coast; Northern Monterey Bay",
+                "geocode": {
+                    "SAME": [
+                        "006041",
+                        "006097",
+                        "006081",
+                        "006087"
+                    ],
+                    "UGC": [
+                        "CAZ505",
+                        "CAZ509",
+                        "CAZ529"
+                    ]
+                },
+                "affectedZones": [
+                    "https://api.weather.gov/zones/forecast/CAZ505",
+                    "https://api.weather.gov/zones/forecast/CAZ509",
+                    "https://api.weather.gov/zones/forecast/CAZ529"
+                ],
+                "references": [
+                    {
+                        "@id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.e9e28e2653a0f27fa04391883214410f20e7e93f.001.1",
+                        "identifier": "urn:oid:2.49.0.1.840.0.e9e28e2653a0f27fa04391883214410f20e7e93f.001.1",
+                        "sender": "w-nws.webmaster@noaa.gov",
+                        "sent": "2026-11-30T08:42:00-08:00"
+                    },
+                    {
+                        "@id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.f51a282a417c9d1746e190196a8785f59589ff9d.003.1",
+                        "identifier": "urn:oid:2.49.0.1.840.0.f51a282a417c9d1746e190196a8785f59589ff9d.003.1",
+                        "sender": "w-nws.webmaster@noaa.gov",
+                        "sent": "2026-12-01T11:17:00-08:00"
+                    }
+                ],
+                "sent": "2026-12-02T11:13:00-08:00",
+                "effective": "2026-12-02T11:13:00-08:00",
+                "onset": "2026-12-02T11:13:00-08:00",
+                "expires": "2026-12-02T21:00:00-08:00",
+                "ends": "2026-12-02T21:00:00-08:00",
+                "status": "Actual",
+                "messageType": "Update",
+                "category": "Met",
+                "severity": "Moderate",
+                "certainty": "Likely",
+                "urgency": "Expected",
+                "event": "Beach Hazards Statement",
+                "sender": "w-nws.webmaster@noaa.gov",
+                "senderName": "NWS San Francisco CA",
+                "headline": "Beach Hazards Statement issued December 2 at 11:13AM PST until December 2 at 9:00PM PST by NWS San Francisco CA",
+                "description": "* WHAT...For the first Beach Hazards Statement, An increased risk\nfor sneaker waves and strong rip currents with breaking waves of\n15 to 20 ft. For the second Beach Hazards Statement, An\nincreased risk for sneaker waves and strong rip currents with\nbreaking waves of 15 to 20 ft expected.\n\n* WHERE...Coastal North Bay Including Point Reyes National\nSeashore, San Francisco Peninsula Coast and Northern Monterey\nBay.\n\n* WHEN...For the first Beach Hazards Statement, until 9 PM PST\nthis evening. For the second Beach Hazards Statement, from\nlate Thursday night through late Friday night.\n\n* IMPACTS...Waves can sweep across the shoreline without warning,\npulling people into the sea from beaches, jetties, and rocks.",
+                "instruction": "Stay off of jetties, piers, rocks, and other waterside\ninfrastructure. Remain out of the water to avoid hazardous surf\nand NEVER turn your back on the ocean. Monitor local weather,\nsurf and tide forecasts at www.weather.gov/mtr.",
+                "response": "Avoid",
+                "note": null,
+                "parameters": {
+                    "AWIPSidentifier": [
+                        "CFWMTR"
+                    ],
+                    "WMOidentifier": [
+                        "WHUS46 KMTR 021913"
+                    ],
+                    "NWSheadline": [
+                        "BEACH HAZARDS STATEMENT REMAINS IN EFFECT UNTIL 9 PM PST THIS EVENING... ...BEACH HAZARDS STATEMENT IN EFFECT FROM LATE THURSDAY NIGHT THROUGH LATE FRIDAY NIGHT"
+                    ],
+                    "BLOCKCHANNEL": [
+                        "EAS",
+                        "NWEM",
+                        "CMAS"
+                    ],
+                    "VTEC": [
+                        "/O.CON.KMTR.BH.S.0027.000000T0000Z-261203T0500Z/"
+                    ],
+                    "eventEndingTime": [
+                        "2026-12-02T21:00:00-08:00"
+                    ],
+                    "expiredReferences": [
+                        "w-nws.webmaster@noaa.gov,urn:oid:2.49.0.1.840.0.749f6d51b7890bad16d7f5ded8627dd46cda0a01.003.1,2026-11-30T23:45:00-08:00 w-nws.webmaster@noaa.gov,urn:oid:2.49.0.1.840.0.1018485aba3010f86a8c6595bf351e1c0b934ed4.001.1,2026-11-29T19:12:00-08:00 w-nws.webmaster@noaa.gov,urn:oid:2.49.0.1.840.0.2d5abedbcefae01ea0a07652d007aaa3a4dce0f7.004.1,2026-11-29T16:39:00-08:00 w-nws.webmaster@noaa.gov,urn:oid:2.49.0.1.840.0.feed9223f4e1f0aa6fa02bd51c5e84bfba59facf.004.1,2026-11-28T23:35:00-08:00 w-nws.webmaster@noaa.gov,urn:oid:2.49.0.1.840.0.f1fb30ffdb9b389aba4c6803a10976e1e61c62cc.001.2,2026-11-28T15:40:00-08:00 w-nws.webmaster@noaa.gov,urn:oid:2.49.0.1.840.0.4ff0cef8f3d09ee7eff5064e0d1bb3e918721b3e.001.2,2026-11-28T15:42:00-08:00 w-nws.webmaster@noaa.gov,urn:oid:2.49.0.1.840.0.909f754997d30e6b795438daef4d2de622e40ed8.001.1,2026-11-28T12:40:00-08:00"
+                    ]
+                },
+                "scope": "Public",
+                "code": "IPAWSv1.0",
+                "language": "en-US",
+                "web": "http://www.weather.gov",
+                "eventCode": {
+                    "SAME": [
+                        "NWS"
+                    ],
+                    "NationalWeatherService": [
+                        "BHS"
+                    ]
+                }
+            }
+        },
+        {
+            "id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.1bcd9e26b169becd39282a066f93814683bf9e7a.001.1",
+            "type": "Feature",
+            "geometry": null,
+            "properties": {
+                "@id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.1bcd9e26b169becd39282a066f93814683bf9e7a.001.1",
+                "@type": "wx:Alert",
+                "id": "urn:oid:2.49.0.1.840.0.1bcd9e26b169becd39282a066f93814683bf9e7a.001.1",
+                "areaDesc": "San Francisco; Southern Monterey Bay and Big Sur Coast",
+                "geocode": {
+                    "SAME": [
+                        "006075",
+                        "006053"
+                    ],
+                    "UGC": [
+                        "CAZ006",
+                        "CAZ530"
+                    ]
+                },
+                "affectedZones": [
+                    "https://api.weather.gov/zones/forecast/CAZ006",
+                    "https://api.weather.gov/zones/forecast/CAZ530"
+                ],
+                "references": [],
+                "sent": "2026-12-02T11:13:00-08:00",
+                "effective": "2026-12-02T11:13:00-08:00",
+                "onset": "2026-12-04T00:00:00-08:00",
+                "expires": "2026-12-02T21:00:00-08:00",
+                "ends": "2026-12-05T01:00:00-08:00",
+                "status": "Actual",
+                "messageType": "Alert",
+                "category": "Met",
+                "severity": "Moderate",
+                "certainty": "Likely",
+                "urgency": "Expected",
+                "event": "Beach Hazards Statement",
+                "sender": "w-nws.webmaster@noaa.gov",
+                "senderName": "NWS San Francisco CA",
+                "headline": "Beach Hazards Statement issued December 2 at 11:13AM PST until December 5 at 1:00AM PST by NWS San Francisco CA",
+                "description": "* WHAT...For the Coastal Flood Advisory, Up to 1.5 ft of\ninundation above ground level is possible in low-lying areas\nnear shorelines and tidal waterways. For the first Beach Hazards\nStatement, An increased risk for sneaker waves and strong rip\ncurrents with breaking waves of 15 to 20 ft. For the second\nBeach Hazards Statement, An increased risk for sneaker waves and\nstrong rip currents with breaking waves of 15 to 20 ft\nexpected.\n\n* WHERE...San Francisco and Southern Monterey Bay and Big Sur\nCoast.\n\n* WHEN...For the Coastal Flood Advisory, until 2 PM PST Tuesday.\nFor the first Beach Hazards Statement, until 9 PM PST this\nevening. For the second Beach Hazards Statement, from late\nThursday night through late Friday night.\n\n* IMPACTS...High tides will result in flooding of low-lying\ninfrastructure, isolated road closures, and coastal erosion.\nRising tides will bring water and waves farther up the beach\nthan normal, restricting escape from beaches and coastal\nareas. Waves can sweep across the shoreline without warning,\npulling people into the sea from beaches, jetties, and rocks.\n\n* ADDITIONAL DETAILS...At the San Francisco tidal gauge, high tide\nis expected to be 1.3 ft above normal (7.1 ft MLLW) at 7:12 AM\nThursday, 1.2 ft above normal (7.0 ft MLLW) at 7:50 AM Friday,\n1.4 ft above normal (7.2 ft MLLW) at 8:25 AM Saturday, 1.5 ft\nabove normal (7.3 ft MLLW) at 8:59 AM Sunday, 1.5 ft above\nnormal (7.3 ft MLLW) at 9:32 AM Monday, 1.4 ft above normal (7.2\nft MLLW) at 10:05 AM Tuesday. These predictions include up to\n1.2 ft of surge that will enhance the astronomical tide and\nflooding threat. High tide varies up to 90 minutes earlier or\nlater along the Pacific Coast and through the San Francisco Bay,\nrespectively.",
+                "instruction": "If travel is required, allow extra time as some roads may be\nclosed. Do not drive around barricades or through water of\nunknown depth. Take the necessary actions to protect flood-prone\nproperty.\n\nStay off of jetties, piers, rocks, and other waterside\ninfrastructure. Remain out of the water to avoid hazardous surf\nand NEVER turn your back on the ocean. Monitor local weather,\nsurf and tide forecasts at www.weather.gov/mtr.",
+                "response": "Avoid",
+                "note": null,
+                "parameters": {
+                    "AWIPSidentifier": [
+                        "CFWMTR"
+                    ],
+                    "WMOidentifier": [
+                        "WHUS46 KMTR 021913"
+                    ],
+                    "NWSheadline": [
+                        "COASTAL FLOOD ADVISORY NOW IN EFFECT UNTIL 2 PM PST TUESDAY... ...BEACH HAZARDS STATEMENT REMAINS IN EFFECT UNTIL 9 PM PST THIS EVENING... ...BEACH HAZARDS STATEMENT IN EFFECT FROM LATE THURSDAY NIGHT THROUGH LATE FRIDAY NIGHT"
+                    ],
+                    "BLOCKCHANNEL": [
+                        "EAS",
+                        "NWEM",
+                        "CMAS"
+                    ],
+                    "VTEC": [
+                        "/O.NEW.KMTR.BH.S.0028.261204T0800Z-261205T0900Z/"
+                    ],
+                    "eventEndingTime": [
+                        "2026-12-05T01:00:00-08:00"
+                    ]
+                },
+                "scope": "Public",
+                "code": "IPAWSv1.0",
+                "language": "en-US",
+                "web": "http://www.weather.gov",
+                "eventCode": {
+                    "SAME": [
+                        "NWS"
+                    ],
+                    "NationalWeatherService": [
+                        "BHS"
+                    ]
+                }
+            }
+        },
+        {
+            "id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.1bcd9e26b169becd39282a066f93814683bf9e7a.003.1",
+            "type": "Feature",
+            "geometry": null,
+            "properties": {
+                "@id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.1bcd9e26b169becd39282a066f93814683bf9e7a.003.1",
+                "@type": "wx:Alert",
+                "id": "urn:oid:2.49.0.1.840.0.1bcd9e26b169becd39282a066f93814683bf9e7a.003.1",
                 "areaDesc": "Coastal North Bay Including Point Reyes National Seashore; San Francisco Peninsula Coast; Northern Monterey Bay",
                 "geocode": {
                     "SAME": [
@@ -440,11 +899,11 @@
                     "https://api.weather.gov/zones/forecast/CAZ529"
                 ],
                 "references": [],
-                "sent": "2026-11-28T12:40:00-08:00",
-                "effective": "2026-11-28T12:40:00-08:00",
-                "onset": "2026-11-29T04:00:00-08:00",
-                "expires": "2026-11-28T20:45:00-08:00",
-                "ends": "2026-11-30T20:00:00-08:00",
+                "sent": "2026-12-02T11:13:00-08:00",
+                "effective": "2026-12-02T11:13:00-08:00",
+                "onset": "2026-12-04T00:00:00-08:00",
+                "expires": "2026-12-02T21:00:00-08:00",
+                "ends": "2026-12-05T01:00:00-08:00",
                 "status": "Actual",
                 "messageType": "Alert",
                 "category": "Met",
@@ -454,9 +913,9 @@
                 "event": "Beach Hazards Statement",
                 "sender": "w-nws.webmaster@noaa.gov",
                 "senderName": "NWS San Francisco CA",
-                "headline": "Beach Hazards Statement issued November 28 at 12:40PM PST until November 30 at 8:00PM PST by NWS San Francisco CA",
-                "description": "* WHAT...Up to 1.7 ft of inundation above ground level is possible\nin low-lying areas near shorelines and tidal waterways.\n\n* WHERE...The Pacific Coast.\n\n* WHEN...Until 4 PM PST this afternoon.\n\n* IMPACTS...High tides will result in flooding of low-lying\ninfrastructure, isolated road closures, and coastal erosion.\nRising tides will bring water and waves farther up the beach\nthan normal, restricting escape from beaches and coastal areas.\n\n* ADDITIONAL DETAILS...At the San Francisco tidal gauge, high tide\nis expected to be 1.6 ft above normal (7.5 ft MLLW) at 1:28 PM\nSaturday, and 0.9 ft above normal (6.8 ft MLLW) at 2:32 PM\nSunday. These predictions include up to 1.3 ft of surge that\nwill enhance the astronomical tide and flooding threat. High\ntide varies up to 90 minutes earlier or later along the Pacific\nCoast and through the San Francisco Bay, respectively.",
-                "instruction": "If travel is required, allow extra time as some roads may be\nclosed. Do not drive around barricades or through water of\nunknown depth. Take the necessary actions to protect flood-prone\nproperty.\n\nStay off of jetties, piers, rocks, and other waterside\ninfrastructure. Remain out of the water to avoid hazardous surf\nand NEVER turn your back on the ocean. Monitor local weather,\nsurf and tide forecasts at www.weather.gov/mtr.",
+                "headline": "Beach Hazards Statement issued December 2 at 11:13AM PST until December 5 at 1:00AM PST by NWS San Francisco CA",
+                "description": "* WHAT...For the first Beach Hazards Statement, An increased risk\nfor sneaker waves and strong rip currents with breaking waves of\n15 to 20 ft. For the second Beach Hazards Statement, An\nincreased risk for sneaker waves and strong rip currents with\nbreaking waves of 15 to 20 ft expected.\n\n* WHERE...Coastal North Bay Including Point Reyes National\nSeashore, San Francisco Peninsula Coast and Northern Monterey\nBay.\n\n* WHEN...For the first Beach Hazards Statement, until 9 PM PST\nthis evening. For the second Beach Hazards Statement, from\nlate Thursday night through late Friday night.\n\n* IMPACTS...Waves can sweep across the shoreline without warning,\npulling people into the sea from beaches, jetties, and rocks.",
+                "instruction": "Stay off of jetties, piers, rocks, and other waterside\ninfrastructure. Remain out of the water to avoid hazardous surf\nand NEVER turn your back on the ocean. Monitor local weather,\nsurf and tide forecasts at www.weather.gov/mtr.",
                 "response": "Avoid",
                 "note": null,
                 "parameters": {
@@ -464,10 +923,10 @@
                         "CFWMTR"
                     ],
                     "WMOidentifier": [
-                        "WHUS46 KMTR 282040"
+                        "WHUS46 KMTR 021913"
                     ],
                     "NWSheadline": [
-                        "COASTAL FLOOD ADVISORY REMAINS IN EFFECT UNTIL 4 PM PST THIS AFTERNOON... ...BEACH HAZARDS STATEMENT IN EFFECT FROM LATE TONIGHT THROUGH MONDAY EVENING"
+                        "BEACH HAZARDS STATEMENT REMAINS IN EFFECT UNTIL 9 PM PST THIS EVENING... ...BEACH HAZARDS STATEMENT IN EFFECT FROM LATE THURSDAY NIGHT THROUGH LATE FRIDAY NIGHT"
                     ],
                     "BLOCKCHANNEL": [
                         "EAS",
@@ -475,10 +934,10 @@
                         "CMAS"
                     ],
                     "VTEC": [
-                        "/O.NEW.KMTR.BH.S.0027.261129T1200Z-261201T0400Z/"
+                        "/O.NEW.KMTR.BH.S.0028.261204T0800Z-261205T0900Z/"
                     ],
                     "eventEndingTime": [
-                        "2026-11-30T20:00:00-08:00"
+                        "2026-12-05T01:00:00-08:00"
                     ]
                 },
                 "scope": "Public",
@@ -496,13 +955,102 @@
             }
         },
         {
-            "id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.909f754997d30e6b795438daef4d2de622e40ed8.004.1",
+            "id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.1bcd9e26b169becd39282a066f93814683bf9e7a.001.2",
             "type": "Feature",
             "geometry": null,
             "properties": {
-                "@id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.909f754997d30e6b795438daef4d2de622e40ed8.004.1",
+                "@id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.1bcd9e26b169becd39282a066f93814683bf9e7a.001.2",
                 "@type": "wx:Alert",
-                "id": "urn:oid:2.49.0.1.840.0.909f754997d30e6b795438daef4d2de622e40ed8.004.1",
+                "id": "urn:oid:2.49.0.1.840.0.1bcd9e26b169becd39282a066f93814683bf9e7a.001.2",
+                "areaDesc": "San Francisco; Southern Monterey Bay and Big Sur Coast",
+                "geocode": {
+                    "SAME": [
+                        "006075",
+                        "006053"
+                    ],
+                    "UGC": [
+                        "CAZ006",
+                        "CAZ530"
+                    ]
+                },
+                "affectedZones": [
+                    "https://api.weather.gov/zones/forecast/CAZ006",
+                    "https://api.weather.gov/zones/forecast/CAZ530"
+                ],
+                "references": [
+                    {
+                        "@id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.f51a282a417c9d1746e190196a8785f59589ff9d.001.1",
+                        "identifier": "urn:oid:2.49.0.1.840.0.f51a282a417c9d1746e190196a8785f59589ff9d.001.1",
+                        "sender": "w-nws.webmaster@noaa.gov",
+                        "sent": "2026-12-01T11:17:00-08:00"
+                    }
+                ],
+                "sent": "2026-12-02T11:13:00-08:00",
+                "effective": "2026-12-02T11:13:00-08:00",
+                "onset": "2026-12-02T11:13:00-08:00",
+                "expires": "2026-12-02T21:00:00-08:00",
+                "ends": "2026-12-08T14:00:00-08:00",
+                "status": "Actual",
+                "messageType": "Update",
+                "category": "Met",
+                "severity": "Minor",
+                "certainty": "Likely",
+                "urgency": "Expected",
+                "event": "Coastal Flood Advisory",
+                "sender": "w-nws.webmaster@noaa.gov",
+                "senderName": "NWS San Francisco CA",
+                "headline": "Coastal Flood Advisory issued December 2 at 11:13AM PST until December 8 at 2:00PM PST by NWS San Francisco CA",
+                "description": "* WHAT...For the Coastal Flood Advisory, Up to 1.5 ft of\ninundation above ground level is possible in low-lying areas\nnear shorelines and tidal waterways. For the first Beach Hazards\nStatement, An increased risk for sneaker waves and strong rip\ncurrents with breaking waves of 15 to 20 ft. For the second\nBeach Hazards Statement, An increased risk for sneaker waves and\nstrong rip currents with breaking waves of 15 to 20 ft\nexpected.\n\n* WHERE...San Francisco and Southern Monterey Bay and Big Sur\nCoast.\n\n* WHEN...For the Coastal Flood Advisory, until 2 PM PST Tuesday.\nFor the first Beach Hazards Statement, until 9 PM PST this\nevening. For the second Beach Hazards Statement, from late\nThursday night through late Friday night.\n\n* IMPACTS...High tides will result in flooding of low-lying\ninfrastructure, isolated road closures, and coastal erosion.\nRising tides will bring water and waves farther up the beach\nthan normal, restricting escape from beaches and coastal\nareas. Waves can sweep across the shoreline without warning,\npulling people into the sea from beaches, jetties, and rocks.\n\n* ADDITIONAL DETAILS...At the San Francisco tidal gauge, high tide\nis expected to be 1.3 ft above normal (7.1 ft MLLW) at 7:12 AM\nThursday, 1.2 ft above normal (7.0 ft MLLW) at 7:50 AM Friday,\n1.4 ft above normal (7.2 ft MLLW) at 8:25 AM Saturday, 1.5 ft\nabove normal (7.3 ft MLLW) at 8:59 AM Sunday, 1.5 ft above\nnormal (7.3 ft MLLW) at 9:32 AM Monday, 1.4 ft above normal (7.2\nft MLLW) at 10:05 AM Tuesday. These predictions include up to\n1.2 ft of surge that will enhance the astronomical tide and\nflooding threat. High tide varies up to 90 minutes earlier or\nlater along the Pacific Coast and through the San Francisco Bay,\nrespectively.",
+                "instruction": "If travel is required, allow extra time as some roads may be\nclosed. Do not drive around barricades or through water of\nunknown depth. Take the necessary actions to protect flood-prone\nproperty.\n\nStay off of jetties, piers, rocks, and other waterside\ninfrastructure. Remain out of the water to avoid hazardous surf\nand NEVER turn your back on the ocean. Monitor local weather,\nsurf and tide forecasts at www.weather.gov/mtr.",
+                "response": "Monitor",
+                "note": null,
+                "parameters": {
+                    "AWIPSidentifier": [
+                        "CFWMTR"
+                    ],
+                    "WMOidentifier": [
+                        "WHUS46 KMTR 021913"
+                    ],
+                    "NWSheadline": [
+                        "COASTAL FLOOD ADVISORY NOW IN EFFECT UNTIL 2 PM PST TUESDAY... ...BEACH HAZARDS STATEMENT REMAINS IN EFFECT UNTIL 9 PM PST THIS EVENING... ...BEACH HAZARDS STATEMENT IN EFFECT FROM LATE THURSDAY NIGHT THROUGH LATE FRIDAY NIGHT"
+                    ],
+                    "BLOCKCHANNEL": [
+                        "EAS",
+                        "NWEM",
+                        "CMAS"
+                    ],
+                    "VTEC": [
+                        "/O.EXT.KMTR.CF.Y.0021.000000T0000Z-261208T2200Z/"
+                    ],
+                    "eventEndingTime": [
+                        "2026-12-08T14:00:00-08:00"
+                    ],
+                    "expiredReferences": [
+                        "w-nws.webmaster@noaa.gov,urn:oid:2.49.0.1.840.0.749f6d51b7890bad16d7f5ded8627dd46cda0a01.001.1,2026-11-30T23:45:00-08:00"
+                    ]
+                },
+                "scope": "Public",
+                "code": "IPAWSv1.0",
+                "language": "en-US",
+                "web": "http://www.weather.gov",
+                "eventCode": {
+                    "SAME": [
+                        "NWS"
+                    ],
+                    "NationalWeatherService": [
+                        "CFY"
+                    ]
+                }
+            }
+        },
+        {
+            "id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.1bcd9e26b169becd39282a066f93814683bf9e7a.002.1",
+            "type": "Feature",
+            "geometry": null,
+            "properties": {
+                "@id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.1bcd9e26b169becd39282a066f93814683bf9e7a.002.1",
+                "@type": "wx:Alert",
+                "id": "urn:oid:2.49.0.1.840.0.1bcd9e26b169becd39282a066f93814683bf9e7a.002.1",
                 "areaDesc": "North Bay Interior Valleys; San Francisco Bay Shoreline",
                 "geocode": {
                     "SAME": [
@@ -525,17 +1073,17 @@
                 ],
                 "references": [
                     {
-                        "@id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.79146f04cedafee12ac8e98d5103df044a90c01c.004.1",
-                        "identifier": "urn:oid:2.49.0.1.840.0.79146f04cedafee12ac8e98d5103df044a90c01c.004.1",
+                        "@id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.f51a282a417c9d1746e190196a8785f59589ff9d.002.1",
+                        "identifier": "urn:oid:2.49.0.1.840.0.f51a282a417c9d1746e190196a8785f59589ff9d.002.1",
                         "sender": "w-nws.webmaster@noaa.gov",
-                        "sent": "2026-11-28T05:44:00-08:00"
+                        "sent": "2026-12-01T11:17:00-08:00"
                     }
                 ],
-                "sent": "2026-11-28T12:40:00-08:00",
-                "effective": "2026-11-28T12:40:00-08:00",
-                "onset": "2026-11-28T12:40:00-08:00",
-                "expires": "2026-11-28T20:45:00-08:00",
-                "ends": "2026-11-29T17:00:00-08:00",
+                "sent": "2026-12-02T11:13:00-08:00",
+                "effective": "2026-12-02T11:13:00-08:00",
+                "onset": "2026-12-02T11:13:00-08:00",
+                "expires": "2026-12-02T21:00:00-08:00",
+                "ends": "2026-12-08T14:00:00-08:00",
                 "status": "Actual",
                 "messageType": "Update",
                 "category": "Met",
@@ -545,8 +1093,8 @@
                 "event": "Coastal Flood Advisory",
                 "sender": "w-nws.webmaster@noaa.gov",
                 "senderName": "NWS San Francisco CA",
-                "headline": "Coastal Flood Advisory issued November 28 at 12:40PM PST until November 29 at 5:00PM PST by NWS San Francisco CA",
-                "description": "* WHAT...Up to 1.7 ft of inundation above ground level is possible\nin low-lying areas near shorelines and tidal waterways.\n\n* WHERE...Bayshore locations along San Pablo and San Francisco\nBays.\n\n* WHEN...Until 5 PM PST Sunday.\n\n* IMPACTS...High tides will result in flooding of low-lying\ninfrastructure, isolated road closures, and coastal erosion.\nRising tides will bring water and waves farther up the beach\nthan normal, restricting escape from beaches and coastal areas.\n\n* ADDITIONAL DETAILS...AAt the San Francisco tidal gauge, high\ntide is expected to be 1.6 ft above normal (7.5 ft MLLW) at 1:28\nPM Saturday, and 0.9 ft above normal (6.8 ft MLLW) at 2:32 PM\nSunday. These predictions include up to 1.3 ft of surge that\nwill enhance the astronomical tide and flooding threat. High\ntide varies up to 90 minutes earlier or later along the Pacific\nCoast and through the San Francisco Bay, respectively.",
+                "headline": "Coastal Flood Advisory issued December 2 at 11:13AM PST until December 8 at 2:00PM PST by NWS San Francisco CA",
+                "description": "* WHAT...For the Coastal Flood Advisory, up to 1.5 ft of\ninundation above ground level is possible in low-lying areas\nnear shorelines and tidal waterways.\n\n* WHERE...San Francisco Bay Shoreline.\n\n* WHEN...Until 2 PM PST Tuesday.\n\n* IMPACTS...High tides will result in flooding of low-lying\ninfrastructure, isolated road closures, and coastal erosion.\nRising tides will bring water and waves farther up the beach\nthan normal, restricting escape from beaches and coastal areas.\n\n* ADDITIONAL DETAILS...At the San Francisco tidal gauge, high tide\nis expected to be 1.3 ft above normal (7.1 ft MLLW) at 7:12 AM\nThursday, 1.2 ft above normal (7.0 ft MLLW) at 7:50 AM Friday,\n1.4 ft above normal (7.2 ft MLLW) at 8:25 AM Saturday, 1.5 ft\nabove normal (7.3 ft MLLW) at 8:59 AM Sunday, 1.5 ft above\nnormal (7.3 ft MLLW) at 9:32 AM Monday, 1.4 ft above normal (7.2\nft MLLW) at 10:05 AM Tuesday. These predictions include up to\n1.2 ft of surge that will enhance the astronomical tide and\nflooding threat. High tide varies up to 90 minutes earlier or\nlater along the Pacific Coast and through the San Francisco Bay,\nrespectively.",
                 "instruction": "If travel is required, allow extra time as some roads may be\nclosed. Do not drive around barricades or through water of\nunknown depth. Take the necessary actions to protect flood-prone\nproperty.",
                 "response": "Monitor",
                 "note": null,
@@ -555,10 +1103,10 @@
                         "CFWMTR"
                     ],
                     "WMOidentifier": [
-                        "WHUS46 KMTR 282040"
+                        "WHUS46 KMTR 021913"
                     ],
                     "NWSheadline": [
-                        "COASTAL FLOOD ADVISORY REMAINS IN EFFECT UNTIL 5 PM PST SUNDAY"
+                        "COASTAL FLOOD ADVISORY NOW IN EFFECT UNTIL 2 PM PST TUESDAY"
                     ],
                     "BLOCKCHANNEL": [
                         "EAS",
@@ -566,13 +1114,13 @@
                         "CMAS"
                     ],
                     "VTEC": [
-                        "/O.CON.KMTR.CF.Y.0019.000000T0000Z-261130T0100Z/"
+                        "/O.EXT.KMTR.CF.Y.0021.000000T0000Z-261208T2200Z/"
                     ],
                     "eventEndingTime": [
-                        "2026-11-29T17:00:00-08:00"
+                        "2026-12-08T14:00:00-08:00"
                     ],
                     "expiredReferences": [
-                        "w-nws.webmaster@noaa.gov,urn:oid:2.49.0.1.840.0.59b822669acb155f4b25b26d47426777374db604.004.1,2026-11-27T14:53:00-08:00 w-nws.webmaster@noaa.gov,urn:oid:2.49.0.1.840.0.fab25ed4561782c07f0ec4c24d2419aec36cdef4.004.1,2026-11-27T01:31:00-08:00 w-nws.webmaster@noaa.gov,urn:oid:2.49.0.1.840.0.b1d9e0dd4862d15c179978bd7038962d42af84a2.002.2,2026-11-26T15:35:00-08:00"
+                        "w-nws.webmaster@noaa.gov,urn:oid:2.49.0.1.840.0.749f6d51b7890bad16d7f5ded8627dd46cda0a01.002.1,2026-11-30T23:45:00-08:00"
                     ]
                 },
                 "scope": "Public",
@@ -590,496 +1138,105 @@
             }
         },
         {
-            "id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.909f754997d30e6b795438daef4d2de622e40ed8.002.2",
+            "id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.52807d31119d3edccb0ac59554209d55f6b63e22.001.1",
             "type": "Feature",
-            "geometry": null,
+            "geometry": {
+                "type": "Polygon",
+                "coordinates": [
+                    [
+                        [
+                            -117.26,
+                            32.79
+                        ],
+                        [
+                            -116.9,
+                            32.91
+                        ],
+                        [
+                            -116.86,
+                            32.85
+                        ],
+                        [
+                            -117.16,
+                            32.73
+                        ],
+                        [
+                            -117.27,
+                            32.73
+                        ],
+                        [
+                            -117.26,
+                            32.79
+                        ]
+                    ]
+                ]
+            },
             "properties": {
-                "@id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.909f754997d30e6b795438daef4d2de622e40ed8.002.2",
+                "@id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.52807d31119d3edccb0ac59554209d55f6b63e22.001.1",
                 "@type": "wx:Alert",
-                "id": "urn:oid:2.49.0.1.840.0.909f754997d30e6b795438daef4d2de622e40ed8.002.2",
-                "areaDesc": "San Francisco",
+                "id": "urn:oid:2.49.0.1.840.0.52807d31119d3edccb0ac59554209d55f6b63e22.001.1",
+                "areaDesc": "San Diego, CA",
                 "geocode": {
                     "SAME": [
-                        "006075"
+                        "006073"
                     ],
                     "UGC": [
-                        "CAZ006"
+                        "CAC073"
                     ]
                 },
                 "affectedZones": [
-                    "https://api.weather.gov/zones/forecast/CAZ006"
+                    "https://api.weather.gov/zones/county/CAC073"
                 ],
                 "references": [
                     {
-                        "@id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.79146f04cedafee12ac8e98d5103df044a90c01c.002.2",
-                        "identifier": "urn:oid:2.49.0.1.840.0.79146f04cedafee12ac8e98d5103df044a90c01c.002.2",
+                        "@id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.ca80513372ef65fa551317c5a0dcae1f042e3084.001.1",
+                        "identifier": "urn:oid:2.49.0.1.840.0.ca80513372ef65fa551317c5a0dcae1f042e3084.001.1",
                         "sender": "w-nws.webmaster@noaa.gov",
-                        "sent": "2026-11-28T05:44:00-08:00"
+                        "sent": "2026-12-01T16:06:00-08:00"
                     }
                 ],
-                "sent": "2026-11-28T12:40:00-08:00",
-                "effective": "2026-11-28T12:40:00-08:00",
-                "onset": "2026-11-28T12:40:00-08:00",
-                "expires": "2026-11-28T20:45:00-08:00",
-                "ends": "2026-11-29T17:00:00-08:00",
+                "sent": "2026-12-02T04:00:00-08:00",
+                "effective": "2026-12-02T04:00:00-08:00",
+                "onset": "2026-12-02T04:00:00-08:00",
+                "expires": "2026-12-02T15:30:00-08:00",
+                "ends": "2026-12-02T17:23:00-08:00",
                 "status": "Actual",
                 "messageType": "Update",
                 "category": "Met",
-                "severity": "Minor",
-                "certainty": "Likely",
-                "urgency": "Expected",
-                "event": "Coastal Flood Advisory",
+                "severity": "Severe",
+                "certainty": "Observed",
+                "urgency": "Immediate",
+                "event": "Flood Warning",
                 "sender": "w-nws.webmaster@noaa.gov",
-                "senderName": "NWS San Francisco CA",
-                "headline": "Coastal Flood Advisory issued November 28 at 12:40PM PST until November 29 at 5:00PM PST by NWS San Francisco CA",
-                "description": "* WHAT...Up to 1.7 ft of inundation above ground level is possible\nin low-lying areas near shorelines and tidal waterways.\n\n* WHERE...San Francisco County.\n\n* WHEN...Until 5 PM PST Sunday.\n\n* IMPACTS...High tides will result in flooding of low-lying\ninfrastructure, isolated road closures, and coastal erosion.\nRising tides will bring water and waves farther up the beach\nthan normal, restricting escape from beaches and coastal areas.\n\n* ADDITIONAL DETAILS...At the San Francisco tidal gauge, high tide\nis expected to be 1.6 ft above normal (7.5 ft MLLW) at 1:28 PM\nSaturday, and 0.9 ft above normal (6.8 ft MLLW) at 2:32 PM\nSunday. These predictions include up to 1.3 ft of surge that\nwill enhance the astronomical tide and flooding threat. High\ntide varies up to 90 minutes earlier or later along the Pacific\nCoast and through the San Francisco Bay, respectively.",
-                "instruction": "If travel is required, allow extra time as some roads may be\nclosed. Do not drive around barricades or through water of\nunknown depth. Take the necessary actions to protect flood-prone\nproperty.\n\nStay off of jetties, piers, rocks, and other waterside\ninfrastructure. Remain out of the water to avoid hazardous surf\nand NEVER turn your back on the ocean. Monitor local weather,\nsurf and tide forecasts at www.weather.gov/mtr.",
-                "response": "Monitor",
-                "note": null,
-                "parameters": {
-                    "AWIPSidentifier": [
-                        "CFWMTR"
-                    ],
-                    "WMOidentifier": [
-                        "WHUS46 KMTR 282040"
-                    ],
-                    "NWSheadline": [
-                        "COASTAL FLOOD ADVISORY REMAINS IN EFFECT UNTIL 5 PM PST SUNDAY... ...BEACH HAZARDS STATEMENT IN EFFECT FROM LATE TONIGHT THROUGH MONDAY EVENING"
-                    ],
-                    "BLOCKCHANNEL": [
-                        "EAS",
-                        "NWEM",
-                        "CMAS"
-                    ],
-                    "VTEC": [
-                        "/O.CON.KMTR.CF.Y.0019.000000T0000Z-261130T0100Z/"
-                    ],
-                    "eventEndingTime": [
-                        "2026-11-29T17:00:00-08:00"
-                    ],
-                    "expiredReferences": [
-                        "w-nws.webmaster@noaa.gov,urn:oid:2.49.0.1.840.0.59b822669acb155f4b25b26d47426777374db604.002.2,2026-11-27T14:53:00-08:00 w-nws.webmaster@noaa.gov,urn:oid:2.49.0.1.840.0.fab25ed4561782c07f0ec4c24d2419aec36cdef4.002.2,2026-11-27T01:31:00-08:00 w-nws.webmaster@noaa.gov,urn:oid:2.49.0.1.840.0.b1d9e0dd4862d15c179978bd7038962d42af84a2.001.2,2026-11-26T15:35:00-08:00"
-                    ]
-                },
-                "scope": "Public",
-                "code": "IPAWSv1.0",
-                "language": "en-US",
-                "web": "http://www.weather.gov",
-                "eventCode": {
-                    "SAME": [
-                        "NWS"
-                    ],
-                    "NationalWeatherService": [
-                        "CFY"
-                    ]
-                }
-            }
-        },
-        {
-            "id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.909f754997d30e6b795438daef4d2de622e40ed8.003.2",
-            "type": "Feature",
-            "geometry": null,
-            "properties": {
-                "@id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.909f754997d30e6b795438daef4d2de622e40ed8.003.2",
-                "@type": "wx:Alert",
-                "id": "urn:oid:2.49.0.1.840.0.909f754997d30e6b795438daef4d2de622e40ed8.003.2",
-                "areaDesc": "Southern Monterey Bay and Big Sur Coast",
-                "geocode": {
-                    "SAME": [
-                        "006053"
-                    ],
-                    "UGC": [
-                        "CAZ530"
-                    ]
-                },
-                "affectedZones": [
-                    "https://api.weather.gov/zones/forecast/CAZ530"
-                ],
-                "references": [
-                    {
-                        "@id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.79146f04cedafee12ac8e98d5103df044a90c01c.003.2",
-                        "identifier": "urn:oid:2.49.0.1.840.0.79146f04cedafee12ac8e98d5103df044a90c01c.003.2",
-                        "sender": "w-nws.webmaster@noaa.gov",
-                        "sent": "2026-11-28T05:44:00-08:00"
-                    }
-                ],
-                "sent": "2026-11-28T12:40:00-08:00",
-                "effective": "2026-11-28T12:40:00-08:00",
-                "onset": "2026-11-28T12:40:00-08:00",
-                "expires": "2026-11-28T20:45:00-08:00",
-                "ends": "2026-11-29T17:00:00-08:00",
-                "status": "Actual",
-                "messageType": "Update",
-                "category": "Met",
-                "severity": "Minor",
-                "certainty": "Likely",
-                "urgency": "Expected",
-                "event": "Coastal Flood Advisory",
-                "sender": "w-nws.webmaster@noaa.gov",
-                "senderName": "NWS San Francisco CA",
-                "headline": "Coastal Flood Advisory issued November 28 at 12:40PM PST until November 29 at 5:00PM PST by NWS San Francisco CA",
-                "description": "* WHAT...Up to 1.7 ft of inundation above ground level is possible\nin low-lying areas near shorelines and tidal waterways.\n\n* WHERE...Southern Monterey Bay and Big Sur Coast County.\n\n* WHEN...Until 5 PM PST Sunday.\n\n* IMPACTS...High tides will result in flooding of low-lying\ninfrastructure, isolated road closures, and coastal erosion.\nRising tides will bring water and waves farther up the beach\nthan normal, restricting escape from beaches and coastal areas.\n\n* ADDITIONAL DETAILS...At the San Francisco tidal gauge, high tide\nis expected to be 1.6 ft above normal (7.5 ft MLLW) at 1:28 PM\nSaturday, and 0.9 ft above normal (6.8 ft MLLW) at 2:32 PM\nSunday. These predictions include up to 1.3 ft of surge that\nwill enhance the astronomical tide and flooding threat. High\ntide varies up to 90 minutes earlier or later along the Pacific\nCoast and through the San Francisco Bay, respectively.",
-                "instruction": "If travel is required, allow extra time as some roads may be\nclosed. Do not drive around barricades or through water of\nunknown depth. Take the necessary actions to protect flood-prone\nproperty.\n\nStay off of jetties, piers, rocks, and other waterside\ninfrastructure. Remain out of the water to avoid hazardous surf\nand NEVER turn your back on the ocean. Monitor local weather,\nsurf and tide forecasts at www.weather.gov/mtr.",
-                "response": "Monitor",
-                "note": null,
-                "parameters": {
-                    "AWIPSidentifier": [
-                        "CFWMTR"
-                    ],
-                    "WMOidentifier": [
-                        "WHUS46 KMTR 282040"
-                    ],
-                    "NWSheadline": [
-                        "COASTAL FLOOD ADVISORY REMAINS IN EFFECT UNTIL 5 PM PST SUNDAY... ...BEACH HAZARDS STATEMENT IN EFFECT FROM LATE TONIGHT THROUGH MONDAY EVENING"
-                    ],
-                    "BLOCKCHANNEL": [
-                        "EAS",
-                        "NWEM",
-                        "CMAS"
-                    ],
-                    "VTEC": [
-                        "/O.CON.KMTR.CF.Y.0020.000000T0000Z-261130T0100Z/"
-                    ],
-                    "eventEndingTime": [
-                        "2026-11-29T17:00:00-08:00"
-                    ],
-                    "expiredReferences": [
-                        "w-nws.webmaster@noaa.gov,urn:oid:2.49.0.1.840.0.59b822669acb155f4b25b26d47426777374db604.003.2,2026-11-27T14:53:00-08:00 w-nws.webmaster@noaa.gov,urn:oid:2.49.0.1.840.0.fab25ed4561782c07f0ec4c24d2419aec36cdef4.003.2,2026-11-27T01:31:00-08:00 w-nws.webmaster@noaa.gov,urn:oid:2.49.0.1.840.0.b1d9e0dd4862d15c179978bd7038962d42af84a2.003.2,2026-11-26T15:35:00-08:00"
-                    ]
-                },
-                "scope": "Public",
-                "code": "IPAWSv1.0",
-                "language": "en-US",
-                "web": "http://www.weather.gov",
-                "eventCode": {
-                    "SAME": [
-                        "NWS"
-                    ],
-                    "NationalWeatherService": [
-                        "CFY"
-                    ]
-                }
-            }
-        },
-        {
-            "id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.909f754997d30e6b795438daef4d2de622e40ed8.001.2",
-            "type": "Feature",
-            "geometry": null,
-            "properties": {
-                "@id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.909f754997d30e6b795438daef4d2de622e40ed8.001.2",
-                "@type": "wx:Alert",
-                "id": "urn:oid:2.49.0.1.840.0.909f754997d30e6b795438daef4d2de622e40ed8.001.2",
-                "areaDesc": "Coastal North Bay Including Point Reyes National Seashore; San Francisco Peninsula Coast; Northern Monterey Bay",
-                "geocode": {
-                    "SAME": [
-                        "006041",
-                        "006097",
-                        "006081",
-                        "006087"
-                    ],
-                    "UGC": [
-                        "CAZ505",
-                        "CAZ509",
-                        "CAZ529"
-                    ]
-                },
-                "affectedZones": [
-                    "https://api.weather.gov/zones/forecast/CAZ505",
-                    "https://api.weather.gov/zones/forecast/CAZ509",
-                    "https://api.weather.gov/zones/forecast/CAZ529"
-                ],
-                "references": [
-                    {
-                        "@id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.79146f04cedafee12ac8e98d5103df044a90c01c.001.2",
-                        "identifier": "urn:oid:2.49.0.1.840.0.79146f04cedafee12ac8e98d5103df044a90c01c.001.2",
-                        "sender": "w-nws.webmaster@noaa.gov",
-                        "sent": "2026-11-28T05:44:00-08:00"
-                    }
-                ],
-                "sent": "2026-11-28T12:40:00-08:00",
-                "effective": "2026-11-28T12:40:00-08:00",
-                "onset": "2026-11-28T12:40:00-08:00",
-                "expires": "2026-11-28T20:45:00-08:00",
-                "ends": "2026-11-28T16:00:00-08:00",
-                "status": "Actual",
-                "messageType": "Update",
-                "category": "Met",
-                "severity": "Minor",
-                "certainty": "Likely",
-                "urgency": "Expected",
-                "event": "Coastal Flood Advisory",
-                "sender": "w-nws.webmaster@noaa.gov",
-                "senderName": "NWS San Francisco CA",
-                "headline": "Coastal Flood Advisory issued November 28 at 12:40PM PST until November 28 at 4:00PM PST by NWS San Francisco CA",
-                "description": "* WHAT...Up to 1.7 ft of inundation above ground level is possible\nin low-lying areas near shorelines and tidal waterways.\n\n* WHERE...The Pacific Coast.\n\n* WHEN...Until 4 PM PST this afternoon.\n\n* IMPACTS...High tides will result in flooding of low-lying\ninfrastructure, isolated road closures, and coastal erosion.\nRising tides will bring water and waves farther up the beach\nthan normal, restricting escape from beaches and coastal areas.\n\n* ADDITIONAL DETAILS...At the San Francisco tidal gauge, high tide\nis expected to be 1.6 ft above normal (7.5 ft MLLW) at 1:28 PM\nSaturday, and 0.9 ft above normal (6.8 ft MLLW) at 2:32 PM\nSunday. These predictions include up to 1.3 ft of surge that\nwill enhance the astronomical tide and flooding threat. High\ntide varies up to 90 minutes earlier or later along the Pacific\nCoast and through the San Francisco Bay, respectively.",
-                "instruction": "If travel is required, allow extra time as some roads may be\nclosed. Do not drive around barricades or through water of\nunknown depth. Take the necessary actions to protect flood-prone\nproperty.\n\nStay off of jetties, piers, rocks, and other waterside\ninfrastructure. Remain out of the water to avoid hazardous surf\nand NEVER turn your back on the ocean. Monitor local weather,\nsurf and tide forecasts at www.weather.gov/mtr.",
-                "response": "Monitor",
-                "note": null,
-                "parameters": {
-                    "AWIPSidentifier": [
-                        "CFWMTR"
-                    ],
-                    "WMOidentifier": [
-                        "WHUS46 KMTR 282040"
-                    ],
-                    "NWSheadline": [
-                        "COASTAL FLOOD ADVISORY REMAINS IN EFFECT UNTIL 4 PM PST THIS AFTERNOON... ...BEACH HAZARDS STATEMENT IN EFFECT FROM LATE TONIGHT THROUGH MONDAY EVENING"
-                    ],
-                    "BLOCKCHANNEL": [
-                        "EAS",
-                        "NWEM",
-                        "CMAS"
-                    ],
-                    "VTEC": [
-                        "/O.CON.KMTR.CF.Y.0019.000000T0000Z-261129T0000Z/"
-                    ],
-                    "eventEndingTime": [
-                        "2026-11-28T16:00:00-08:00"
-                    ],
-                    "expiredReferences": [
-                        "w-nws.webmaster@noaa.gov,urn:oid:2.49.0.1.840.0.59b822669acb155f4b25b26d47426777374db604.001.2,2026-11-27T14:53:00-08:00 w-nws.webmaster@noaa.gov,urn:oid:2.49.0.1.840.0.fab25ed4561782c07f0ec4c24d2419aec36cdef4.001.2,2026-11-27T01:31:00-08:00 w-nws.webmaster@noaa.gov,urn:oid:2.49.0.1.840.0.b1d9e0dd4862d15c179978bd7038962d42af84a2.004.1,2026-11-26T15:35:00-08:00 w-nws.webmaster@noaa.gov,urn:oid:2.49.0.1.840.0.c5673f938e83f2d9b35ef02225957f60afaac099.002.3,2026-11-25T23:54:00-08:00 w-nws.webmaster@noaa.gov,urn:oid:2.49.0.1.840.0.cc69b4a63d2ae4513fd53f8f888999bfddc2c00b.003.2,2026-11-25T16:35:00-08:00 w-nws.webmaster@noaa.gov,urn:oid:2.49.0.1.840.0.5b91ecedd6a232856ac0e4183b7fa117a93ddbf9.001.2,2026-11-25T15:54:00-08:00"
-                    ]
-                },
-                "scope": "Public",
-                "code": "IPAWSv1.0",
-                "language": "en-US",
-                "web": "http://www.weather.gov",
-                "eventCode": {
-                    "SAME": [
-                        "NWS"
-                    ],
-                    "NationalWeatherService": [
-                        "CFY"
-                    ]
-                }
-            }
-        },
-        {
-            "id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.435774832972ef23711fbb7605de79f9aa45c2b3.001.2",
-            "type": "Feature",
-            "geometry": null,
-            "properties": {
-                "@id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.435774832972ef23711fbb7605de79f9aa45c2b3.001.2",
-                "@type": "wx:Alert",
-                "id": "urn:oid:2.49.0.1.840.0.435774832972ef23711fbb7605de79f9aa45c2b3.001.2",
-                "areaDesc": "Greater Lake Tahoe Area; Greater Lake Tahoe Area",
-                "geocode": {
-                    "SAME": [
-                        "006003",
-                        "006017",
-                        "006057",
-                        "006061",
-                        "032005",
-                        "032031",
-                        "032510"
-                    ],
-                    "UGC": [
-                        "CAZ072",
-                        "NVZ002"
-                    ]
-                },
-                "affectedZones": [
-                    "https://api.weather.gov/zones/forecast/CAZ072",
-                    "https://api.weather.gov/zones/forecast/NVZ002"
-                ],
-                "references": [],
-                "sent": "2026-11-28T10:18:00-08:00",
-                "effective": "2026-11-28T10:18:00-08:00",
-                "onset": "2026-11-29T07:00:00-08:00",
-                "expires": "2026-11-29T16:00:00-08:00",
-                "ends": "2026-11-30T10:00:00-08:00",
-                "status": "Actual",
-                "messageType": "Alert",
-                "category": "Met",
-                "severity": "Moderate",
-                "certainty": "Likely",
-                "urgency": "Expected",
-                "event": "Wind Advisory",
-                "sender": "w-nws.webmaster@noaa.gov",
-                "senderName": "NWS Reno NV",
-                "headline": "Wind Advisory issued November 28 at 10:18AM PST until November 30 at 10:00AM PST by NWS Reno NV",
-                "description": "* WHAT...Southwest winds 20 to 30 mph with gusts up to 55 mph. Ridge\nwind gusts up to 75 to 85 mph. For Lake Tahoe, waves 2 to 5 feet.\n\n* WHERE...Greater Lake Tahoe Area.\n\n* WHEN...From 7 AM Sunday to 10 AM PST Monday.\n\n* IMPACTS...Gusty winds will blow around unsecured objects. Tree\nlimbs could be blown down and a few power outages may result.\n\nBeaches near Incline Village may be impacted by stronger waves.\n\n* ADDITIONAL DETAILS...This Wind Advisory is taking the place of the\npreviously issued Lake Wind Advisory for Lake Tahoe.\n\nThe strongest winds are expected Sunday night into Monday morning.",
-                "instruction": "Now is the time to secure loose outdoor items such as patio\nfurniture, holiday decorations, and trash cans before winds increase\nwhich could blow these items away. The best thing to do is prepare\nahead of time by making sure you have extra food and water on hand,\nflashlights with spare batteries and/or candles in the event of a\npower outage.\n\nWinds this strong can make driving difficult, especially for high\nprofile vehicles. Use extra caution.\n\nCheck lake conditions before heading out and be prepared for a sudden\nincrease in winds and wave heights. Consider postponing boating\nactivities on the lake until a day with less wind.",
-                "response": "Execute",
-                "note": null,
-                "parameters": {
-                    "AWIPSidentifier": [
-                        "NPWREV"
-                    ],
-                    "WMOidentifier": [
-                        "WWUS75 KREV 281818"
-                    ],
-                    "NWSheadline": [
-                        "LAKE WIND ADVISORY IS CANCELLED... ...WIND ADVISORY IN EFFECT FROM 7 AM SUNDAY TO 10 AM PST MONDAY"
-                    ],
-                    "BLOCKCHANNEL": [
-                        "EAS",
-                        "NWEM",
-                        "CMAS"
-                    ],
-                    "VTEC": [
-                        "/O.NEW.KREV.WI.Y.0011.261129T1500Z-261130T1800Z/"
-                    ],
-                    "eventEndingTime": [
-                        "2026-11-30T10:00:00-08:00"
-                    ]
-                },
-                "scope": "Public",
-                "code": "IPAWSv1.0",
-                "language": "en-US",
-                "web": "http://www.weather.gov",
-                "eventCode": {
-                    "SAME": [
-                        "NWS"
-                    ],
-                    "NationalWeatherService": [
-                        "WIY"
-                    ]
-                }
-            }
-        },
-        {
-            "id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.435774832972ef23711fbb7605de79f9aa45c2b3.002.1",
-            "type": "Feature",
-            "geometry": null,
-            "properties": {
-                "@id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.435774832972ef23711fbb7605de79f9aa45c2b3.002.1",
-                "@type": "wx:Alert",
-                "id": "urn:oid:2.49.0.1.840.0.435774832972ef23711fbb7605de79f9aa45c2b3.002.1",
-                "areaDesc": "Mono",
-                "geocode": {
-                    "SAME": [
-                        "006051"
-                    ],
-                    "UGC": [
-                        "CAZ073"
-                    ]
-                },
-                "affectedZones": [
-                    "https://api.weather.gov/zones/forecast/CAZ073"
-                ],
-                "references": [],
-                "sent": "2026-11-28T10:18:00-08:00",
-                "effective": "2026-11-28T10:18:00-08:00",
-                "onset": "2026-11-29T13:00:00-08:00",
-                "expires": "2026-11-29T16:00:00-08:00",
-                "ends": "2026-11-30T10:00:00-08:00",
-                "status": "Actual",
-                "messageType": "Alert",
-                "category": "Met",
-                "severity": "Moderate",
-                "certainty": "Likely",
-                "urgency": "Expected",
-                "event": "Wind Advisory",
-                "sender": "w-nws.webmaster@noaa.gov",
-                "senderName": "NWS Reno NV",
-                "headline": "Wind Advisory issued November 28 at 10:18AM PST until November 30 at 10:00AM PST by NWS Reno NV",
-                "description": "* WHAT...Southwest winds 20 to 30 mph with gusts up to 55 mph. Ridge\nwinds up gusts up to 75 to 85 mph.\n\n* WHERE...Mono County.\n\n* WHEN...From 1 PM Sunday to 10 AM PST Monday.\n\n* IMPACTS...Gusty winds will blow around unsecured objects. Tree\nlimbs could be blown down and a few power outages may result.\n\nBeaches near Incline Village may be impacted by stronger waves.\n\n* ADDITIONAL DETAILS...The strongest winds are expected Sunday night\ninto Monday morning.",
-                "instruction": "Now is the time to secure loose outdoor items such as patio\nfurniture, holiday decorations, and trash cans before winds increase\nwhich could blow these items away. The best thing to do is prepare\nahead of time by making sure you have extra food and water on hand,\nflashlights with spare batteries and/or candles in the event of a\npower outage.\n\nWinds this strong can make driving difficult, especially for high\nprofile vehicles. Use extra caution.",
-                "response": "Execute",
-                "note": null,
-                "parameters": {
-                    "AWIPSidentifier": [
-                        "NPWREV"
-                    ],
-                    "WMOidentifier": [
-                        "WWUS75 KREV 281818"
-                    ],
-                    "NWSheadline": [
-                        "WIND ADVISORY IN EFFECT FROM 1 PM SUNDAY TO 10 AM PST MONDAY"
-                    ],
-                    "BLOCKCHANNEL": [
-                        "EAS",
-                        "NWEM",
-                        "CMAS"
-                    ],
-                    "VTEC": [
-                        "/O.NEW.KREV.WI.Y.0011.261129T2100Z-261130T1800Z/"
-                    ],
-                    "eventEndingTime": [
-                        "2026-11-30T10:00:00-08:00"
-                    ]
-                },
-                "scope": "Public",
-                "code": "IPAWSv1.0",
-                "language": "en-US",
-                "web": "http://www.weather.gov",
-                "eventCode": {
-                    "SAME": [
-                        "NWS"
-                    ],
-                    "NationalWeatherService": [
-                        "WIY"
-                    ]
-                }
-            }
-        },
-        {
-            "id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.91c72365cbdde71720c13eabb4cc004dc45bf0b9.003.1",
-            "type": "Feature",
-            "geometry": null,
-            "properties": {
-                "@id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.91c72365cbdde71720c13eabb4cc004dc45bf0b9.003.1",
-                "@type": "wx:Alert",
-                "id": "urn:oid:2.49.0.1.840.0.91c72365cbdde71720c13eabb4cc004dc45bf0b9.003.1",
-                "areaDesc": "San Luis Obispo County Beaches; Santa Barbara County Central Coast Beaches",
-                "geocode": {
-                    "SAME": [
-                        "006079",
-                        "006083"
-                    ],
-                    "UGC": [
-                        "CAZ340",
-                        "CAZ346"
-                    ]
-                },
-                "affectedZones": [
-                    "https://api.weather.gov/zones/forecast/CAZ340",
-                    "https://api.weather.gov/zones/forecast/CAZ346"
-                ],
-                "references": [],
-                "sent": "2026-11-28T09:10:00-08:00",
-                "effective": "2026-11-28T09:10:00-08:00",
-                "onset": "2026-11-28T09:10:00-08:00",
-                "expires": "2026-11-28T17:15:00-08:00",
-                "ends": "2026-11-28T21:00:00-08:00",
-                "status": "Actual",
-                "messageType": "Alert",
-                "category": "Met",
-                "severity": "Minor",
-                "certainty": "Likely",
-                "urgency": "Expected",
-                "event": "High Surf Advisory",
-                "sender": "w-nws.webmaster@noaa.gov",
-                "senderName": "NWS Los Angeles/Oxnard CA",
-                "headline": "High Surf Advisory issued November 28 at 9:10AM PST until November 28 at 9:00PM PST by NWS Los Angeles/Oxnard CA",
-                "description": "* WHAT...Large breaking waves of 8 to 12 feet with dangerous rip\ncurrents.\n\n* WHERE...San Luis Obispo County Beaches and Santa Barbara\nCounty Central Coast Beaches.\n\n* WHEN...Until 9 PM PST this evening.\n\n* IMPACTS...There is an increased risk for ocean drowning. Rip\ncurrents can pull swimmers and surfers out to sea. Large\nbreaking waves can cause injury, wash people off beaches and\nrocks, and capsize small boats near shore.\n\n* ADDITIONAL DETAILS...An abnormally high tide of around 6.8 feet\nwill peak near Noon this morning.",
-                "instruction": "Remain out of the water due to dangerous surf conditions, or stay\nnear occupied lifeguard towers. Rock jetties can be deadly in\nsuch conditions, stay off the rocks.",
+                "senderName": "NWS San Diego CA",
+                "headline": "Flood Warning issued December 2 at 4:00AM PST until December 2 at 5:23PM PST by NWS San Diego CA",
+                "description": "...The Flood Warning is extended for the following rivers in\nCalifornia...\n\nSan Diego River At Fashion Valley affecting San Diego County.\n\nFor the San Diego River...including Fashion Valley...Minor flooding\nis forecast.\n\n* WHAT...Minor flooding is occurring and minor flooding is forecast.\nThe river is forecast to fall below the low-water crossings after\nmidnight tonight.\n\n* WHERE...San Diego River at Fashion Valley.\n\n* WHEN...Until this afternoon.\n\n* IMPACTS...At 11.0 feet, The parking garages in Fashion Valley Mall\ncan have up to 3 feet of water on the lowest levels. Water may\nbegin to surround area hotels such as the River Leaf Inn. The\nMission Trolley Station on Ward Road may begin to flood. Flooding\nbegins on Camino De La Reina (under Highway 163).\n\n* ADDITIONAL DETAILS...\n- At 3:31 AM PST Wednesday the stage was 11.2 feet.\n- Bankfull stage is 10.0 feet.\n- Recent Activity...The maximum river stage in the 24 hours ending\nat 3:31 AM PST Wednesday was 11.3 feet.\n- Forecast...The river is expected to fall below flood stage late\nthis morning and continue falling to 3.9 feet early Sunday\nmorning.\n- Flood stage is 10.0 feet.\n- Flood History...This crest compares to a previous crest of 11.5\nfeet on 02/15/1998.\n- https://www.weather.gov/safety/flood",
+                "instruction": "Motorists should not attempt to drive around barricades or drive cars\nthrough flooded areas.\n\nCaution is urged when walking near riverbanks.\n\nAdditional information is available at www.weather.gov.\n\nThe next statement will be issued this afternoon at 330 PM PST.",
                 "response": "Avoid",
                 "note": null,
                 "parameters": {
                     "AWIPSidentifier": [
-                        "CFWLOX"
+                        "FLSSGX"
                     ],
                     "WMOidentifier": [
-                        "WHUS46 KLOX 281710"
+                        "WGUS86 KSGX 021200"
                     ],
                     "NWSheadline": [
-                        "HIGH SURF ADVISORY REMAINS IN EFFECT UNTIL 9 PM PST THIS EVENING"
+                        "FLOOD WARNING NOW IN EFFECT UNTIL THIS AFTERNOON"
                     ],
                     "BLOCKCHANNEL": [
                         "EAS",
                         "NWEM",
                         "CMAS"
                     ],
+                    "EAS-ORG": [
+                        "WXR"
+                    ],
                     "VTEC": [
-                        "/O.CON.KLOX.SU.Y.0027.000000T0000Z-261129T0500Z/"
+                        "/O.EXT.KSGX.FL.W.0002.000000T0000Z-261203T0123Z/"
                     ],
                     "eventEndingTime": [
-                        "2026-11-28T21:00:00-08:00"
-                    ],
-                    "expiredReferences": [
-                        "w-nws.webmaster@noaa.gov,urn:oid:2.49.0.1.840.0.ca24eee2ff8463892970c283f0b58691de3f07dc.002.2,2026-11-27T16:11:00-08:00 w-nws.webmaster@noaa.gov,urn:oid:2.49.0.1.840.0.4f0b22f7b0db0876a0dcba7a14d806e534653622.001.2,2026-11-27T11:41:00-08:00 w-nws.webmaster@noaa.gov,urn:oid:2.49.0.1.840.0.e1d7af7a73dd5992f6ae00949bc7efcac2470ad6.001.2,2026-11-27T07:34:00-08:00 w-nws.webmaster@noaa.gov,urn:oid:2.49.0.1.840.0.534f617e7a401bd92a53b99cf024c16474cdc7be.003.2,2026-11-26T21:09:00-08:00 w-nws.webmaster@noaa.gov,urn:oid:2.49.0.1.840.0.e381a2e523b58dd55732eac63a46f81bd9a70f35.001.2,2026-11-26T13:15:00-08:00 w-nws.webmaster@noaa.gov,urn:oid:2.49.0.1.840.0.d9e0e4afdecb137c5893d6bd1655e7c8e2a61e6b.002.3,2026-11-26T12:17:00-08:00 w-nws.webmaster@noaa.gov,urn:oid:2.49.0.1.840.0.b0048f71bb4b034429323d20a27d0f1d65bf288f.001.3,2026-11-26T03:03:00-08:00 w-nws.webmaster@noaa.gov,urn:oid:2.49.0.1.840.0.65971275c6dac7a4ed5c1aba20f23eac97902e5c.002.1,2026-11-25T14:14:00-08:00"
+                        "2026-12-02T17:23:00-08:00"
                     ]
                 },
                 "scope": "Public",
@@ -1088,515 +1245,22 @@
                 "web": "http://www.weather.gov",
                 "eventCode": {
                     "SAME": [
-                        "NWS"
+                        "FLS"
                     ],
                     "NationalWeatherService": [
-                        "SUY"
+                        "FLW"
                     ]
                 }
             }
         },
         {
-            "id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.91c72365cbdde71720c13eabb4cc004dc45bf0b9.001.2",
+            "id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.b966146ff5763a7f5a52151edb2a4a5694ff972b.001.1",
             "type": "Feature",
             "geometry": null,
             "properties": {
-                "@id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.91c72365cbdde71720c13eabb4cc004dc45bf0b9.001.2",
+                "@id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.b966146ff5763a7f5a52151edb2a4a5694ff972b.001.1",
                 "@type": "wx:Alert",
-                "id": "urn:oid:2.49.0.1.840.0.91c72365cbdde71720c13eabb4cc004dc45bf0b9.001.2",
-                "areaDesc": "Ventura County Beaches",
-                "geocode": {
-                    "SAME": [
-                        "006111"
-                    ],
-                    "UGC": [
-                        "CAZ354"
-                    ]
-                },
-                "affectedZones": [
-                    "https://api.weather.gov/zones/forecast/CAZ354"
-                ],
-                "references": [],
-                "sent": "2026-11-28T09:10:00-08:00",
-                "effective": "2026-11-28T09:10:00-08:00",
-                "onset": "2026-11-28T09:10:00-08:00",
-                "expires": "2026-11-28T17:15:00-08:00",
-                "ends": "2026-11-28T21:00:00-08:00",
-                "status": "Actual",
-                "messageType": "Alert",
-                "category": "Met",
-                "severity": "Minor",
-                "certainty": "Likely",
-                "urgency": "Expected",
-                "event": "High Surf Advisory",
-                "sender": "w-nws.webmaster@noaa.gov",
-                "senderName": "NWS Los Angeles/Oxnard CA",
-                "headline": "High Surf Advisory issued November 28 at 9:10AM PST until November 28 at 9:00PM PST by NWS Los Angeles/Oxnard CA",
-                "description": "* WHAT...For the Coastal Flood Advisory, minor coastal flooding.\nFor the High Surf Advisory, large breaking waves of 7 to 10\nfeet with dangerous rip currents.\n\n* WHERE...Ventura County Beaches.\n\n* WHEN...For the Coastal Flood Advisory, until 4 PM PST this\nafternoon. For the High Surf Advisory, until 9 PM PST this\nevening.\n\n* IMPACTS...Moderate flooding of sea water is likely over some\nvulnerable low-lying coastal areas, especially around the time\nof high tide, including over beach parking lots, bike paths,\nand harbor walkways. Moderate beach erosion is likely.\nIsolated damage is unlikely but possible. There is an\nincreased risk for ocean drowning. Rip currents can pull\nswimmers and surfers out to sea. Large breaking waves can\ncause injury, wash people off beaches and rocks, and capsize\nsmall boats near shore.\n\n* ADDITIONAL DETAILS...An abnormally high tide of around 7.2 feet\nwill peak between 11 AM and Noon this morning.",
-                "instruction": "Take the necessary actions to protect flood-prone property. Do\nNOT drive around barricades or through water of unknown depth.\n\nRemain out of the water due to dangerous surf conditions, or stay\nnear occupied lifeguard towers. Rock jetties can be deadly in\nsuch conditions, stay off the rocks.",
-                "response": "Avoid",
-                "note": null,
-                "parameters": {
-                    "AWIPSidentifier": [
-                        "CFWLOX"
-                    ],
-                    "WMOidentifier": [
-                        "WHUS46 KLOX 281710"
-                    ],
-                    "NWSheadline": [
-                        "COASTAL FLOOD ADVISORY REMAINS IN EFFECT UNTIL 4 PM PST THIS AFTERNOON... ...HIGH SURF ADVISORY REMAINS IN EFFECT UNTIL 9 PM PST THIS EVENING"
-                    ],
-                    "BLOCKCHANNEL": [
-                        "EAS",
-                        "NWEM",
-                        "CMAS"
-                    ],
-                    "VTEC": [
-                        "/O.CON.KLOX.SU.Y.0027.000000T0000Z-261129T0500Z/"
-                    ],
-                    "eventEndingTime": [
-                        "2026-11-28T21:00:00-08:00"
-                    ],
-                    "expiredReferences": [
-                        "w-nws.webmaster@noaa.gov,urn:oid:2.49.0.1.840.0.ca24eee2ff8463892970c283f0b58691de3f07dc.004.2,2026-11-27T16:11:00-08:00 w-nws.webmaster@noaa.gov,urn:oid:2.49.0.1.840.0.4f0b22f7b0db0876a0dcba7a14d806e534653622.002.2,2026-11-27T11:41:00-08:00 w-nws.webmaster@noaa.gov,urn:oid:2.49.0.1.840.0.e1d7af7a73dd5992f6ae00949bc7efcac2470ad6.002.2,2026-11-27T07:34:00-08:00 w-nws.webmaster@noaa.gov,urn:oid:2.49.0.1.840.0.534f617e7a401bd92a53b99cf024c16474cdc7be.004.2,2026-11-26T21:09:00-08:00 w-nws.webmaster@noaa.gov,urn:oid:2.49.0.1.840.0.e381a2e523b58dd55732eac63a46f81bd9a70f35.002.2,2026-11-26T13:15:00-08:00 w-nws.webmaster@noaa.gov,urn:oid:2.49.0.1.840.0.d9e0e4afdecb137c5893d6bd1655e7c8e2a61e6b.001.4,2026-11-26T12:17:00-08:00 w-nws.webmaster@noaa.gov,urn:oid:2.49.0.1.840.0.b0048f71bb4b034429323d20a27d0f1d65bf288f.002.3,2026-11-26T03:03:00-08:00 w-nws.webmaster@noaa.gov,urn:oid:2.49.0.1.840.0.65971275c6dac7a4ed5c1aba20f23eac97902e5c.003.1,2026-11-25T14:14:00-08:00"
-                    ]
-                },
-                "scope": "Public",
-                "code": "IPAWSv1.0",
-                "language": "en-US",
-                "web": "http://www.weather.gov",
-                "eventCode": {
-                    "SAME": [
-                        "NWS"
-                    ],
-                    "NationalWeatherService": [
-                        "SUY"
-                    ]
-                }
-            }
-        },
-        {
-            "id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.91c72365cbdde71720c13eabb4cc004dc45bf0b9.001.1",
-            "type": "Feature",
-            "geometry": null,
-            "properties": {
-                "@id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.91c72365cbdde71720c13eabb4cc004dc45bf0b9.001.1",
-                "@type": "wx:Alert",
-                "id": "urn:oid:2.49.0.1.840.0.91c72365cbdde71720c13eabb4cc004dc45bf0b9.001.1",
-                "areaDesc": "Ventura County Beaches",
-                "geocode": {
-                    "SAME": [
-                        "006111"
-                    ],
-                    "UGC": [
-                        "CAZ354"
-                    ]
-                },
-                "affectedZones": [
-                    "https://api.weather.gov/zones/forecast/CAZ354"
-                ],
-                "references": [],
-                "sent": "2026-11-28T09:10:00-08:00",
-                "effective": "2026-11-28T09:10:00-08:00",
-                "onset": "2026-11-28T09:10:00-08:00",
-                "expires": "2026-11-28T17:15:00-08:00",
-                "ends": "2026-11-28T16:00:00-08:00",
-                "status": "Actual",
-                "messageType": "Alert",
-                "category": "Met",
-                "severity": "Minor",
-                "certainty": "Likely",
-                "urgency": "Expected",
-                "event": "Coastal Flood Advisory",
-                "sender": "w-nws.webmaster@noaa.gov",
-                "senderName": "NWS Los Angeles/Oxnard CA",
-                "headline": "Coastal Flood Advisory issued November 28 at 9:10AM PST until November 28 at 4:00PM PST by NWS Los Angeles/Oxnard CA",
-                "description": "* WHAT...For the Coastal Flood Advisory, minor coastal flooding.\nFor the High Surf Advisory, large breaking waves of 7 to 10\nfeet with dangerous rip currents.\n\n* WHERE...Ventura County Beaches.\n\n* WHEN...For the Coastal Flood Advisory, until 4 PM PST this\nafternoon. For the High Surf Advisory, until 9 PM PST this\nevening.\n\n* IMPACTS...Moderate flooding of sea water is likely over some\nvulnerable low-lying coastal areas, especially around the time\nof high tide, including over beach parking lots, bike paths,\nand harbor walkways. Moderate beach erosion is likely.\nIsolated damage is unlikely but possible. There is an\nincreased risk for ocean drowning. Rip currents can pull\nswimmers and surfers out to sea. Large breaking waves can\ncause injury, wash people off beaches and rocks, and capsize\nsmall boats near shore.\n\n* ADDITIONAL DETAILS...An abnormally high tide of around 7.2 feet\nwill peak between 11 AM and Noon this morning.",
-                "instruction": "Take the necessary actions to protect flood-prone property. Do\nNOT drive around barricades or through water of unknown depth.\n\nRemain out of the water due to dangerous surf conditions, or stay\nnear occupied lifeguard towers. Rock jetties can be deadly in\nsuch conditions, stay off the rocks.",
-                "response": "Monitor",
-                "note": null,
-                "parameters": {
-                    "AWIPSidentifier": [
-                        "CFWLOX"
-                    ],
-                    "WMOidentifier": [
-                        "WHUS46 KLOX 281710"
-                    ],
-                    "NWSheadline": [
-                        "COASTAL FLOOD ADVISORY REMAINS IN EFFECT UNTIL 4 PM PST THIS AFTERNOON... ...HIGH SURF ADVISORY REMAINS IN EFFECT UNTIL 9 PM PST THIS EVENING"
-                    ],
-                    "BLOCKCHANNEL": [
-                        "EAS",
-                        "NWEM",
-                        "CMAS"
-                    ],
-                    "VTEC": [
-                        "/O.CON.KLOX.CF.Y.0015.000000T0000Z-261129T0000Z/"
-                    ],
-                    "eventEndingTime": [
-                        "2026-11-28T16:00:00-08:00"
-                    ],
-                    "expiredReferences": [
-                        "w-nws.webmaster@noaa.gov,urn:oid:2.49.0.1.840.0.ca24eee2ff8463892970c283f0b58691de3f07dc.004.1,2026-11-27T16:11:00-08:00 w-nws.webmaster@noaa.gov,urn:oid:2.49.0.1.840.0.4f0b22f7b0db0876a0dcba7a14d806e534653622.002.1,2026-11-27T11:41:00-08:00 w-nws.webmaster@noaa.gov,urn:oid:2.49.0.1.840.0.e1d7af7a73dd5992f6ae00949bc7efcac2470ad6.002.1,2026-11-27T07:34:00-08:00 w-nws.webmaster@noaa.gov,urn:oid:2.49.0.1.840.0.534f617e7a401bd92a53b99cf024c16474cdc7be.004.1,2026-11-26T21:09:00-08:00 w-nws.webmaster@noaa.gov,urn:oid:2.49.0.1.840.0.e381a2e523b58dd55732eac63a46f81bd9a70f35.002.1,2026-11-26T13:15:00-08:00 w-nws.webmaster@noaa.gov,urn:oid:2.49.0.1.840.0.d9e0e4afdecb137c5893d6bd1655e7c8e2a61e6b.001.3,2026-11-26T12:17:00-08:00"
-                    ]
-                },
-                "scope": "Public",
-                "code": "IPAWSv1.0",
-                "language": "en-US",
-                "web": "http://www.weather.gov",
-                "eventCode": {
-                    "SAME": [
-                        "NWS"
-                    ],
-                    "NationalWeatherService": [
-                        "CFY"
-                    ]
-                }
-            }
-        },
-        {
-            "id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.91c72365cbdde71720c13eabb4cc004dc45bf0b9.004.1",
-            "type": "Feature",
-            "geometry": null,
-            "properties": {
-                "@id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.91c72365cbdde71720c13eabb4cc004dc45bf0b9.004.1",
-                "@type": "wx:Alert",
-                "id": "urn:oid:2.49.0.1.840.0.91c72365cbdde71720c13eabb4cc004dc45bf0b9.004.1",
-                "areaDesc": "Santa Barbara County Southwestern Coast; Santa Barbara County Southeastern Coast",
-                "geocode": {
-                    "SAME": [
-                        "006083"
-                    ],
-                    "UGC": [
-                        "CAZ349",
-                        "CAZ350"
-                    ]
-                },
-                "affectedZones": [
-                    "https://api.weather.gov/zones/forecast/CAZ349",
-                    "https://api.weather.gov/zones/forecast/CAZ350"
-                ],
-                "references": [],
-                "sent": "2026-11-28T09:10:00-08:00",
-                "effective": "2026-11-28T09:10:00-08:00",
-                "onset": "2026-11-28T09:10:00-08:00",
-                "expires": "2026-11-28T16:00:00-08:00",
-                "ends": "2026-11-28T16:00:00-08:00",
-                "status": "Actual",
-                "messageType": "Alert",
-                "category": "Met",
-                "severity": "Moderate",
-                "certainty": "Likely",
-                "urgency": "Expected",
-                "event": "Beach Hazards Statement",
-                "sender": "w-nws.webmaster@noaa.gov",
-                "senderName": "NWS Los Angeles/Oxnard CA",
-                "headline": "Beach Hazards Statement issued November 28 at 9:10AM PST until November 28 at 4:00PM PST by NWS Los Angeles/Oxnard CA",
-                "description": "* WHAT...Dangerous rip currents and breaking waves due to\nelevated surf of 3 to 6 feet.\n\n* WHERE...Santa Barbara County Southwestern Coast and Santa\nBarbara County Southeastern Coast.\n\n* WHEN...Until 4 PM PST this afternoon.\n\n* IMPACTS...There is an increased risk of ocean drowning. Rip\ncurrents can pull swimmers and surfers out to sea. Waves can\nwash people off beaches and rocks, and capsize small boats\nnearshore. Minor flooding of sea water is possible over some\nvulnerable low- lying coastal areas, especially around the\ntime of the morning high tide Saturday, including over beach\nparking lots, bike paths, and harbor walkways.\n\n* ADDITIONAL DETAILS...An abnormally high tide of around 7.2 feet\nwill peak around 1130 AM this morning.",
-                "instruction": "Remain out of the water due to hazardous swimming conditions, or\nstay near occupied lifeguard towers. Rock jetties can be deadly\nin such conditions, stay off the rocks.",
-                "response": "Avoid",
-                "note": null,
-                "parameters": {
-                    "AWIPSidentifier": [
-                        "CFWLOX"
-                    ],
-                    "WMOidentifier": [
-                        "WHUS46 KLOX 281710"
-                    ],
-                    "NWSheadline": [
-                        "BEACH HAZARDS STATEMENT REMAINS IN EFFECT UNTIL 4 PM PST THIS AFTERNOON"
-                    ],
-                    "BLOCKCHANNEL": [
-                        "EAS",
-                        "NWEM",
-                        "CMAS"
-                    ],
-                    "VTEC": [
-                        "/O.CON.KLOX.BH.S.0027.000000T0000Z-261129T0000Z/"
-                    ],
-                    "eventEndingTime": [
-                        "2026-11-28T16:00:00-08:00"
-                    ],
-                    "expiredReferences": [
-                        "w-nws.webmaster@noaa.gov,urn:oid:2.49.0.1.840.0.ca24eee2ff8463892970c283f0b58691de3f07dc.005.1,2026-11-27T16:11:00-08:00 w-nws.webmaster@noaa.gov,urn:oid:2.49.0.1.840.0.4f0b22f7b0db0876a0dcba7a14d806e534653622.005.1,2026-11-27T11:41:00-08:00 w-nws.webmaster@noaa.gov,urn:oid:2.49.0.1.840.0.e1d7af7a73dd5992f6ae00949bc7efcac2470ad6.005.1,2026-11-27T07:34:00-08:00 w-nws.webmaster@noaa.gov,urn:oid:2.49.0.1.840.0.534f617e7a401bd92a53b99cf024c16474cdc7be.005.1,2026-11-26T21:09:00-08:00 w-nws.webmaster@noaa.gov,urn:oid:2.49.0.1.840.0.e381a2e523b58dd55732eac63a46f81bd9a70f35.005.1,2026-11-26T13:15:00-08:00 w-nws.webmaster@noaa.gov,urn:oid:2.49.0.1.840.0.d9e0e4afdecb137c5893d6bd1655e7c8e2a61e6b.005.3,2026-11-26T12:17:00-08:00"
-                    ]
-                },
-                "scope": "Public",
-                "code": "IPAWSv1.0",
-                "language": "en-US",
-                "web": "http://www.weather.gov",
-                "eventCode": {
-                    "SAME": [
-                        "NWS"
-                    ],
-                    "NationalWeatherService": [
-                        "BHS"
-                    ]
-                }
-            }
-        },
-        {
-            "id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.91c72365cbdde71720c13eabb4cc004dc45bf0b9.002.1",
-            "type": "Feature",
-            "geometry": null,
-            "properties": {
-                "@id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.91c72365cbdde71720c13eabb4cc004dc45bf0b9.002.1",
-                "@type": "wx:Alert",
-                "id": "urn:oid:2.49.0.1.840.0.91c72365cbdde71720c13eabb4cc004dc45bf0b9.002.1",
-                "areaDesc": "Malibu Coast; Los Angeles County Beaches",
-                "geocode": {
-                    "SAME": [
-                        "006037"
-                    ],
-                    "UGC": [
-                        "CAZ362",
-                        "CAZ366"
-                    ]
-                },
-                "affectedZones": [
-                    "https://api.weather.gov/zones/forecast/CAZ362",
-                    "https://api.weather.gov/zones/forecast/CAZ366"
-                ],
-                "references": [],
-                "sent": "2026-11-28T09:10:00-08:00",
-                "effective": "2026-11-28T09:10:00-08:00",
-                "onset": "2026-11-28T09:10:00-08:00",
-                "expires": "2026-11-28T16:00:00-08:00",
-                "ends": "2026-11-28T16:00:00-08:00",
-                "status": "Actual",
-                "messageType": "Alert",
-                "category": "Met",
-                "severity": "Minor",
-                "certainty": "Likely",
-                "urgency": "Expected",
-                "event": "High Surf Advisory",
-                "sender": "w-nws.webmaster@noaa.gov",
-                "senderName": "NWS Los Angeles/Oxnard CA",
-                "headline": "High Surf Advisory issued November 28 at 9:10AM PST until November 28 at 4:00PM PST by NWS Los Angeles/Oxnard CA",
-                "description": "* WHAT...Large breaking waves of 4 to 7 feet with dangerous rip\ncurrents.\n\n* WHERE...Malibu Coast and Los Angeles County Beaches.\n\n* WHEN...Until 4 PM PST this afternoon.\n\n* IMPACTS...There is an increased risk for ocean drowning. Rip\ncurrents can pull swimmers and surfers out to sea. Large\nbreaking waves can cause injury, wash people off beaches and\nrocks, and capsize small boats near shore.\n\n* ADDITIONAL DETAILS...An abnormally high tide of around 7.1 feet\nwill peak around 11 AM this morning.",
-                "instruction": "Remain out of the water due to dangerous surf conditions, or stay\nnear occupied lifeguard towers. Rock jetties can be deadly in\nsuch conditions, stay off the rocks.",
-                "response": "Avoid",
-                "note": null,
-                "parameters": {
-                    "AWIPSidentifier": [
-                        "CFWLOX"
-                    ],
-                    "WMOidentifier": [
-                        "WHUS46 KLOX 281710"
-                    ],
-                    "NWSheadline": [
-                        "HIGH SURF ADVISORY REMAINS IN EFFECT UNTIL 4 PM PST THIS AFTERNOON"
-                    ],
-                    "BLOCKCHANNEL": [
-                        "EAS",
-                        "NWEM",
-                        "CMAS"
-                    ],
-                    "VTEC": [
-                        "/O.CON.KLOX.SU.Y.0027.000000T0000Z-261129T0000Z/"
-                    ],
-                    "eventEndingTime": [
-                        "2026-11-28T16:00:00-08:00"
-                    ],
-                    "expiredReferences": [
-                        "w-nws.webmaster@noaa.gov,urn:oid:2.49.0.1.840.0.ca24eee2ff8463892970c283f0b58691de3f07dc.001.3,2026-11-27T16:11:00-08:00"
-                    ]
-                },
-                "scope": "Public",
-                "code": "IPAWSv1.0",
-                "language": "en-US",
-                "web": "http://www.weather.gov",
-                "eventCode": {
-                    "SAME": [
-                        "NWS"
-                    ],
-                    "NationalWeatherService": [
-                        "SUY"
-                    ]
-                }
-            }
-        },
-        {
-            "id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.91c72365cbdde71720c13eabb4cc004dc45bf0b9.005.1",
-            "type": "Feature",
-            "geometry": null,
-            "properties": {
-                "@id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.91c72365cbdde71720c13eabb4cc004dc45bf0b9.005.1",
-                "@type": "wx:Alert",
-                "id": "urn:oid:2.49.0.1.840.0.91c72365cbdde71720c13eabb4cc004dc45bf0b9.005.1",
-                "areaDesc": "Catalina and Santa Barbara Islands",
-                "geocode": {
-                    "SAME": [
-                        "006037"
-                    ],
-                    "UGC": [
-                        "CAZ087"
-                    ]
-                },
-                "affectedZones": [
-                    "https://api.weather.gov/zones/forecast/CAZ087"
-                ],
-                "references": [],
-                "sent": "2026-11-28T09:10:00-08:00",
-                "effective": "2026-11-28T09:10:00-08:00",
-                "onset": "2026-11-28T09:10:00-08:00",
-                "expires": "2026-11-28T16:00:00-08:00",
-                "ends": "2026-11-28T16:00:00-08:00",
-                "status": "Actual",
-                "messageType": "Alert",
-                "category": "Met",
-                "severity": "Moderate",
-                "certainty": "Likely",
-                "urgency": "Expected",
-                "event": "Beach Hazards Statement",
-                "sender": "w-nws.webmaster@noaa.gov",
-                "senderName": "NWS Los Angeles/Oxnard CA",
-                "headline": "Beach Hazards Statement issued November 28 at 9:10AM PST until November 28 at 4:00PM PST by NWS Los Angeles/Oxnard CA",
-                "description": "* WHAT...Dangerous rip currents and breaking waves due to\nelevated surf.\n\n* WHERE...Catalina and Santa Barbara Islands.\n\n* WHEN...Until 4 PM PST this afternoon.\n\n* IMPACTS...There is an increased risk of ocean drowning. Rip\ncurrents can pull swimmers and surfers out to sea. Waves can\nwash people off beaches and rocks, and capsize small boats\nnearshore.\n\n* ADDITIONAL DETAILS...An abnormally high tide of around 7.1 feet\nwill peak around 11 AM this morning.",
-                "instruction": "Remain out of the water due to hazardous swimming conditions, or\nstay near occupied lifeguard towers. Rock jetties can be deadly\nin such conditions, stay off the rocks.",
-                "response": "Avoid",
-                "note": null,
-                "parameters": {
-                    "AWIPSidentifier": [
-                        "CFWLOX"
-                    ],
-                    "WMOidentifier": [
-                        "WHUS46 KLOX 281710"
-                    ],
-                    "NWSheadline": [
-                        "BEACH HAZARDS STATEMENT REMAINS IN EFFECT UNTIL 4 PM PST THIS AFTERNOON"
-                    ],
-                    "BLOCKCHANNEL": [
-                        "EAS",
-                        "NWEM",
-                        "CMAS"
-                    ],
-                    "VTEC": [
-                        "/O.CON.KLOX.BH.S.0027.000000T0000Z-261129T0000Z/"
-                    ],
-                    "eventEndingTime": [
-                        "2026-11-28T16:00:00-08:00"
-                    ],
-                    "expiredReferences": [
-                        "w-nws.webmaster@noaa.gov,urn:oid:2.49.0.1.840.0.ca24eee2ff8463892970c283f0b58691de3f07dc.003.2,2026-11-27T16:11:00-08:00 w-nws.webmaster@noaa.gov,urn:oid:2.49.0.1.840.0.4f0b22f7b0db0876a0dcba7a14d806e534653622.004.1,2026-11-27T11:41:00-08:00"
-                    ]
-                },
-                "scope": "Public",
-                "code": "IPAWSv1.0",
-                "language": "en-US",
-                "web": "http://www.weather.gov",
-                "eventCode": {
-                    "SAME": [
-                        "NWS"
-                    ],
-                    "NationalWeatherService": [
-                        "BHS"
-                    ]
-                }
-            }
-        },
-        {
-            "id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.55e5ee8fd50f4ff6abab7e58dd05c0c825e9d5ab.001.1",
-            "type": "Feature",
-            "geometry": null,
-            "properties": {
-                "@id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.55e5ee8fd50f4ff6abab7e58dd05c0c825e9d5ab.001.1",
-                "@type": "wx:Alert",
-                "id": "urn:oid:2.49.0.1.840.0.55e5ee8fd50f4ff6abab7e58dd05c0c825e9d5ab.001.1",
-                "areaDesc": "Northern Coastal Humboldt; Southwestern Humboldt; Coastal Mendocino",
-                "geocode": {
-                    "SAME": [
-                        "006023",
-                        "006045"
-                    ],
-                    "UGC": [
-                        "CAZ103",
-                        "CAZ104",
-                        "CAZ109"
-                    ]
-                },
-                "affectedZones": [
-                    "https://api.weather.gov/zones/forecast/CAZ103",
-                    "https://api.weather.gov/zones/forecast/CAZ104",
-                    "https://api.weather.gov/zones/forecast/CAZ109"
-                ],
-                "references": [
-                    {
-                        "@id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.788e461e87a924a1c45d769b39b5d10b3b028dd7.001.2",
-                        "identifier": "urn:oid:2.49.0.1.840.0.788e461e87a924a1c45d769b39b5d10b3b028dd7.001.2",
-                        "sender": "w-nws.webmaster@noaa.gov",
-                        "sent": "2026-11-27T14:37:00-08:00"
-                    },
-                    {
-                        "@id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.788e461e87a924a1c45d769b39b5d10b3b028dd7.002.2",
-                        "identifier": "urn:oid:2.49.0.1.840.0.788e461e87a924a1c45d769b39b5d10b3b028dd7.002.2",
-                        "sender": "w-nws.webmaster@noaa.gov",
-                        "sent": "2026-11-27T14:37:00-08:00"
-                    }
-                ],
-                "sent": "2026-11-28T05:24:00-08:00",
-                "effective": "2026-11-28T05:24:00-08:00",
-                "onset": "2026-11-28T12:00:00-08:00",
-                "expires": "2026-11-28T16:00:00-08:00",
-                "ends": "2026-11-28T16:00:00-08:00",
-                "status": "Actual",
-                "messageType": "Update",
-                "category": "Met",
-                "severity": "Minor",
-                "certainty": "Likely",
-                "urgency": "Expected",
-                "event": "Coastal Flood Advisory",
-                "sender": "w-nws.webmaster@noaa.gov",
-                "senderName": "NWS Eureka CA",
-                "headline": "Coastal Flood Advisory issued November 28 at 5:24AM PST until November 28 at 4:00PM PST by NWS Eureka CA",
-                "description": "* WHAT...High astronomical tides will cause minor flooding in low\nlying areas around Humboldt Bay. Up to one half foot of\nsaltwater inundation above ground level is possible near\nshorelines and tidal waterways. Between 9.0 and 9.4 feet MLLW at\nthe North Spit tide gauge and between 7.6 and 7.9 feet MLLW at\nthe Arena Cove gauge are being predicted.\n\n* WHERE...Northern Coastal Humboldt, Southwestern Humboldt and\nCoastal Mendocino Counties.\n\n* WHEN...From noon today to 4 PM PST this afternoon. High tide is\nat 1:44 PM at the Humboldt Bay North Spit tide gauge and 1:15\nPM at the Arena Cove tide gauge. Saltwater inundation will be\npossible 1 to 2 hours before and after high tide.\n\n* IMPACTS...Flooding of low lying areas around Humboldt Bay\nincluding parks and roads with only isolated closures\nexpected. Flooding will likely impact Jackson Ranch Road in\nthe Arcata Bottoms and several roads in King Salmon.",
-                "instruction": "A Coastal Flood Advisory indicates that onshore winds and tides\nwill combine to generate flooding of low areas along the shore.\n\nFeet Above Ground is locally defined as feet above the Highest\nAstronomical Tide or HAT.",
-                "response": "Monitor",
-                "note": null,
-                "parameters": {
-                    "AWIPSidentifier": [
-                        "CFWEKA"
-                    ],
-                    "WMOidentifier": [
-                        "WHUS46 KEKA 281324 AAA"
-                    ],
-                    "NWSheadline": [
-                        "COASTAL FLOOD ADVISORY REMAINS IN EFFECT FROM NOON TODAY TO 4 PM PST THIS AFTERNOON"
-                    ],
-                    "BLOCKCHANNEL": [
-                        "EAS",
-                        "NWEM",
-                        "CMAS"
-                    ],
-                    "VTEC": [
-                        "/O.CON.KEKA.CF.Y.0032.261128T2000Z-261129T0000Z/"
-                    ],
-                    "eventEndingTime": [
-                        "2026-11-28T16:00:00-08:00"
-                    ]
-                },
-                "scope": "Public",
-                "code": "IPAWSv1.0",
-                "language": "en-US",
-                "web": "http://www.weather.gov",
-                "eventCode": {
-                    "SAME": [
-                        "NWS"
-                    ],
-                    "NationalWeatherService": [
-                        "CFY"
-                    ]
-                }
-            }
-        },
-        {
-            "id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.25ca736502eb433d093804ffe3c19b754944a972.001.1",
-            "type": "Feature",
-            "geometry": null,
-            "properties": {
-                "@id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.25ca736502eb433d093804ffe3c19b754944a972.001.1",
-                "@type": "wx:Alert",
-                "id": "urn:oid:2.49.0.1.840.0.25ca736502eb433d093804ffe3c19b754944a972.001.1",
+                "id": "urn:oid:2.49.0.1.840.0.b966146ff5763a7f5a52151edb2a4a5694ff972b.001.1",
                 "areaDesc": "San Diego County Coastal Areas; Orange County Coastal",
                 "geocode": {
                     "SAME": [
@@ -1614,29 +1278,29 @@
                 ],
                 "references": [
                     {
-                        "@id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.58130900b6831e9012454c48e0793ef0e40467a9.001.1",
-                        "identifier": "urn:oid:2.49.0.1.840.0.58130900b6831e9012454c48e0793ef0e40467a9.001.1",
+                        "@id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.8952b2318034c36b17018a2a04a192823f282036.001.1",
+                        "identifier": "urn:oid:2.49.0.1.840.0.8952b2318034c36b17018a2a04a192823f282036.001.1",
                         "sender": "w-nws.webmaster@noaa.gov",
-                        "sent": "2026-11-27T21:56:00-08:00"
+                        "sent": "2026-12-01T20:42:00-08:00"
                     }
                 ],
-                "sent": "2026-11-28T01:32:00-08:00",
-                "effective": "2026-11-28T01:32:00-08:00",
-                "onset": "2026-11-28T01:32:00-08:00",
-                "expires": "2026-11-28T16:00:00-08:00",
-                "ends": "2026-11-28T16:00:00-08:00",
+                "sent": "2026-12-02T01:33:00-08:00",
+                "effective": "2026-12-02T01:33:00-08:00",
+                "onset": "2026-12-02T01:33:00-08:00",
+                "expires": "2026-12-02T14:30:00-08:00",
+                "ends": "2026-12-02T22:00:00-08:00",
                 "status": "Actual",
                 "messageType": "Update",
                 "category": "Met",
-                "severity": "Moderate",
+                "severity": "Minor",
                 "certainty": "Likely",
                 "urgency": "Expected",
-                "event": "Beach Hazards Statement",
+                "event": "High Surf Advisory",
                 "sender": "w-nws.webmaster@noaa.gov",
                 "senderName": "NWS San Diego CA",
-                "headline": "Beach Hazards Statement issued November 28 at 1:32AM PST until November 28 at 4:00PM PST by NWS San Diego CA",
-                "description": "* WHAT...Breaking surf of 4 to 7 feet with sets up to 8 feet on\nexposed west-facing beaches and minor to locally moderate\ncoastal flooding.\n\n* WHERE...San Diego County Coastal Areas and Orange County\nCoastal Areas.\n\n* WHEN...Through 4PM PST this afternoon.\n\n* IMPACTS...Dangerous swimming and surfing conditions and beach\nerosion. Large breaking waves can cause injury and wash people\noff beaches and rocks. Low-lying parking lots and boardwalks\nwill flood during morning high tides.\n\n* ADDITIONAL DETAILS...High tides this morning will be 7.0 to 7.1\nfeet and occur just after 11 AM PST. Surf will wane this\nevening, falling to 3 to 5 feet by early Sunday morning.",
-                "instruction": "Remain out of the water to avoid hazardous swimming conditions.",
+                "headline": "High Surf Advisory issued December 2 at 1:33AM PST until December 2 at 10:00PM PST by NWS San Diego CA",
+                "description": "* WHAT...Large breaking waves of 4 to 8 feet with sets to 10 feet.\nTidal overflow from large breaking waves combined with elevated\nsea levels.\n\n* WHERE...San Diego County Coastal Areas and Orange County\nCoastal Areas.\n\n* WHEN...Through 10 PM today.\n\n* IMPACTS...Dangerous swimming and surfing conditions and\nlocalized beach erosion. Minor coastal flooding. Dangerous\nconditions for all beach goers.",
+                "instruction": "Inexperienced swimmers should remain out of the water due to\ndangerous surf conditions.",
                 "response": "Avoid",
                 "note": null,
                 "parameters": {
@@ -1644,10 +1308,10 @@
                         "CFWSGX"
                     ],
                     "WMOidentifier": [
-                        "WHUS46 KSGX 280932"
+                        "WHUS46 KSGX 020933"
                     ],
                     "NWSheadline": [
-                        "BEACH HAZARDS STATEMENT REMAINS IN EFFECT THROUGH THIS AFTERNOON"
+                        "HIGH SURF ADVISORY REMAINS IN EFFECT UNTIL 10 PM PST THIS EVENING"
                     ],
                     "BLOCKCHANNEL": [
                         "EAS",
@@ -1655,13 +1319,13 @@
                         "CMAS"
                     ],
                     "VTEC": [
-                        "/O.CON.KSGX.BH.S.0020.000000T0000Z-261129T0000Z/"
+                        "/O.CON.KSGX.SU.Y.0009.000000T0000Z-261203T0600Z/"
                     ],
                     "eventEndingTime": [
-                        "2026-11-28T16:00:00-08:00"
+                        "2026-12-02T22:00:00-08:00"
                     ],
                     "expiredReferences": [
-                        "w-nws.webmaster@noaa.gov,urn:oid:2.49.0.1.840.0.798464282c7ce655029fdf67094644768eadb5e1.001.2,2026-11-27T12:52:00-08:00 w-nws.webmaster@noaa.gov,urn:oid:2.49.0.1.840.0.aa0af5b019e270ef0ef960408031798236435d3a.002.2,2026-11-27T04:03:00-08:00 w-nws.webmaster@noaa.gov,urn:oid:2.49.0.1.840.0.aa0af5b019e270ef0ef960408031798236435d3a.001.3,2026-11-27T04:03:00-08:00 w-nws.webmaster@noaa.gov,urn:oid:2.49.0.1.840.0.ca8a5eecdf715406b96c309382978c22ff42126b.002.1,2026-11-27T00:10:00-08:00 w-nws.webmaster@noaa.gov,urn:oid:2.49.0.1.840.0.ca8a5eecdf715406b96c309382978c22ff42126b.001.1,2026-11-27T00:10:00-08:00"
+                        "w-nws.webmaster@noaa.gov,urn:oid:2.49.0.1.840.0.22bee9c12ed26a72562f29b44cf789de0c63ab13.001.1,2026-12-01T13:51:00-08:00 w-nws.webmaster@noaa.gov,urn:oid:2.49.0.1.840.0.ffbbac9263aa6a2c3c2a1012ce87ab2df80d3a3a.001.1,2026-12-01T01:54:00-08:00 w-nws.webmaster@noaa.gov,urn:oid:2.49.0.1.840.0.424633c0e5e914a81f50a7c6b779786d842fd7af.001.1,2026-11-30T20:44:00-08:00 w-nws.webmaster@noaa.gov,urn:oid:2.49.0.1.840.0.9ab57e3416516fed627b163ea5e608395f19bbb6.001.1,2026-11-30T11:52:00-08:00"
                     ]
                 },
                 "scope": "Public",
@@ -1673,12 +1337,12 @@
                         "NWS"
                     ],
                     "NationalWeatherService": [
-                        "BHS"
+                        "SUY"
                     ]
                 }
             }
         }
     ],
     "title": "Current watches, warnings, and advisories for California",
-    "updated": "2026-11-28T22:14:49+00:00"
+    "updated": "2026-12-02T21:43:37+00:00"
 }

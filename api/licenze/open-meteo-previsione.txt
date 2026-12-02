@@ -250,7 +250,7 @@ ECMWF AIFS 0.25° Single
 svg]:size-3.5 grid place-content-center text-current transition-none">
 CMA GRAPES Global
 svg]:size-3.5 grid place-content-center text-current transition-none">
-BOM ACCESS Global (Discontinued 2025-06-26)
+BOM ACCESS Global Discontinued 2025-06-26
 svg]:size-3.5 grid place-content-center text-current transition-none">
 NCEP GFS Seamless
 svg]:size-3.5 grid place-content-center text-current transition-none">
@@ -260,11 +260,11 @@ NCEP RRFS North America
 svg]:size-3.5 grid place-content-center text-current transition-none">
 NCEP RRFS U.S. CONUS
 svg]:size-3.5 grid place-content-center text-current transition-none">
-NCEP HRRR U.S. CONUS (Discontinues with future RRFSv2 release)
+NCEP HRRR U.S. CONUS Discontinues with future RRFSv2 release
 svg]:size-3.5 grid place-content-center text-current transition-none">
 NCEP NBM U.S. CONUS
 svg]:size-3.5 grid place-content-center text-current transition-none">
-NCEP NAM U.S. CONUS (Discontinued 2026-11-01)
+NCEP NAM U.S. CONUS Discontinued 2026-11-01
 svg]:size-3.5 grid place-content-center text-current transition-none">
 NCEP AIGFS 0.25°
 svg]:size-3.5 grid place-content-center text-current transition-none">
@@ -276,25 +276,25 @@ JMA MSM
 svg]:size-3.5 grid place-content-center text-current transition-none">
 JMA GSM
 svg]:size-3.5 grid place-content-center text-current transition-none">
-KMA Seamless (Discontinued 2026-03-31)
+KMA Seamless Discontinued 2026-03-31
 svg]:size-3.5 grid place-content-center text-current transition-none">
-KMA LDPS (Discontinued 2026-03-31)
+KMA LDPS Discontinued 2026-03-31
 svg]:size-3.5 grid place-content-center text-current transition-none">
-KMA GDPS (Discontinued 2026-03-31)
+KMA GDPS Discontinued 2026-03-31
 svg]:size-3.5 grid place-content-center text-current transition-none">
 DWD ICON Seamless
 svg]:size-3.5 grid place-content-center text-current transition-none">
-DWD ICON Global (Native grid from 2026-11-30)
+DWD ICON Global Native grid since 30 Nov 2026
 svg]:size-3.5 grid place-content-center text-current transition-none">
 DWD ICON Global Native
 svg]:size-3.5 grid place-content-center text-current transition-none">
 DWD AICON Global Native
 svg]:size-3.5 grid place-content-center text-current transition-none">
-DWD ICON EU (Native grid from 2026-11-30)
+DWD ICON EU Native grid since 30 Nov 2026
 svg]:size-3.5 grid place-content-center text-current transition-none">
 DWD ICON EU Native
 svg]:size-3.5 grid place-content-center text-current transition-none">
-DWD ICON D2 (Native grid from 2026-11-30)
+DWD ICON D2 Native grid since 30 Nov 2026
 svg]:size-3.5 grid place-content-center text-current transition-none">
 DWD ICON D2 Native
 svg]:size-3.5 grid place-content-center text-current transition-none">
@@ -352,7 +352,7 @@ GeoSphere Seamless (with ECMWF)
 svg]:size-3.5 grid place-content-center text-current transition-none">
 GeoSphere C-LAEF Austria
 svg]:size-3.5 grid place-content-center text-current transition-none">
-GeoSphere AROME Austria (Discontinued 2026-11-04)
+GeoSphere AROME Austria Discontinued 2026-11-04
 svg]:size-3.5 grid place-content-center text-current transition-none">
 CHMI Aladin Seamless
 svg]:size-3.5 grid place-content-center text-current transition-none">
@@ -598,7 +598,7 @@ Settings
 Celsius °C Temperature Unit
 km/h Wind Speed Unit
 Millimeter Precipitation Unit
-ISO 8601 (e.g. 2026-11-25) Timeformat
+ISO 8601 (e.g. 2026-12-01) Timeformat
 Usage licence:
 Non-Commercial Commercial Self-Hosted
 API Response
@@ -621,7 +621,7 @@ ML models, see the Historical Forecast API and the Single Runs API .
 You can find the update timings in the model updates documentation . Weather Model Region National Weather Provider Origin Country Resolution Forecast Length Update frequency
 ICON 🌍
 Global & Europe
-Deutscher Wetterdienst (DWD) Germany 2 - 11 km 7.5 days Every 3 hours
+Deutscher Wetterdienst (DWD) Germany 2.1–13 km 7.5 days Every 1–6 hours, depending on model
 GFS & RRFS 🌍
 Global & North America
 NOAA United States 3 - 25 km 16 days Every hour
@@ -821,8 +821,9 @@ is based on ensemble weather models with 0.25° (~27 km) resolution. 30 differen
 simulations are computed to better represent future weather conditions.
 rain Preceding hour sum mm (inch) Rain from large scale weather systems of the preceding hour in millimeter
 showers Preceding hour sum mm (inch) Showers from convective precipitation in millimeters from the preceding hour
-weather_code Instant WMO code Weather condition as a numeric code. Follow WMO weather interpretation codes. See
-table below for details.
+weather_code Instant for clouds and fog, preceding hour for precipitation WMO code Weather condition as a WMO code (see table below). For example, a rain code at 14:00
+reflects precipitation accumulated from 13:00 to 14:00. The rain may have stopped by
+14:00.
 snow_depth Instant meters Snow depth on the ground
 freezing_level_height Instant meters Altitude above sea level of the 0°C level
 visibility Instant meters Viewing distance in meters. Influenced by low clouds, humidity and aerosols.
@@ -839,31 +840,33 @@ soil_moisture_27_to_81cm Instant m³/m³ Average soil water content as volumetri
 27-81 cm depths.
 is_day Instant Dimensionless 1 if the current time step has daylight, 0 at night.
 15-Minutely Parameter Definition
-The parameter &minutely_15= can be used to get 15-minutely data. This data is based
-on NOAA RRFS model for North America and DWD ICON-D2 and Météo-France AROME model for Central Europe.
-If 15-minutely data is requested for other regions data is interpolated from 1-hourly to 15-minutely.
-15-minutely data can be requested for other weather variables that are available for hourly
-data, but will use interpolation.
-Variable Valid time Unit RRFS ICON-D2 AROME
+Use minutely_15 to request 15-minute data. The table marks variables that each model
+supplies or that the API derives from 15-minute model output. NOAA RRFS covers North America. DWD
+ICON-D2, ICON-D2 RUC and Météo-France AROME cover parts of Central Europe. Where only hourly data
+is available, the API interpolates it to 15-minute intervals.
+Variable Valid time Unit RRFS ICON-D2 ICON-D2 RUC AROME
 temperature_2m Instant °C (°F) x x
 relative_humidity_2m Instant % x x
 dew_point_2m Instant °C (°F) x x
 apparent_temperature Instant °C (°F) x x
-shortwave_radiation Preceding 15 minutes mean W/m² x x
+shortwave_radiation Preceding 15 minutes mean W/m² x x x
 direct_radiation
-direct_normal_irradiance Preceding 15 minutes mean W/m² x x
+direct_normal_irradiance Preceding 15 minutes mean W/m² x x x
 global_tilted_irradiance
-global_tilted_irradiance_instant Preceding 15 minutes mean W/m² x x
-diffuse_radiation Preceding 15 minutes mean W/m² x x
-sunshine_duration Preceding 15 minutes sum seconds x x
-lightning_potential Instant J/kg x
-precipitation Preceding 15 minutes sum mm (inch) x x x
-snowfall Preceding 15 minutes sum cm (inch) x x x
-rain Preceding 15 minutes sum mm (inch) x x x
+global_tilted_irradiance_instant Preceding 15 minutes mean W/m² x x x
+diffuse_radiation Preceding 15 minutes mean W/m² x x x
+sunshine_duration Preceding 15 minutes sum seconds x x x
+lightning_potential Instant J/kg x x
+precipitation Preceding 15 minutes sum mm (inch) x x x x
+snowfall Preceding 15 minutes sum cm (inch) x x x x
+rain Preceding 15 minutes sum mm (inch) x x x x
 showers Preceding 15 minutes sum mm (inch) x x
-snowfall_height Instant meters x
-freezing_level_height Instant meters x
-cape Instant J/kg x x
+hail Preceding 15 minutes sum mm (inch) x
+convective_inhibition Instant J/kg x
+updraft Preceding 15 minutes max m/s x
+snowfall_height Instant meters x x
+freezing_level_height Instant meters x x
+cape Instant J/kg x x x
 wind_speed_10m
 wind_speed_80m Instant km/h (mph, m/s, knots) x x
 wind_direction_10m
@@ -871,7 +874,7 @@ wind_direction_80m
 Instant ° x x
 wind_gusts_10m Preceding 15 min max km/h (mph, m/s, knots) x
 visibility Instant meters x x
-weather_code Instant WMO code x
+weather_code Instant for clouds and fog, preceding 15 minutes for precipitation WMO code x
 Pressure Level Variables
 Pressure level variables do not have fixed altitudes. Altitude varies with atmospheric
 pressure. 1000 hPa is roughly between 60 and 160 meters above sea level. Estimated altitudes

@@ -112,25 +112,25 @@ Note: You can further adjust the forecast time range for hourly weather variable
 Prefer Sea Grid Cell Selection
 svg]:rotate-180 group border-border data-[state=open]:bg-accent flex cursor-pointer px-4 underline-offset-3 data-[state=open]:border-b xl:px-6 xl:py-5" id="bits-s100" aria-expanded="false" aria-disabled="false" data-state="closed" data-orientation="vertical" data-accordion-trigger="" tabindex="0"> Weather models
 svg]:size-3.5 grid place-content-center text-current transition-none">
-Best match
+Best match MeteoFrance Wave & Currents
 svg]:size-3.5 grid place-content-center text-current transition-none">
-MeteoFrance Wave
+MeteoFrance Wave 0.083°
 svg]:size-3.5 grid place-content-center text-current transition-none">
-MeteoFrance Ocean Currents
+MeteoFrance Ocean Currents 0.083°
 svg]:size-3.5 grid place-content-center text-current transition-none">
-DWD EWAM
+DWD EWAM 0.05° only Europe
 svg]:size-3.5 grid place-content-center text-current transition-none">
-DWD GWAM
+DWD GWAM 0.25°
 svg]:size-3.5 grid place-content-center text-current transition-none">
-ECMWF WAM
+ECMWF WAM 9km, global
 svg]:size-3.5 grid place-content-center text-current transition-none">
-ECMWF WAM 0.25
+ECMWF WAM 0.25 0.25°, global
 svg]:size-3.5 grid place-content-center text-current transition-none">
-GFS Wave 0.25°
+GFS Wave 0.25° 0.25°, global
 svg]:size-3.5 grid place-content-center text-current transition-none">
-GFS Wave 0.16°
+GFS Wave 0.16° 0.16°, mid-latitudes
 svg]:size-3.5 grid place-content-center text-current transition-none">
-ERA5-Ocean
+ERA5-Ocean 0.5°, data from 1940 onwards
 Note: The default Best Match provides the best forecast for any given
 location worldwide. Seamless combines all models from a given provider into a
 seamless prediction.
@@ -220,7 +220,7 @@ available in hourly data, is available as current condition as well.
 Settings
 Metric Length Unit
 km/h Velocity Unit
-ISO 8601 (e.g. 2026-11-25) Timeformat
+ISO 8601 (e.g. 2026-12-01) Timeformat
 Usage licence:
 Non-Commercial Commercial Self-Hosted
 API Response

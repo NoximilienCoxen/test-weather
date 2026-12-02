@@ -1,15 +1,16 @@
 == uk-meteoalarm
    https://feeds.meteoalarm.org/feeds/meteoalarm-legacy-atom-united-kingdom
    Accept: application/atom+xml, application/xml;q=0.9, */*;q=0.8
-   HTTP 200  tipo=application/atom+xml; charset=utf-8  byte=993
-   nessun segno noto
+   HTTP 200  tipo=application/atom+xml; charset=utf-8  byte=131707
+   <entry=10  cap:event=20  cap:severity=20  areaDesc=20
+   eventi: Flood Warning: River Harbourne at Crowdy Mill, Beenleigh, Bow and Tuckenhay | Flood Warning: Keswick Campsite | Severe Flood Warning | Severe Flood Warning | Amber rain warning
    inizio: <?xml version="1.0" encoding="UTF-8"?> <feed xmlns="http://www.w3.org/2005/Atom" xmlns:cap="urn:oasis:names:tc:emergency:cap:1.2"> <link rel="hub" href="https://pubsubhubbub.appspot.com/"/> <link type="application/atom+xml" rel="self" href="https://feeds.meteoalarm.org/feeds/meteoalarm-legacy-atom-united-kingdom"/> <link type="text/html" rel="alternate" href="https://meteoalarm.org"/> <rig
 
 == uk-metoffice-rss
    https://www.metoffice.gov.uk/public/data/PWSCache/WarningsRSS/Region/UK
    Accept: application/rss+xml, application/xml;q=0.9, */*;q=0.8
-   HTTP 200  tipo=application/atom+xml  byte=7451
-   <item=8
+   HTTP 200  tipo=application/atom+xml  byte=582
+   nessun segno noto
    inizio: <?xml version="1.0" encoding="UTF-8"?> <rss xmlns:dc="http://purl.org/dc/elements/1.1/" version="2.0"> <channel> <title>Met Office warnings for UK</title> <link>https://www.metoffice.gov.uk/weather/warnings-and-advice/uk-warnings</link> <description>Weather warnings of severe and extreme weather from the Met Office</description> <language>en-gb</language> 
 
 == us-nws-punto-geojson
@@ -17,66 +18,66 @@
    Accept: application/geo+json, application/json;q=0.9, */*;q=0.8
    HTTP 200  tipo=application/geo+json  byte=232
    "features"=1  voci=0
-   inizio: { "@context": { "@version": "1.1" }, "type": "FeatureCollection", "features": [], "title": "Current watches, warnings, and advisories for 40.7128 N, 74.006 W", "updated": "2026-11-28T22:14:49+00:00" }
+   inizio: { "@context": { "@version": "1.1" }, "type": "FeatureCollection", "features": [], "title": "Current watches, warnings, and advisories for 40.7128 N, 74.006 W", "updated": "2026-12-02T21:43:37+00:00" }
 
 == us-nws-punto-cap
    https://api.weather.gov/alerts/active?point=40.7128,-74.0060
    Accept: application/cap+xml, application/xml;q=0.9, */*;q=0.8
    HTTP 200  tipo=application/geo+json  byte=232
    "features"=1
-   inizio: { "@context": { "@version": "1.1" }, "type": "FeatureCollection", "features": [], "title": "Current watches, warnings, and advisories for 40.7128 N, 74.006 W", "updated": "2026-11-28T22:14:49+00:00" }
+   inizio: { "@context": { "@version": "1.1" }, "type": "FeatureCollection", "features": [], "title": "Current watches, warnings, and advisories for 40.7128 N, 74.006 W", "updated": "2026-12-02T21:43:37+00:00" }
 
 == us-nws-area-fl
    https://api.weather.gov/alerts/active?area=FL
    Accept: application/geo+json, application/json;q=0.9, */*;q=0.8
-   HTTP 200  tipo=application/geo+json  byte=90559
-   areaDesc=11  "features"=1  "event"=11  "severity"=11  "areaDesc"=11  "onset"=11  "expires"=11  senderName=11  "senderName"=11  voci=11
-   eventi: Rip Current Statement | Rip Current Statement | Rip Current Statement | Coastal Flood Warning | High Surf Advisory
-   inizio: { "@context": [ "https://geojson.org/geojson-ld/geojson-context.jsonld", { "@version": "1.1", "wx": "https://api.weather.gov/ontology#", "@vocab": "https://api.weather.gov/ontology#" } ], "type": "FeatureCollection", "features": [ { "id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.52e694e2b7
+   HTTP 200  tipo=application/geo+json  byte=70456
+   areaDesc=6  "features"=1  "event"=6  "severity"=6  "areaDesc"=6  "onset"=6  "expires"=6  senderName=6  "senderName"=6  voci=6
+   eventi: Flood Warning | Flood Warning | Flood Warning | Flood Warning | Flood Warning
+   inizio: { "@context": [ "https://geojson.org/geojson-ld/geojson-context.jsonld", { "@version": "1.1", "wx": "https://api.weather.gov/ontology#", "@vocab": "https://api.weather.gov/ontology#" } ], "type": "FeatureCollection", "features": [ { "id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.dd379ba29b
 
 == us-nws-area-ca
    https://api.weather.gov/alerts/active?area=CA
    Accept: application/geo+json, application/json;q=0.9, */*;q=0.8
-   HTTP 200  tipo=application/geo+json  byte=96939
-   areaDesc=20  "features"=1  "event"=20  "severity"=20  "areaDesc"=20  "onset"=20  "expires"=20  senderName=20  "senderName"=20  voci=20
-   eventi: Wind Advisory | Wind Advisory | Wind Advisory | Beach Hazards Statement | Beach Hazards Statement
-   inizio: { "@context": [ "https://geojson.org/geojson-ld/geojson-context.jsonld", { "@version": "1.1", "wx": "https://api.weather.gov/ontology#", "@vocab": "https://api.weather.gov/ontology#" } ], "type": "FeatureCollection", "features": [ { "id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.c189e7c8c1
+   HTTP 200  tipo=application/geo+json  byte=78646
+   areaDesc=14  "features"=1  "event"=14  "severity"=14  "areaDesc"=14  "onset"=14  "expires"=14  senderName=14  "senderName"=14  voci=14
+   eventi: High Surf Advisory | High Surf Advisory | Beach Hazards Statement | High Surf Advisory | High Surf Advisory
+   inizio: { "@context": [ "https://geojson.org/geojson-ld/geojson-context.jsonld", { "@version": "1.1", "wx": "https://api.weather.gov/ontology#", "@vocab": "https://api.weather.gov/ontology#" } ], "type": "FeatureCollection", "features": [ { "id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.66175c22a5
 
 == us-nws-area-ak
    https://api.weather.gov/alerts/active?area=AK
    Accept: application/geo+json, application/json;q=0.9, */*;q=0.8
-   HTTP 200  tipo=application/geo+json  byte=21771
-   areaDesc=5  "features"=1  "event"=5  "severity"=5  "areaDesc"=5  "onset"=5  "expires"=5  senderName=5  "senderName"=5  voci=5
-   eventi: Winter Storm Warning | Winter Storm Watch | High Wind Warning | Wind Advisory | Winter Weather Advisory
-   inizio: { "@context": [ "https://geojson.org/geojson-ld/geojson-context.jsonld", { "@version": "1.1", "wx": "https://api.weather.gov/ontology#", "@vocab": "https://api.weather.gov/ontology#" } ], "type": "FeatureCollection", "features": [ { "id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.c5cab327a4
+   HTTP 200  tipo=application/geo+json  byte=25249
+   areaDesc=6  "features"=1  "event"=6  "severity"=6  "areaDesc"=6  "onset"=6  "expires"=6  senderName=6  "senderName"=6  voci=6
+   eventi: Winter Weather Advisory | Winter Storm Warning | Winter Weather Advisory | Winter Weather Advisory | High Wind Warning
+   inizio: { "@context": [ "https://geojson.org/geojson-ld/geojson-context.jsonld", { "@version": "1.1", "wx": "https://api.weather.gov/ontology#", "@vocab": "https://api.weather.gov/ontology#" } ], "type": "FeatureCollection", "features": [ { "id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.fee35c8450
 
 == us-nws-conteggio
    https://api.weather.gov/alerts/active/count
    Accept: application/json, */*;q=0.8
-   HTTP 200  tipo=application/ld+json  byte=48408
+   HTTP 200  tipo=application/ld+json  byte=10098
    nessun segno noto
-   inizio: { "total": 418, "land": 118, "marine": 300, "regions": { "AL": 181, "AT": 45, "GL": 20, "GM": 16, "PA": 32, "PI": 6 }, "areas": { "AK": 5, "AL": 4, "AM": 8, "AN": 37, "AR": 5, "AZ": 2, "CA": 20, "CO": 13, "FL": 11, "FM": 1, "GM": 16, 
+   inizio: { "total": 381, "land": 69, "marine": 312, "regions": { "AL": 262, "AT": 2, "GL": 8, "GM": 3, "PA": 33, "PI": 4 }, "areas": { "AK": 6, "AN": 2, "AZ": 10, "CA": 14, "CO": 10, "FL": 6, "FM": 3, "GM": 3, "GU": 3, "ID": 2, "LM": 5, "LS"
 
 == ca-eccc-ogc
    https://api.weather.gc.ca/collections/weather-alerts/items?f=json&limit=3
    Accept: application/geo+json, application/json;q=0.9, */*;q=0.8
-   HTTP 200  tipo=application/json  byte=11484
+   HTTP 200  tipo=application/json  byte=36636
    "features"=1  voci=3
-   inizio: {"type":"FeatureCollection","features":[{"id":"1845266331719079876202611270507_fea1-878","type":"Feature","geometry":{"type":"Polygon","coordinates":[[[-56.44491542,50.22462039],[-56.35097956,50.36645845],[-55.83293814,50.83409173],[-55.69193958,50.63889672],[-55.48735995,50.64991109],[-55.40371972,50.7715188],[-55.41304923,50.82525737],[-55.51707023,50.87627092],[-55.47519489,50.96529418],[-55.50
+   inizio: {"type":"FeatureCollection","features":[{"id":"34147899821959508202612020519_fea1-1937","type":"Feature","geometry":{"type":"Polygon","coordinates":[[[-112.92690277,52.49252319],[-112.91352081,52.49234009],[-112.89880581,52.49240167],[-112.8914566,52.49243164],[-112.88803089,52.49249559],[-112.88511658,52.4925499],[-112.85228729,52.49266434],[-112.84440084,52.49258512],[-112.82868395,52.49242547],
 
 == nz-metservice-cap
    https://alerts.metservice.com/cap/rss
    Accept: application/rss+xml, application/xml;q=0.9, */*;q=0.8
-   HTTP 200  tipo=application/rss+xml;charset=UTF-8  byte=6353
-   <item=10
+   HTTP 200  tipo=application/rss+xml;charset=UTF-8  byte=5092
+   <item=7
    inizio: <?xml version="1.0" encoding="UTF-8" ?> <rss version="2.0"> <channel> <title>Metservice Public CAP Alerts</title> <link>https://www.metservice.com</link> <description>Current Watches, Warnings and Advisories for New Zealand issued by MetService</description> <copyright>Copyright Meteorological Service of New Zealand Limited, 2026. Licensed under Creative Commons BY 4.0.</copyrigh
 
 == jp-jma-feed
    https://www.data.jma.go.jp/developer/xml/feed/extra.xml
    Accept: application/atom+xml, application/xml;q=0.9, */*;q=0.8
-   HTTP 200  tipo=text/xml  byte=369336
-   <entry=612
-   inizio: <?xml version="1.0" encoding="utf-8"?> <feed xmlns="http://www.w3.org/2005/Atom" lang="ja"> <title>高頻度（随時）</title> <subtitle>JMAXML publishing feed</subtitle> <updated>2026-11-29T07:09:15+09:00</updated> <id>https://www.data.jma.go.jp/developer/xml/feed/extra.xml#short_1795903755</id> <link rel="related" href="https://www.jma.go.jp/"/> <link rel="self" href="https://www.data.jma.go.jp/
+   HTTP 200  tipo=text/xml  byte=164685
+   <entry=276
+   inizio: <?xml version="1.0" encoding="utf-8"?> <feed xmlns="http://www.w3.org/2005/Atom" lang="ja"> <title>高頻度（随時）</title> <subtitle>JMAXML publishing feed</subtitle> <updated>2026-12-03T06:41:26+09:00</updated> <id>https://www.data.jma.go.jp/developer/xml/feed/extra.xml#short_1796247686</id> <link rel="related" href="https://www.jma.go.jp/"/> <link rel="self" href="https://www.data.jma.go.jp/
 
 == jp-jma-tokyo
    https://www.jma.go.jp/bosai/warning/data/warning/130000.json
@@ -116,9 +117,9 @@
 == ca-eccc-calgary
    https://api.weather.gc.ca/collections/weather-alerts/items?f=json&bbox=-114.12,51.0,-114.02,51.1
    Accept: application/geo+json, application/json;q=0.9, */*;q=0.8
-   HTTP 200  tipo=application/json  byte=826
-   "features"=1  voci=0
-   inizio: {"type":"FeatureCollection","features":[],"numberMatched":0,"numberReturned":0,"links":[{"type":"application/geo+json","rel":"self","title":"This document as GeoJSON","href":"https://api.weather.gc.ca/collections/weather-alerts/items?f=json&bbox=-114.12,51.0,-114.02,51.1"},{"rel":"alternate","type":"application/ld+json","title":"This document as RDF (JSON-LD)","href":"https://api.weather.gc.ca/col
+   HTTP 200  tipo=application/json  byte=16158
+   "features"=1  voci=1
+   inizio: {"type":"FeatureCollection","features":[{"id":"34147899821959508202612020519_fea1-1961","type":"Feature","geometry":{"type":"Polygon","coordinates":[[[-114.18901626,51.19847262],[-114.2110202,51.19775941],[-114.2110181,51.19646519],[-114.21099717,51.18340283],[-114.21099703,51.18331805],[-114.21103668,51.18331909],[-114.21460724,51.1832962],[-114.23388672,51.18319321],[-114.23406982,51.18319321],[
 
 == jp-jma-aree
    https://www.jma.go.jp/bosai/common/const/area.json
@@ -144,7 +145,7 @@
 == geo-sapporo
    https://geocoding-api.open-meteo.com/v1/search?name=Sapporo&count=2&language=it
    Accept: application/json
-   HTTP 200  tipo=application/json; charset=utf-8  byte=665
+   HTTP 200  tipo=application/json; charset=utf-8  byte=664
    nessun segno noto
    inizio: {"results":[{"id":2128295,"name":"Sapporo","latitude":43.06667,"longitude":141.35,"elevation":26.0,"feature_code":"PPLA","country_code":"JP","admin1_id":2130037,"admin2_id":2128291,"timezone":"Asia/Tokyo","population":1973832,"country_id":1861060,"country":"Giappone","admin1":"Hokkaido","admin2":"Sapporo-shi"},{"id":2128294,"name":"Sapporo-dake","latitude":42.9,"longitude":141.2,"elevation":1264.0
 
@@ -179,28 +180,28 @@
 == br-inmet
    https://apiprevmet3.inmet.gov.br/avisos/rss
    Accept: application/rss+xml, application/xml;q=0.9, */*;q=0.8
-   HTTP 200  tipo=application/rss+xml  byte=139139
-   <item=63
+   HTTP 200  tipo=application/rss+xml  byte=135969
+   <item=67
    inizio: <?xml version="1.0" encoding="UTF-8" ?> <rss version="2.0"> <channel> <title>Avisos</title> <link>https://avisos.inmet.gov.br</link> <description>Avisos atuais na América do Sul</description> <!-- About Copyright: Licenca de Uso: O conteudo deste site, podera ser reproduzido desde que citada a fonte, excetuando os casos especificados em contrario e os conteudos replicados de outras fontes. O INMET
 
 == ar-smn
    https://ssl.smn.gob.ar/CAP/AR.php
    Accept: application/rss+xml, application/xml;q=0.9, */*;q=0.8
-   HTTP 200  tipo=application/rss+xml; charset=UTF-8  byte=124274
-   <item=175
-   inizio: <?xml version="1.0" encoding="UTF-8"?> <?xml-stylesheet type="text/xsl" href="https://ssl.smn.gob.ar/CAP/estilo_ar.xsl"?> <rss xmlns:geo="http://www.w3.org/2003/01/geo/wgs84_pos#" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:atom="http://www.w3.org/2005/Atom" version="2.0"> <channel> <title>Ultimos Avisos publicados por el Servicio Meteorologico Nacional (SMN) de Argentina</title> <link>h
+   HTTP 200  tipo=text/html; charset=UTF-8  byte=8111
+   nessun segno noto
+   inizio: <!DOCTYPE html> <html> <head> <meta charset="UTF-8"> <title>RSS CAP SMN</title> <style> body{ font-family:Arial, Helvetica, sans-serif; background:#f2f2f2; margin:20px; } h1{ background:#005baa; color:white; padding:15px; border-radius:5px; } .item{ background:white; border-left:6px solid #005baa; padding:15px; margin-bottom:15px; border-radi
 
 == jp-jma-feed-lungo
    https://www.data.jma.go.jp/developer/xml/feed/extra_l.xml
    Accept: application/atom+xml, application/xml;q=0.9, */*;q=0.8
-   HTTP 200  tipo=text/xml  byte=4071931
-   <entry=6712
-   inizio: <?xml version="1.0" encoding="utf-8"?> <feed xmlns="http://www.w3.org/2005/Atom" lang="ja"> <title>長期（随時）</title> <subtitle>JMAXML publishing feed</subtitle> <updated>2026-11-29T07:09:15+09:00</updated> <id>https://www.data.jma.go.jp/developer/xml/feed/extra.xml#long_1795903755</id> <link rel="related" href="https://www.jma.go.jp/"/> <link rel="self" href="https://www.data.jma.go.jp/de
+   HTTP 200  tipo=text/xml  byte=3762248
+   <entry=6234
+   inizio: <?xml version="1.0" encoding="utf-8"?> <feed xmlns="http://www.w3.org/2005/Atom" lang="ja"> <title>長期（随時）</title> <subtitle>JMAXML publishing feed</subtitle> <updated>2026-12-03T06:41:26+09:00</updated> <id>https://www.data.jma.go.jp/developer/xml/feed/extra.xml#long_1796247686</id> <link rel="related" href="https://www.jma.go.jp/"/> <link rel="self" href="https://www.data.jma.go.jp/de
 
 == ru-meteoinfo
    https://meteoinfo.ru/
    Accept: text/html, */*;q=0.8
-   HTTP 200  tipo=text/html; charset=utf-8  byte=76676
+   HTTP 200  tipo=text/html; charset=utf-8  byte=74580
    "event"=1
    eventi: mouseenter
    inizio: <!DOCTYPE html> <html xmlns="http://www.w3.org/1999/xhtml" xml:lang="ru-ru" lang="ru-ru" dir="ltr"> <head> <meta http-equiv="X-UA-Compatible" content="IE=edge"> <meta name="viewport" content="width=device-width, initial-scale=1.0" /> <meta charset="utf-8" /> <base href="https://meteoinfo.ru/" /> <meta name="keywords" content="прогноз погоды, официальный прогноз, гидрологическая обстанов
@@ -208,9 +209,9 @@
 == ru-meteoinfo-rss
    https://meteoinfo.ru/rss/hazards
    Accept: application/rss+xml, application/xml;q=0.9, */*;q=0.8
-   HTTP 200  tipo=text/html; charset=UTF-8  byte=788
+   HTTP 200  tipo=text/html; charset=UTF-8  byte=966
    <item=1
-   inizio: <?xml version="1.0" encoding="utf-8"?> <rss version="2.0"> <channel> <title>Гидрометцентр России: Предупреждения о неблагоприятных погодных явлениях по территории Центрального ФО</title> <link>http://www.meteoinfo.ru</link> <description>Предупреждения о неблагоприятных погодных явлениях по территории Центрального ФО</description> <ttl>60</ttl> <item><title>2026-11-27</title> <link>http://w
+   inizio: <?xml version="1.0" encoding="utf-8"?> <rss version="2.0"> <channel> <title>Гидрометцентр России: Предупреждения о неблагоприятных погодных явлениях по территории Центрального ФО</title> <link>http://www.meteoinfo.ru</link> <description>Предупреждения о неблагоприятных погодных явлениях по территории Центрального ФО</description> <ttl>60</ttl> <item><title>2026-12-02</title> <link>http://w
 
 == ru-meteoalarm
    https://feeds.meteoalarm.org/feeds/meteoalarm-legacy-atom-russia
@@ -227,24 +228,22 @@
    inizio: <p>Your access is blocked due to the detection of a potential automated access request. The Bureau of Meteorology website does not support web scraping: if you are trying to access Bureau data through automated means, you should stop. You may like to consider the following options:</p> <ul> <li>An anonymous FTP channel: <a href="http://www.bom.gov.au/catalogue/anon-ftp.shtml">http://www.bom.gov
 
 ######## secondo passo
-== jp-jma-documenti: 612 voci nel feed, 2 sugli avvisi
-   titoli nel feed: 地方気象情報 | 地方気象解説情報 | 府県気象情報 | 府県気象解説情報 | 気象特別警報・警報・注意報 | 気象警報・注意報（Ｈ２７） | 気象警報・注意報（Ｒ０６）（その他注意報） | 気象警報・注意報（Ｒ０６）（土砂） | 気象警報・注意報（Ｒ０６）（大雨） | 気象警報・注意報（Ｒ０６）（大雪） | 気象警報・注意報（Ｒ０６）（暴風） | 気象警報・注意報（Ｒ０６）（波浪） | 竜巻注意情報 | 竜巻注意情報（目撃情報付き） | 高頻度（随時）
-   doc 1: https://www.data.jma.go.jp/developer/xml/data/20261128220840_0_VPWW53_180000.xml  HTTP 200  byte=42906
-   <?xml version="1.0" encoding="UTF-8"?> <Report xmlns="http://xml.kishou.go.jp/jmaxml1/" xmlns:jmx="http://xml.kishou.go.jp/jmaxml1/" xmlns:jmx_add="http://xml.kishou.go.jp/jmaxml1/addition1/"> <Control> <Title>気象特別警報・警報・注意報</Title> <DateTime>2026-11-28T22:08:38Z</DateTime> <Status>通常</Status> <EditorialOffice>福井地方気象台</EditorialOffice> <PublishingOffice>福井地方気象台</PublishingOffice> </Control> <Head xmlns="http://xml.kishou.go.jp/jmaxml1/informationBasis1/"> <Title>福井県気象警報・注意報</Title> <ReportDateTime>2026-11-29T07:08:00+09:00</ReportDateTime> <TargetDateTime>2026-11-29T07:08:00+09:00</TargetDateTi
-   doc 2: https://www.data.jma.go.jp/developer/xml/data/20261128220840_0_VPWW54_180000.xml  HTTP 200  byte=172393
-   <?xml version="1.0" encoding="UTF-8"?> <Report xmlns="http://xml.kishou.go.jp/jmaxml1/" xmlns:jmx="http://xml.kishou.go.jp/jmaxml1/" xmlns:jmx_add="http://xml.kishou.go.jp/jmaxml1/addition1/"> <Control> <Title>気象警報・注意報（Ｈ２７）</Title> <DateTime>2026-11-28T22:08:38Z</DateTime> <Status>通常</Status> <EditorialOffice>福井地方気象台</EditorialOffice> <PublishingOffice>福井地方気象台</PublishingOffice> </Control> <Head xmlns="http://xml.kishou.go.jp/jmaxml1/informationBasis1/"> <Title>福井県気象警報・注意報</Title> <ReportDateTime>2026-11-29T07:08:00+09:00</ReportDateTime> <TargetDateTime>2026-11-29T07:08:00+09:00</TargetDateTi
-== br-inmet-doc: https://apiprevmet3.inmet.gov.br/avisos/rss/56534  HTTP 200  tipo=text/xml  byte=13204
+== jp-jma-documenti: 276 voci nel feed, 2 sugli avvisi
+   titoli nel feed: 地方気象情報 | 地方気象解説情報 | 府県気象情報 | 府県気象解説情報 | 気象特別警報・警報・注意報 | 気象警報・注意報（Ｈ２７） | 気象警報・注意報（Ｒ０６）（その他注意報） | 気象警報・注意報（Ｒ０６）（暴風） | 気象警報・注意報（Ｒ０６）（波浪） | 高頻度（随時）
+   doc 1: https://www.data.jma.go.jp/developer/xml/data/20261202214114_0_VPWW54_090000.xml  HTTP 200  byte=63756
+   <?xml version="1.0" encoding="UTF-8"?> <Report xmlns="http://xml.kishou.go.jp/jmaxml1/" xmlns:jmx="http://xml.kishou.go.jp/jmaxml1/" xmlns:jmx_add="http://xml.kishou.go.jp/jmaxml1/addition1/"> <Control> <Title>気象警報・注意報（Ｈ２７）</Title> <DateTime>2026-12-02T21:41:13Z</DateTime> <Status>通常</Status> <EditorialOffice>宇都宮地方気象台</EditorialOffice> <PublishingOffice>宇都宮地方気象台</PublishingOffice> </Control> <Head xmlns="http://xml.kishou.go.jp/jmaxml1/informationBasis1/"> <Title>栃木県気象警報・注意報</Title> <ReportDateTime>2026-12-03T06:41:00+09:00</ReportDateTime> <TargetDateTime>2026-12-03T06:41:00+09:00</TargetDate
+   doc 2: https://www.data.jma.go.jp/developer/xml/data/20261202214114_0_VPWW53_090000.xml  HTTP 200  byte=28124
+   <?xml version="1.0" encoding="UTF-8"?> <Report xmlns="http://xml.kishou.go.jp/jmaxml1/" xmlns:jmx="http://xml.kishou.go.jp/jmaxml1/" xmlns:jmx_add="http://xml.kishou.go.jp/jmaxml1/addition1/"> <Control> <Title>気象特別警報・警報・注意報</Title> <DateTime>2026-12-02T21:41:13Z</DateTime> <Status>通常</Status> <EditorialOffice>宇都宮地方気象台</EditorialOffice> <PublishingOffice>宇都宮地方気象台</PublishingOffice> </Control> <Head xmlns="http://xml.kishou.go.jp/jmaxml1/informationBasis1/"> <Title>栃木県気象警報・注意報</Title> <ReportDateTime>2026-12-03T06:41:00+09:00</ReportDateTime> <TargetDateTime>2026-12-03T06:41:00+09:00</TargetDate
+== br-inmet-doc: https://apiprevmet3.inmet.gov.br/avisos/rss/56580  HTTP 200  tipo=text/xml  byte=8312
    <alert=1  <info=1  <event>=1  <severity>=1  <polygon>=1  <areaDesc>=1  <onset>=1  <expires>=1  <geocode>=0
-   <?xml version="1.0" encoding="UTF-8" standalone="no"?><alert xmlns="urn:oasis:names:tc:emergency:cap:1.2"><identifier>urn:oid:2.49.0.0.76.0.2026.28770.2</identifier><sender>info.aviso@inmet.gov.br</sender><sent>2026-11-26T00:00:00-03:00</sent><status>Actual</status><msgType>Cancel</msgType><scope>Public</scope><references>info.aviso@inmet.gov.br,urn:oid:2.49.0.0.76.0.2026.28770.1,2026-11-26T00:00:00-03:00</references><info><language>pt-BR</language><category>Met</category><event>Chuvas Intensas</event><responseType>Prepare</responseType><urgency>Future</urgency><severity>Severe</severity><certainty>Likely</certainty><onset>2026-11-27T09:40:00-03:00</onset><expires>2026-11-27T23:59:00-03:00</expires><senderName>Instituto Nacional de Meteorologia</senderName><headline>Aviso de Chuvas Intensas. Severidade Grau: Severe</headline><description>INMET publica aviso iniciando em: 27/11/2026 09:40
-== ar-smn-doc: https://ssl.smn.gob.ar/feeds/CAP/avisocortoplazo/2026_11_28_2127_cap_es.xml  HTTP 200  tipo=text/xml  byte=1922
-   <alert=0  <info=0  <event>=0  <severity>=0  <polygon>=0  <areaDesc>=0  <onset>=0  <expires>=0  <geocode>=0
-   <?xml version = "1.0" encoding = "UTF-8"?> <?xml-stylesheet type="text/xsl" href="https://ssl.smn.gob.ar/feeds/alerta_cap_es.xsl"?> <cap:alert xmlns:cap="urn:oasis:names:tc:emergency:cap:1.2"> <cap:identifier>urn:oid:2.49.0.1.32.0.2026.11.28.21.27.00</cap:identifier><cap:sender>smn@smn.gov.ar</cap:sender><cap:sent>2026-11-28T21:27:00-03:00</cap:sent><cap:status>Actual</cap:status><cap:msgType>Alert</cap:msgType><cap:scope>Public</cap:scope><cap:info> <cap:category>Met</cap:category><cap:event>TORMENTAS FUERTES</cap:event><cap:urgency>Immediate</cap:urgency><cap:severity>Severe</cap:severity><cap:certainty>Observed</cap:certainty><cap:expires>2026-11-28T23:27:00-03:00</cap:expires><cap:senderName>SERVICIO METEOROLOGICO NACIONAL - ARGENTINA</cap:senderName><cap:headline>AVISO NARANJA POR TORMENTAS FUERTES CON LLUVIAS INTENSAS Y OCASIONAL CAIDA DE GRANIZO</cap:headline><cap:des
-== nz-metservice-doc: https://alerts.metservice.com/cap/alert?id=2.49.0.0.554.0.severeweather.nz.20261128210234021.5  HTTP 200  tipo=application/xml;charset=UTF-8  byte=5005
+   <?xml version="1.0" encoding="UTF-8" standalone="no"?><alert xmlns="urn:oasis:names:tc:emergency:cap:1.2"><identifier>urn:oid:2.49.0.0.76.0.2026.28807.1</identifier><sender>info.aviso@inmet.gov.br</sender><sent>2026-12-02T13:07:40-03:00</sent><status>Actual</status><msgType>Alert</msgType><scope>Public</scope><info><language>pt-BR</language><category>Met</category><event>Tempestade</event><responseType>Prepare</responseType><urgency>Future</urgency><severity>Moderate</severity><certainty>Likely</certainty><onset>2026-12-02T10:10:00-03:00</onset><expires>2026-12-02T23:59:00-03:00</expires><senderName>Instituto Nacional de Meteorologia</senderName><headline>Aviso de Tempestade. Severidade Grau: Moderate</headline><description>INMET publica aviso iniciando em: 02/12/2026 10:10. Chuva entre 20 e 30 mm/h ou até 50 mm/dia, ventos intensos (40-60 km/h), e queda de granizo. Baixo risco de corte 
+== ar-smn-doc: nessuna voce
+== nz-metservice-doc: https://alerts.metservice.com/cap/alert?id=2.49.0.0.554.0.severeweather.nz.20261202212300140.3  HTTP 200  tipo=application/xml;charset=UTF-8  byte=9088
    <alert=1  <info=1  <event>=1  <severity>=1  <polygon>=1  <areaDesc>=1  <onset>=1  <expires>=1  <geocode>=0
-   <?xml version="1.0" encoding="UTF-8" standalone="no"?><alert xmlns="urn:oasis:names:tc:emergency:cap:1.2"><identifier>2.49.0.0.554.0.severeweather.nz.20261128210234021.5</identifier><sender>https://www.metservice.com</sender><sent>2026-11-29T10:02:34+13:00</sent><status>Actual</status><msgType>Alert</msgType><scope>Public</scope><info><category>Met</category><event>rain</event><responseType>Monitor</responseType><urgency>Future</urgency><severity>Minor</severity><certainty>Possible</certainty><onset>2026-11-30T15:00:00+13:00</onset><expires>2026-11-30T23:00:00+13:00</expires><senderName>Meteorological Service of New Zealand Limited</senderName><headline>Heavy Rain Watch</headline><description>Periods of heavy rain, and amounts may exceed warning criteria in isolated areas. Chance of upgrading to a Warning: Moderate.</description><instruction>Action: Monitor for updates.</instruction><web
-== jp-jma-feed-lungo: 3080509 caratteri, aggiornamenti da 2026-11-21T22:18:06Z a 2026-11-29T07:09:15+09:00, 2134 VPWW53 per 58 uffici
+   <?xml version="1.0" encoding="UTF-8" standalone="no"?><alert xmlns="urn:oasis:names:tc:emergency:cap:1.2"><identifier>2.49.0.0.554.0.severeweather.nz.20261202212300140.3</identifier><sender>https://www.metservice.com</sender><sent>2026-12-03T10:23:00+13:00</sent><status>Actual</status><msgType>Update</msgType><scope>Public</scope><references>https://www.metservice.com,2.49.0.0.554.0.severeweather.nz.20261202073720050.0,2026-12-02T20:37:20+13:00</references><info><category>Met</category><event>wind</event><responseType>Monitor</responseType><urgency>Future</urgency><severity>Moderate</severity><certainty>Likely</certainty><onset>2026-12-04T18:00:00+13:00</onset><expires>2026-12-05T06:00:00+13:00</expires><senderName>Meteorological Service of New Zealand Limited</senderName><headline>Strong Wind Warning - Orange</headline><description>Severe gale northwest gusting 120 km/h in exposed place
+== jp-jma-feed-lungo: 2854596 caratteri, aggiornamenti da 2026-11-25T21:51:35Z a 2026-12-03T06:41:26+09:00, 1969 VPWW53 per 57 uffici
 == ifrc-alerthub: script ['https://www.googletagmanager.com/gtag/js?id=G-PZFCBMTDPV', '/assets/index-DNItz1Iz.js']
-   https://www.googletagmanager.com/gtag/js?id=G-PZFCBMTDPV  HTTP 200  byte=545290  indirizzi: []
+   https://www.googletagmanager.com/gtag/js?id=G-PZFCBMTDPV  HTTP 200  byte=544954  indirizzi: []
    https://alerthub.ifrc.org/assets/index-DNItz1Iz.js  HTTP 200  byte=664302  indirizzi: ['https://alerthub-api.ifrc.org/graphql/']
 == ifrc-schema: 445 caratteri
    {"data": {"__schema": {"queryType": {"fields": [{"name": "public", "args": [], "type": {"name": null, "kind": "NON_NULL", "ofType": {"name": "PublicQuery", "kind": "OBJECT"}}}, {"name": "private", "args": [], "type": {"name": null, "kind": "NON_NULL", "ofType": {"name": "PrivateQuery", "kind": "OBJECT"}}}, {"name": "enums", "args": [], "type": {"name": null, "kind": "NON_NULL", "ofType": {"name": "AppEnumCollection", "kind": "OBJECT"}}}]}}}}
@@ -254,13 +253,13 @@
 == ifrc-AlertInfoFilter: {"data": {"__type": {"inputFields": [{"name": "id", "type": {"name": "IDBaseFilterLookup", "kind": "INPUT_OBJECT", "ofType": null}}, {"name": "AND", "type": {"name": "AlertInfoFilter", "kind": "INPUT_OBJECT", "ofType": null}}, {"name": "OR", "type": {"name": "AlertInfoFilter", "kind": "INPUT_OBJECT", "ofType": null}}, {"name": "NOT", "type": {"name": "AlertInfoFilter", "kind": "INPUT_OBJECT", "ofType": null}}, {"name": "DISTINCT", "type": {"name": "Boolean", "kind": "SCALAR", "ofType": null}}, {"name": "urgency", "type": {"name": null, "kind": "LIST", "ofType": {"name": null, "kind": "NON_NULL"}}}, {"name": "severity", "type": {"name": null, "kind": "LIST", "ofType": {"name": null, "kind": "NON_NULL"}}}, {"name": "certainty", "type": {"name": null, "kind": "LIST", "ofType": {"name": null, "kind": "NON_NULL"}}}, {"name": "category", "type": {"name": null, "kind": "LIST", "ofType": {"name": null, "kind": "NON_NULL"}}}]}}}
 == ifrc-CountryFilter: {"data": {"__type": {"inputFields": [{"name": "id", "type": {"name": "IDBaseFilterLookup", "kind": "INPUT_OBJECT", "ofType": null}}, {"name": "AND", "type": {"name": "CountryFilter", "kind": "INPUT_OBJECT", "ofType": null}}, {"name": "OR", "type": {"name": "CountryFilter", "kind": "INPUT_OBJECT", "ofType": null}}, {"name": "NOT", "type": {"name": "CountryFilter", "kind": "INPUT_OBJECT", "ofType": null}}, {"name": "DISTINCT", "type": {"name": "Boolean", "kind": "SCALAR", "ofType": null}}]}}}
 == ifrc-OffsetPaginationInput: {"data": {"__type": {"inputFields": [{"name": "offset", "type": {"name": null, "kind": "NON_NULL", "ofType": {"name": "Int", "kind": "SCALAR"}}}, {"name": "limit", "type": {"name": null, "kind": "NON_NULL", "ofType": {"name": "Int", "kind": "SCALAR"}}}]}}}
-== ifrc-paesi: 196 paesi, 59 con allerte ora
-   RUS:540 | USA:425 | KAZ:388 | ARG:296 | COL:282 | FRA:161 | CHN:154 | FIN:139 | HRV:133 | BGR:130 | SVK:119 | SAU:106 | CZE:105 | DEU:83 | ROU:57 | NLD:56 | NOR:50 | ITA:47 | AUS:42 | UKR:40 | GBR:32 | POL:31 | SRB:31 | GRC:30 | BLR:30 | ISL:22 | SWE:20 | IDN:20 | ESP:19 | KOR:18 | NZL:17 | MKD:17 | EST:14 | BEL:10 | AUT:10 | CHL:10 | MNE:9 | BIH:8 | IRL:7 | BRA:6 | SVN:5 | MEX:4 | PAN:4 | THA:4 | ISR:3 | MDG:3 | DNK:3 | HUN:2 | BDI:1 | GIN:1 | CRI:1 | TCD:1 | TLS:1 | BLZ:1 | IRN:1 | LVA:1 | JOR:1 | COD:1 | SYC:1
+== ifrc-paesi: 196 paesi, 62 con allerte ora
+   CHN:604 | RUS:484 | POL:425 | AUT:336 | USA:318 | KAZ:304 | COL:302 | HRV:212 | KGZ:152 | GBR:97 | CZE:94 | DEU:92 | FIN:91 | ARG:88 | ESP:87 | SAU:82 | LVA:77 | NLD:76 | SVK:68 | AUS:58 | SRB:53 | BGR:47 | BLR:46 | ROU:38 | UZB:36 | NOR:35 | EST:34 | LTU:27 | IDN:21 | UKR:19 | SVN:17 | NZL:15 | BIH:13 | CHL:10 | GRC:9 | ISR:7 | BRA:7 | PRT:6 | ECU:6 | SWE:5 | HUN:5 | IRN:3 | MEX:3 | ITA:3 | IRL:2 | MRT:2 | GIN:2 | SLB:2 | PAN:2 | TCD:2 | TLS:2 | BHR:2 | ISL:2 | VUT:1 | PRY:1 | MNG:1 | BDI:1 | JAM:1 | ETH:1 | CRI:1 | MDG:1 | JOR:1
    tutti: AFG AGO ALB AND ARE ARG ARM ATG AUS AUT AZE BDI BEL BEN BFA BGD BGR BHR BHS BIH BLR BLZ BOL BRA BRB BRN BTN BWA CAF CAN CHE CHL CHN CIV CMR COD COG COK COL COM CPV CRI CUB CYP CZE DEU DJI DMA DNK DOM DZA ECU EGY ERI ESP EST ETH FIN FJI FLK FRA FSM GAB GBR GEO GHA GIN GMB GNB GNQ GRC GRD GTM GUY HND HRV HTI HUN IDN IND IRL IRN IRQ ISL ISR ITA JAM JOR JPN KAZ KEN KGZ KHM KIR KNA KOR KWT LAO LBN LBR LBY LCA LIE LKA LSO LTU LUX LVA MAR MCO MDA MDG MDV MEX MHL MKD MLI MLT MMR MNE MNG MOZ MRT MUS MWI MYS NAM NER NFK NGA NIC NLD NOR NPL NZL OMN PAK PAN PER PHL PLW PNG POL PRK PRT PRY PSE QAT ROU RUS RWA SAU SDN SEN SGP SLB SLE SLV SMR SOM SRB SSD STP SUR SVK SVN SWE SWZ SYC SYR TCD TGO THA TJK TKM TLS TON TTO TUN TUR TUV TZA UGA UKR URY USA UZB VCT VEN VNM VUT WSM YEM ZAF ZMB ZWE
-== ifrc-prova: {"data": {"public": {"alerts": {"count": 3753, "items": [{"id": "8323958", "sent": "2026-11-28T02:50:00+00:00", "status": "ACTUAL", "msgType": "ALERT", "country": {"iso3": "CHN", "name": "China"}, "info": {"event": "gale", "severity": "MINOR", "onset": null, "expires": "2026-11-29T22:15:55.114784+00:00", "language": "en-US", "headline": "Jidong County Meteorological Observatory issues a blue warning for strong winds [Level IV/General]", "areas": [{"areaDesc": "Jidong County", "polygons": []}]}}, {"id": "8323956", "sent": "2026-11-28T22:08:42+00:00", "status": "ACTUAL", "msgType": "UPDATE", "country": {"iso3": "FIN", "name": "Finland"}, "info": {"event": "Liikennes\u00e4\u00e4", "severity": "MODERATE", "onset": "2026-12-01T22:00:00+00:00", "expires": "2026-12-02T22:00:00+00:00", "language": "fi-FI", "headline": "Keltainen liikennes\u00e4\u00e4: Keski-Lappi ja Pohjois-Lappi, ke 0.00 - to 0.00", "areas": [{"areaDesc": "Utsjoki", "polygons": [{"value": "69.849196,28.32992 69.659409,28.078273 69.646229,28.052805 69.632716,28.024988 69.565478,27.887223 69.486197,27.315861 69.454154,27.23709 69.406099,26.995601 69.380411,26.867633 69.358245,26.756796 69.328995,26.611142 69.300414,26.469503 69.267375,26.308539 69.233851,26.146266 69.20039,25.986671 69.198134,25.975954 69.175995,25.871068 69.147617,25.737885 69.150227,25.732941 69.156718,25.729982 69.159008,25.728773 69.161051,25.725427 69.168234,25.722854 69.177068,25.715661 69.183767,25.709881 69.188028,25.705966 69.194452,25.694162 69.196234,25.694771 69.198075,25.695401 69.200514,25.695416 69.202875,25.693549 69.204407,25.693457 69.204887,25.696232 69.204775,25.701629 69.207098,25.704941 69.209651,25.708239 69.210526,25.712501 69.211598,25.712437 69.215162,25.707481 69.220277,25.705019 69.223621,25.711618 69.225625,25.713226 69.226764,25.711863 69.229828,25.701536 69.231204,25.701238 69.235208,25.703806 69.239646,25.703109 69.241823,25.707299 69.245874,25.705978 69.249358,25.701745 69.252697,25.701545 69.255279,25.70358 69.25647,25.709129 69.25693,25.719476 69.259869,25.723193 69.261752,25.729136 69.264288,25.730285 69.26629,25.732165 69.271017,25.728377 69.273327,25.729972 69.274268,25.732945 69.274686,25.73768 69.275266,25.741075 69.277093,25.742083 69.28128,25.738378 69.283741,25.739749 69.285942,25.747413 69.29283,25.7457 69.294536,25.738648 69.296681,25.735083 69.298405,25.736935 69.300163,25.743342 69.301938,25.746601 69.3046,25.747363 69.306161,25.744854 69.307054,25.740989 69.310196,25.738852 69.313117,25.738874 69.318797,25.740889 69.324323,25.75432 69.334436,25.760816 69.338504,25.759279 69.340835,25.759836 69.344763,25.779047 69.34871,25.77901 69.352134,25.779376 69.356459,25.786217 69.357555,25.802006 69.359894,25.816795 69.362535,25.818143 69.367648,25.815437 69.372284,25.819593 69.372996,25.818129 69.373231,25.814011 69.374796,25.812059 69.378978,25.819227 69.382154,25.828322 69.3881,25.832414 69.391692,25.833986 69.392703,25.845413 69.394822,25.844952 69.39959,25.841348 69.402969,25.833
+== ifrc-prova: {"data": {"public": {"alerts": {"count": 4539, "items": [{"id": "8344803", "sent": "2026-12-02T21:42:00+00:00", "status": "ACTUAL", "msgType": "UPDATE", "country": {"iso3": "USA", "name": "United States"}, "info": {"event": "Small Craft Advisory", "severity": "MINOR", "onset": "2026-12-03T00:00:00+00:00", "expires": "2026-12-03T05:45:00+00:00", "language": "en-US", "headline": "Small Craft Advisory issued December 2 at 1:42PM PST until December 3 at 10:00AM PST by NWS Seattle WA", "areas": [{"areaDesc": "East Entrance U.S. Waters Strait Of Juan De Fuca", "polygons": []}]}}, {"id": "8344802", "sent": "2026-12-02T21:42:00+00:00", "status": "ACTUAL", "msgType": "UPDATE", "country": {"iso3": "USA", "name": "United States"}, "info": {"event": "Small Craft Advisory", "severity": "MINOR", "onset": "2026-12-02T21:42:00+00:00", "expires": "2026-12-03T05:45:00+00:00", "language": "en-US", "headline": "Small Craft Advisory issued December 2 at 1:42PM PST until December 4 at 4:00AM PST by NWS Seattle WA", "areas": [{"areaDesc": "Coastal Waters From Cape Flattery To James Island Out 10 Nm; Coastal Waters From James Island To Point Grenville Out 10 Nm; Coastal Waters From Point Grenville To Cape Shoalwater Out 10 Nm; Coastal Waters From Cape Flattery To James Island 10 To 60 Nm; Waters From James Island To Point Grenville 10 To 60 Nm; Coastal Waters From Point Grenville To Cape Shoalwater 10 To 60 Nm", "polygons": []}]}}]}}}}
 == ifrc-bbox: [{"id": "1", "iso3": "AFG", "name": "Afghanistan", "bbox": {"type": "Polygon", "coordinates": [[[60.503889000065236, 29.377476867128088], [74.87943118675915, 29.377476867128088], [74.87943118675915, 38.48893683918417], [60.503889000065236, 38.48893683918417], [60.503889000065236, 29.377476867128088]]]}}, {"id": "3", "iso3": "DZA", "name": "Algeria", "bbox": {"type": "Polygon", "coordinates": [[[-8.673867225939055, 18.960027694391847], [11.979548454605217, 18.960027694391847], [11.979548454605217, 37.093734740935304], [-8.673867225939055, 37.093734740935304], [-8.673867225939055, 18.960027694391847]]]}}, {"id": "5", "iso3": "AND", "name": "Andorra", "bbox": {"type": "Polygon", "coordinates": [[[1.422104001481532, 42.43508911114202], [1.780385970935241, 42.43508911114202], [1.780385970935241, 42.65870666529616], [1.422104001481532, 42.65870666529616], [1.422104001481532, 42.43508911114202]
-== ifrc-regioni-rus: 90 regioni, 87 con allerte; esempio [{"id": "-161", "name": "Unknown", "bbox": null, "alertCount": 22}, {"id": "1089", "name": "Chukotskiy Okrug", "bbox": {"type": "Polygon", "coordinates": [[[157.2902351208018, 71.63748893168176], [157.2902351208018, 61.69631188546927], [191.45828382322276, 61.69631188546927], [191.45828382322276, 71.63748893168176], [157.2902351208018, 71.63748893168176]]]}, "alertCount": 16}]
-== ifrc-allerte-rus-unknown: {"data": {"public": {"alerts": {"count": 22, "items": [{"id": "8321617", "sent": "2026-11-28T10:11:46+00:00", "status": "ACTUAL", "msgType": "UPDATE", "url": "https://meteoinfo.ru/hmc-output/cap/cap-feed/en/20261128101146-0277202.xml", "sender": "web@mecom.ru", "source": null, "country": {"iso3": "RUS"}, "admin1s": [{"id": "-161", "name": "Unknown"}], "infos": [{"language": "en", "event": "Wind", "severity": "MODERATE", "urgency": "IMMEDIATE", "certainty": "LIKELY", "onset": "2026-11-29T18:00:00+00:00", "expires": "2026-11-30T20:00:00+00:00", "senderName": null, "headline": "Wind", "description": "\u043c\u0435\u0441\u0442\u0430\u043c\u0438 \u043f\u043e\u0440\u044b\u0432\u044b 15-19 \u043c/\u0441", "instruction": null, "web": "https://meteoinfo.ru", "areas": [{"areaDesc": "Kherson Region", "polygons": [{"value": "46.032,32.821 46.034,32.769 46.055,32.651 46.064,32.606 46.068,32.548 46.065,32.547 46.059,32.602 46.04,32.704 46.022,32.809 46.013,32.908 46.007,33.032 46.012,33.058 46.013,33.081 46.017,33.082 46.02,33.06 46.029,33.033 46.027,33.024 46.031,32.991 46.032,32.97 46.047,32.942 46.037,32.933 46.036,32.913 46.042,32.896 46.035,32.874 46.032,32.821"}, {"value": "46.374,31.776 46.395,31.763 46.424,31.729 46.423,31.726 46.395,31.744 46.371,31.765 46.374,31.776"}, {"value": "47.448,34.148 47.443,34.139 47.428,34.025 47.491,33.915 47.463,33.651 47.487,33.644 47.488,33.591 47.577,33.586 47.568,33.498 47.527,33.487 47.472,33.354 47.473,33.319 47.546,33.242 47.579,33.092 47.538,33.093 47.531,33.136 47.466,33.126 47.462,33.055 47.428,33.028 47.363,33.044 47.372,33.131 47.313,33.138 47.296,33.103 47.218,33.178 47.207,33.126 47.157,33.045 47.17,33.002 47.101,32.93 47.078,32.929 46.997,33.091 46.957,33.046 46.997,32.966 46.91,32.961 46.892,32.878 46.874,32.877 46.843,32.945 46.808,32.728 46.832,32.703 46.86,32.558 46.814,32.522 46.83,32.386 46.788,32.343 46.831,32.242 46.741,32.095 46.682,32.11 46.641,32.002 46.614,32.039 46.614,32.098 46.557,32.138 46.592,32.251 46.564,32.305 46.544,32.288 46.501,32.271 46.471,32.318 46.485,32.202 46.51,32.151 46.509,32.142 46.493,32.156 46.5,32.106 46.515,32.118 46.49,32.044 46.532,31.882 46.518,31.873 46.533,31.79 46.546,31.762 46.541,31.574 46.578,31.512 46.562,31.522 46.5,31.599 46.433,31.705 46.438,31.71 46.459,31.697 46.485,31.73 46.487,31.771 46.454,31.913 46.438,31.958 46.454,32.002 46.446,32.023 46.416,32.038 46.392,32.06 46.378,32.041 46.384,32.023 46.359,32.007 46.344,31.957 46.335,31.838 46.322,31.782 46.308,31.763 46
+== ifrc-regioni-rus: 90 regioni, 86 con allerte; esempio [{"id": "-161", "name": "Unknown", "bbox": null, "alertCount": 18}, {"id": "1089", "name": "Chukotskiy Okrug", "bbox": {"type": "Polygon", "coordinates": [[[157.2902351208018, 71.63748893168176], [157.2902351208018, 61.69631188546927], [191.45828382322276, 61.69631188546927], [191.45828382322276, 71.63748893168176], [157.2902351208018, 71.63748893168176]]]}, "alertCount": 8}]
+== ifrc-allerte-rus-unknown: {"data": {"public": {"alerts": {"count": 18, "items": [{"id": "8341476", "sent": "2026-12-02T08:19:52+00:00", "status": "ACTUAL", "msgType": "UPDATE", "url": "https://meteoinfo.ru/hmc-output/cap/cap-feed/ru/20261202081952-0278002.xml", "sender": "web@mecom.ru", "source": null, "country": {"iso3": "RUS"}, "admin1s": [{"id": "-161", "name": "Unknown"}], "infos": [{"language": "ru", "event": "\u0412\u0435\u0442\u0435\u0440", "severity": "MODERATE", "urgency": "IMMEDIATE", "certainty": "LIKELY", "onset": "2026-12-02T18:00:00+00:00", "expires": "2026-12-03T18:00:00+00:00", "senderName": null, "headline": "\u0412\u0435\u0442\u0435\u0440", "description": "\u0441\u0435\u0432\u0435\u0440\u043e-\u0432\u043e\u0441\u0442\u043e\u0447\u043d\u044b\u0439 \u043c\u0435\u0441\u0442\u0430\u043c\u0438 15 \u043c/\u0441.", "instruction": null, "web": "https://meteoinfo.ru", "areas": [{"areaDesc": "\u041a\u0440\u044b\u043c, \u043f\u0440\u0435\u0434\u0433\u043e\u0440\u043d\u044b\u0435 \u0440\u0430\u0439\u043e\u043d\u044b", "polygons": [{"value": "44.383,33.741 44.424,33.899 44.437,33.955 44.474,33.955 44.528,33.982 44.596,34.081 44.679,34.123 44.772,34.203 44.842,34.318 44.864,34.459 44.876,34.663 44.866,34.731 44.841,34.733 44.84,34.827 44.809,34.863 44.809,34.91 44.825,34.954 44.814,35.02 44.778,35.067 44.804,35.144 44.879,35.166 44.915,35.258 44.957,35.271 44.955,35.312 44.94,35.399 44.976,35.377 45.008,35.435 45.037,35.393 45.05,35.397 45.136,35.173 45.217,34.835 45.227,34.588 45.251,34.331 45.219,34.093 45.179,33.943 45.058,33.822 44.957,33.737 44.926,33.591 44.865,33.586 44.828,33.532 44.697,33.528 44.629,33.489 44.586,33.358 44.493,33.486 44.481,33.604 44.422,33.642 44.383,33.741"}], "circles": [], "geocodes": []}]}]}, {"id": "8341475", "sent": "2026-12-02T08:19:52+00:00", "status": "ACTUAL", "msgType": "UPDATE", "url": "https://meteoinfo.ru/hmc-output/cap/cap-feed/ru/20261202081952-0278000.xml", "sender": "web@mecom.ru", "source": null, "country": {"iso3": "RUS"}, "admin1s": [{"id": "-161", "name": "Unknown"}], "infos": [{"language": "ru", "event": "\u0412\u0435\u0442\u0435\u0440", "severity": "MODERATE", "urgency": "IMMEDIATE", "certainty": "LIKELY", "onset": "2026-12-02T18:00:00+00:00", "expires": "2026-12-03T18:00:00+00:00", "senderName": null, "headline": "\u0412\u0435\u0442\u0435\u0440", "description": "\u0441\u0435\u0432\u0435\u0440\u043e-\u0432\u043e\u0441\u0442\u043e\u0447\u043d\u044b\u0439 \u043c\u0435\u0441\u0442\u0430\u043c\u0438 15 \u043c/\u0441.", "instruction
 == wmo-registro: 26 link, 4 simili a feed
    /atom.xml | /rss.xml | https://alertingauthority.wmo.int/atom.xml | https://alertingauthority.wmo.int/rss.xml
    altri: # | #top | /atom.xml | /css/leaflet.css | /css/main.css | /css/mapbox-gl.css | /css/print.css | /css/speech.css | /css/text.css | /favicon.ico | /rss.xml | callto://41227308111/ | https://alertingauthority.wmo.int/atom.xml | https://alertingauthority.wmo.int/edit.php | https://alertingauthority.wmo.int/rss.xml | https://old.wmo.int/extranet/pages/documents/wmo.vcf | https://public.wmo.int/en | https://public.wmo.int/en/about-us/contact-us | https://public.wmo.int/en/copyright | https://public.wmo.int/en/disclaimer | https://public.wmo.int/en/disclaimer#mapdisclaimer | https://public.wmo.int/en/privacy-policy | https://public.wmo.int/en/programmes/public-weather-services-programme | https://severeweather.wmo.int | https://worldweather.wmo.int | mailto:webdesk@wmo.int
