@@ -230,22 +230,58 @@ fun nuvolositaVisibile(totale: Int?, bassa: Int?, media: Int?, alta: Int?): Int?
  *
  * Solo con un totale **di zero esatto**: un decimo di millimetro e' una
  * pioviggine vera, e un totale che manca non autorizza a correggere niente.
- * Al posto del codice va il tempo asciutto piu' frequente nelle ore di quel
- * giorno (a parita', il piu' coperto); senza ore, "coperto". Vale anche per
- * i temporali: un temporale senza una goccia e' il caso piu' raro, e l'avviso
- * calcolato "Temporali" non deve accendersi su quello.
+ * Vale anche per i temporali: un temporale senza una goccia e' il caso piu'
+ * raro, e l'avviso calcolato "Temporali" non deve accendersi su quello.
+ *
+ * **Lo stesso "peggiore della giornata" rovina anche i giorni asciutti.**
+ * Parma, domenica 29 novembre 2026: le ore dicevano "Sereno" dalla
+ * mezzanotte alle sei di sera, la striscia della settimana metteva su
+ * domenica la nuvola con la nebbia e il riquadro scriveva "nebbia". Il
+ * codice del giorno era 45, e nessuna ora visibile lo confermava; lo stesso
+ * succede quando bastano le nuvole delle ultime ore della sera per fare
+ * "coperto" di un giorno di sole.
+ *
+ * Quindi, quando il giorno e' asciutto (o lo e' diventato per la regola
+ * sopra), il codice si rifa' dalle **ore di luce** di quel giorno, che sono
+ * quelle a cui si pensa guardando l'icona di un giorno:
+ * - nebbia solo se c'e' in almeno [ORE_DI_NEBBIA] di quelle ore: un'ora sola
+ *   e' rumore del modello, tre sono una mattinata nel grigio;
+ * - altrimenti il cielo della nuvolosita' visibile media, con le stesse
+ *   soglie dei titoli delle ore (`cielo` in Racconto.kt), cosi' il giorno e le
+ *   sue ore non possono dire due cieli diversi.
+ *
+ * Senza ore resta il codice del modello; se il modello diceva precipitazione
+ * con zero millimetri, "coperto".
  */
-fun codiceDelGiorno(codice: Int?, precipitazione: Double?, codiciOrari: List<Int?>): Int? {
-    val bagnato = Wmo.family(codice) in setOf(Wmo.Family.PIOGGIA, Wmo.Family.NEVE, Wmo.Family.TEMPORALE)
-    if (!bagnato || precipitazione == null || precipitazione > 0.0) return codice
-    val asciutti = codiciOrari.filterNotNull().filter {
-        Wmo.family(it) in setOf(Wmo.Family.ASCIUTTO, Wmo.Family.NUVOLOSO, Wmo.Family.NEBBIA)
+fun codiceDelGiorno(codice: Int?, precipitazione: Double?, ore: List<HourForecast>): Int? {
+    val bagnato = Wmo.family(codice).isWet()
+    if (bagnato && (precipitazione == null || precipitazione > 0.0)) return codice
+
+    val diLuce = ore.filter { it.isDay }.ifEmpty { ore }
+    if (diLuce.isEmpty()) return if (bagnato) 3 else codice
+
+    val nebbia = diLuce.mapNotNull { h -> h.weatherCode?.takeIf { Wmo.family(it) == Wmo.Family.NEBBIA } }
+    if (nebbia.size >= ORE_DI_NEBBIA) {
+        return nebbia.groupingBy { it }.eachCount().maxByOrNull { it.value }!!.key
     }
-    return asciutti.groupingBy { it }.eachCount()
-        .maxWithOrNull(compareBy<Map.Entry<Int, Int>> { it.value }.thenBy { it.key })
-        ?.key
-        ?: 3
+
+    val nuvole = diLuce.map { h ->
+        h.cloudCover ?: when (Wmo.family(h.weatherCode)) {
+            Wmo.Family.ASCIUTTO -> if (h.weatherCode == 1) 30 else 10
+            Wmo.Family.NUVOLOSO -> if (h.weatherCode == 2) 60 else 90
+            else -> 90
+        }
+    }.average()
+    return when {
+        nuvole < 20 -> 0
+        nuvole < 50 -> 1
+        nuvole < 85 -> 2
+        else -> 3
+    }
 }
+
+/** Ore di luce con la nebbia perche' un giorno si chiami "nebbia". */
+const val ORE_DI_NEBBIA = 3
 
 /**
  * Il codice di un'ora (o di adesso), corretto quando dice precipitazione e i
@@ -325,7 +361,7 @@ fun OpenMeteoResponse.toForecast(place: Place): Forecast {
             weatherCode = codiceDelGiorno(
                 codice = d.weatherCode.at(i),
                 precipitazione = d.precipitationSum.at(i),
-                codiciOrari = allHours.filter { it.time.toLocalDate() == date }.map { it.weatherCode },
+                ore = allHours.filter { it.time.toLocalDate() == date },
             ),
             tempMax = d.tempMax.at(i),
             tempMin = d.tempMin.at(i),
