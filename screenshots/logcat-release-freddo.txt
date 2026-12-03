@@ -1,216 +1,222 @@
---------- beginning of main
-12-02 22:37:43.917 W/KeyChain(10675): Creating new DB.
 --------- beginning of system
-12-02 22:37:43.918 D/CompatibilityChangeReporter(  530): Compat change id reported: 161252188; UID 10141; state: DISABLED
-12-02 22:37:43.918 W/ActivityTaskManager(  530): callingPackage for (uid=2000, pid=10715) has no WPC
-12-02 22:37:43.918 D/CompatibilityChangeReporter(  530): Compat change id reported: 265464455; UID 10141; state: DISABLED
-12-02 22:37:43.918 D/CompatibilityChangeReporter(  530): Compat change id reported: 265452344; UID 10141; state: DISABLED
-12-02 22:37:43.919 D/CompatibilityChangeReporter(  530): Compat change id reported: 266124927; UID 10141; state: DISABLED
-12-02 22:37:43.919 D/CompatibilityChangeReporter(  530): Compat change id reported: 265451093; UID 10141; state: DISABLED
-12-02 22:37:43.919 D/CompatibilityChangeReporter(  530): Compat change id reported: 265456536; UID 10141; state: DISABLED
-12-02 22:37:43.919 D/CompatibilityChangeReporter(  530): Compat change id reported: 255940284; UID 10141; state: DISABLED
-12-02 22:37:43.919 D/CompatibilityChangeReporter(  530): Compat change id reported: 236283604; UID 10141; state: DISABLED
-12-02 22:37:43.919 D/CompatibilityChangeReporter(  530): Compat change id reported: 263959004; UID 10141; state: DISABLED
-12-02 22:37:43.919 D/CompatibilityChangeReporter(  530): Compat change id reported: 264304459; UID 10141; state: DISABLED
-12-02 22:37:43.919 D/CompatibilityChangeReporter(  530): Compat change id reported: 264301586; UID 10141; state: DISABLED
-12-02 22:37:43.920 D/CompatibilityChangeReporter(  530): Compat change id reported: 254631730; UID 10141; state: DISABLED
-12-02 22:37:43.920 D/CompatibilityChangeReporter(  530): Compat change id reported: 273509367; UID 10141; state: DISABLED
-12-02 22:37:43.920 D/CompatibilityChangeReporter(  530): Compat change id reported: 263259275; UID 10141; state: DISABLED
-12-02 22:37:43.920 D/CompatibilityChangeReporter(  530): Compat change id reported: 174042980; UID 10141; state: DISABLED
-12-02 22:37:43.920 D/CompatibilityChangeReporter(  530): Compat change id reported: 174042936; UID 10141; state: DISABLED
-12-02 22:37:43.920 D/CompatibilityChangeReporter(  530): Compat change id reported: 181136395; UID 10141; state: DISABLED
-12-02 22:37:43.920 D/CompatibilityChangeReporter(  530): Compat change id reported: 194480991; UID 10141; state: ENABLED
-12-02 22:37:43.928 D/CompatibilityChangeReporter(  530): Compat change id reported: 184838306; UID 10141; state: DISABLED
-12-02 22:37:43.928 D/CompatibilityChangeReporter(  530): Compat change id reported: 185004937; UID 10141; state: DISABLED
-12-02 22:37:43.928 D/CompatibilityChangeReporter(  530): Compat change id reported: 197654537; UID 10141; state: ENABLED
-12-02 22:37:43.929 D/CompatibilityChangeReporter(  530): Compat change id reported: 205907456; UID 10141; state: ENABLED
-12-02 22:37:43.930 I/ActivityTaskManager(  530): START u0 {flg=0x10000000 cmp=com.caelumweather/.MainActivity} with LAUNCH_SINGLE_TOP from uid 2000 (BAL_ALLOW_PERMISSION) result code=0
-12-02 22:37:43.930 V/WindowManagerShell(  867): Transition requested: android.os.BinderProxy@202582d TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=88 displayId=0 isRunning=true baseIntent=Intent { flg=0x10000000 cmp=com.caelumweather/.MainActivity } baseActivity=ComponentInfo{com.caelumweather/com.caelumweather.MainActivity} topActivity=ComponentInfo{com.caelumweather/com.caelumweather.MainActivity} origActivity=null realActivity=ComponentInfo{com.caelumweather/com.caelumweather.MainActivity} numActivities=1 lastActiveTime=793107 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{android.window.IWindowContainerToken$Stub$Proxy@1ab7162} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=Rect(0, 128 - 0, 0) topActivityInfo=ActivityInfo{df420c8 com.caelumweather.MainActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=false isVisible=false isVisibleRequested=false isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
-12-02 22:37:43.932 D/SplashScreenView(  867): Build android.window.SplashScreenView{b750c55 V.E...... ......ID 0,0-0,0}
-12-02 22:37:43.932 D/SplashScreenView(  867): Icon: view: android.widget.ImageView{956566a V.ED..... ......I. 0,0-0,0 #10204f0 android:id/splashscreen_icon_view} drawable: com.android.wm.shell.startingsurface.SplashscreenIconDrawableFactory$ImmobileIconDrawable@813475b size: 420
-12-02 22:37:43.932 D/SplashScreenView(  867): Branding: view: android.view.View{b554bf8 G.ED..... ......I. 0,0-0,0 #10204ef android:id/splashscreen_branding_view} drawable: null size w: 0 h: 0
-12-02 22:37:43.939 D/CompatibilityChangeReporter(  530): Compat change id reported: 265195908; UID 10141; state: ENABLED
-12-02 22:37:43.940 I/BpBinder(  414): onLastStrongRef automatically unlinking death recipients: 
-12-02 22:37:43.945 D/CoreBackPreview(  530): Window{93553b0 u0 Splash Screen com.caelumweather}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@47349ae, mPriority=0, mIsAnimationCallback=false}
-12-02 22:37:43.951 D/Zygote  (  349): Forked child process 10719
-12-02 22:37:43.952 I/ActivityManager(  530): Start proc 10719:com.caelumweather/u0a141 for next-top-activity {com.caelumweather/com.caelumweather.MainActivity}
-12-02 22:37:43.955 I/m.caelumweather(10719): Using CollectorTypeCC GC.
-12-02 22:37:43.956 W/m.caelumweather(10719): Unexpected CPU variant for x86: x86_64.
-12-02 22:37:43.956 W/m.caelumweather(10719): Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
-12-02 22:37:43.963 E/m.caelumweather(10719): Not starting debugger since process cannot load the jdwp agent.
-12-02 22:37:43.984 V/WindowManagerShell(  867): onTransitionReady android.os.BinderProxy@202582d: {id=174 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[{WCT{android.window.IWindowContainerToken$Stub$Proxy@1df7d2f} m=OPEN f=NONE leash=Surface(name=Task=88)/@0xd61a210 sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0},{WCT{android.window.IWindowContainerToken$Stub$Proxy@5a6cf3c} m=TO_BACK f=SHOW_WALLPAPER leash=Surface(name=Task=1)/@0xa531109 sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0}]}
-12-02 22:37:43.984 V/WindowManagerShell(  867): Playing animation for (#174)android.os.BinderProxy@202582d@0
-12-02 22:37:43.990 V/WindowManagerShell(  867):  try handler com.android.wm.shell.transition.DefaultMixedHandler@4692204
-12-02 22:37:43.990 V/WindowManagerShell(  867):  try handler com.android.wm.shell.keyguard.KeyguardTransitionHandler@c38e3ed
-12-02 22:37:43.990 V/WindowManagerShell(  867):  try handler com.android.wm.shell.activityembedding.ActivityEmbeddingController@ff97222
-12-02 22:37:43.990 V/WindowManagerShell(  867):  try handler com.android.wm.shell.recents.RecentsTransitionHandler@64824b3
-12-02 22:37:43.991 V/ShellRecents(  867): RecentsTransitionHandler.startAnimation: no controller found
-12-02 22:37:43.991 V/WindowManagerShell(  867):  try handler com.android.wm.shell.pip.PipTransition@d585a70
-12-02 22:37:43.991 V/WindowManagerShell(  867):  try handler com.android.wm.shell.splitscreen.StageCoordinator@cccd1e9
-12-02 22:37:43.991 V/WindowManagerShell(  867):  try handler com.android.wm.shell.transition.RemoteTransitionHandler@e608e6e
-12-02 22:37:43.991 V/WindowManagerShell(  867): Transition doesn't have explicit remote, search filters for match for {id=174 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[{WCT{android.window.IWindowContainerToken$Stub$Proxy@1df7d2f} m=OPEN f=NONE leash=Surface(name=Task=88)/@0xd61a210 sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0},{WCT{android.window.IWindowContainerToken$Stub$Proxy@5a6cf3c} m=TO_BACK f=SHOW_WALLPAPER leash=Surface(name=Task=1)/@0xa531109 sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0}]}
-12-02 22:37:43.991 V/WindowManagerShell(  867):  Checking filter Pair{{types=[] flags=0x0] notFlags=0x100 checks=[{atype=home independent=true modes=[OPEN,TO_FRONT] flags=NONE mustBeTask=false order=TOP topActivity=ComponentInfo{com.android.launcher3/com.android.launcher3.uioverrides.QuickstepLauncher}},{atype=standard independent=true modes=[CLOSE,TO_BACK] flags=NONE mustBeTask=false order=ANY topActivity=null}]} RemoteTransition { remoteTransition = android.window.IRemoteTransition$Stub$Proxy@83a1258, appThread = android.app.IApplicationThread$Stub$Proxy@a60cfb1, debugName = QuickstepLaunchHome }}
-12-02 22:37:43.991 V/WindowManagerShell(  867):  Delegate animation for #174 to null
-12-02 22:37:43.991 V/WindowManagerShell(  867):  try handler com.android.wm.shell.transition.DefaultTransitionHandler@597a3a5
-12-02 22:37:43.991 V/WindowManagerShell(  867): start default transition animation, info = {id=174 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[{WCT{android.window.IWindowContainerToken$Stub$Proxy@1df7d2f} m=OPEN f=NONE leash=Surface(name=Task=88)/@0xd61a210 sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0},{WCT{android.window.IWindowContainerToken$Stub$Proxy@5a6cf3c} m=TO_BACK f=SHOW_WALLPAPER leash=Surface(name=Task=1)/@0xa531109 sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0}]}
-12-02 22:37:43.991 V/WindowManagerShell(  867): loadAnimation: anim=android.view.animation.AnimationSet@9e92e1a animAttr=0x13 type=OPEN isEntrance=false
-12-02 22:37:43.991 V/WindowManagerShell(  867): loadAnimation: anim=android.view.animation.AnimationSet@d5c11e6 animAttr=0x12 type=OPEN isEntrance=true
-12-02 22:37:43.992 V/WindowManagerShell(  867):  animated by com.android.wm.shell.transition.DefaultTransitionHandler@597a3a5
-12-02 22:37:43.992 V/WindowManager(  530): Sent Transition #174 createdAt=12-02 22:37:43.921 via request=TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=88 displayId=0 isRunning=true baseIntent=Intent { flg=0x10000000 cmp=com.caelumweather/.MainActivity } baseActivity=ComponentInfo{com.caelumweather/com.caelumweather.MainActivity} topActivity=ComponentInfo{com.caelumweather/com.caelumweather.MainActivity} origActivity=null realActivity=ComponentInfo{com.caelumweather/com.caelumweather.MainActivity} numActivities=1 lastActiveTime=793107 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{RemoteToken{729d47 Task{bcd0744 #88 type=standard A=10141:com.caelumweather}}} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=Rect(0, 128 - 0, 0) topActivityInfo=ActivityInfo{8a2c974 com.caelumweather.MainActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=false isVisible=false isVisibleRequested=false isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
-12-02 22:37:43.992 V/WindowManager(  530):     startWCT=WindowContainerTransaction { changes = {} hops = [] errorCallbackToken=null taskFragmentOrganizer=null }
-12-02 22:37:43.992 V/WindowManager(  530):     info={id=174 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[{WCT{RemoteToken{729d47 Task{bcd0744 #88 type=standard A=10141:com.caelumweather}}} m=OPEN f=NONE leash=Surface(name=Task=88)/@0xd93fadc sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0},{WCT{RemoteToken{1f7cebd Task{81dfa6 #1 type=home}}} m=TO_BACK f=SHOW_WALLPAPER leash=Surface(name=Task=1)/@0x768db0b sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0}]}
-12-02 22:37:44.009 D/CompatibilityChangeReporter(10719): Compat change id reported: 171979766; UID 10141; state: ENABLED
-12-02 22:37:44.009 D/CompatibilityChangeReporter(10719): Compat change id reported: 242716250; UID 10141; state: ENABLED
-12-02 22:37:44.027 V/WindowManagerShell(  867): Transition animation finished (aborted=false), notifying core (#174)android.os.BinderProxy@202582d@0
-12-02 22:37:44.028 V/WindowManager(  530): Finish Transition #174: created at 12-02 22:37:43.921 collect-started=0.063ms request-sent=8.89ms started=9.37ms ready=58.707ms sent=61.511ms finished=107.095ms
-12-02 22:37:44.029 V/WindowManagerShell(  867): Track 0 became idle
-12-02 22:37:44.031 D/CompatibilityChangeReporter(  530): Compat change id reported: 170503758; UID 10141; state: ENABLED
-12-02 22:37:44.031 V/WindowManagerShell(  867): All active transition animations finished
-12-02 22:37:44.032 D/ApplicationLoaders(10719): Returning zygote-cached class loader: /system_ext/framework/androidx.window.extensions.jar
-12-02 22:37:44.033 D/ApplicationLoaders(10719): Returning zygote-cached class loader: /system_ext/framework/androidx.window.sidecar.jar
-12-02 22:37:44.038 I/m.caelumweather(10719): Failed to add image file: Dex cache count and dex file count mismatch while trying to initialize from image
-12-02 22:37:44.040 D/nativeloader(10719): Configuring clns-6 for other apk /data/app/~~fDAXS1huoni24zHLHj-N_w==/com.caelumweather-s7Nvzn9rFsAEEpBrFzvDJg==/base.apk. target_sdk_version=36, uses_libraries=, library_path=/data/app/~~fDAXS1huoni24zHLHj-N_w==/com.caelumweather-s7Nvzn9rFsAEEpBrFzvDJg==/lib/x86_64:/data/app/~~fDAXS1huoni24zHLHj-N_w==/com.caelumweather-s7Nvzn9rFsAEEpBrFzvDJg==/base.apk!/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/com.caelumweather
-12-02 22:37:44.046 D/EGL_emulation(  867): app_time_stats: avg=3739.84ms min=32.50ms max=7447.18ms count=2
-12-02 22:37:44.055 V/GraphicsEnvironment(10719): Currently set values for:
-12-02 22:37:44.055 V/GraphicsEnvironment(10719):   angle_gl_driver_selection_pkgs=[]
-12-02 22:37:44.055 V/GraphicsEnvironment(10719):   angle_gl_driver_selection_values=[]
-12-02 22:37:44.055 V/GraphicsEnvironment(10719): ANGLE GameManagerService for com.caelumweather: false
-12-02 22:37:44.055 V/GraphicsEnvironment(10719): com.caelumweather is not listed in per-application setting
-12-02 22:37:44.056 V/GraphicsEnvironment(10719): Neither updatable production driver nor prerelease driver is supported.
-12-02 22:37:44.089 D/WM-WrkMgrInitializer(10719): Initializing WorkManager with default configuration.
-12-02 22:37:44.097 D/WM-Schedulers(10719): Created SystemJobScheduler and enabled SystemJobService
-12-02 22:37:44.098 D/WM-ForceStopRunnable(10719): The default process name was not specified.
-12-02 22:37:44.099 D/CompatibilityChangeReporter(10719): Compat change id reported: 183155436; UID 10141; state: ENABLED
-12-02 22:37:44.099 D/WM-ForceStopRunnable(10719): Performing cleanup operations.
-12-02 22:37:44.106 W/PackageConfigPersister(  530): App-specific configuration not found for packageName: com.caelumweather and userId: 0
-12-02 22:37:44.106 D/EGL_emulation(  867): app_time_stats: avg=7540.97ms min=7540.97ms max=7540.97ms count=1
-12-02 22:37:44.108 I/ActivityManager(  530): Flag disabled. Ignoring finishAttachApplication from uid: 10141. pid: 10719
-12-02 22:37:44.128 D/libEGL  (10719): loaded /vendor/lib64/egl/libEGL_emulation.so
-12-02 22:37:44.130 D/libEGL  (10719): loaded /vendor/lib64/egl/libGLESv1_CM_emulation.so
-12-02 22:37:44.143 D/libEGL  (10719): loaded /vendor/lib64/egl/libGLESv2_emulation.so
-12-02 22:37:44.165 D/WM-SystemJobScheduler(10719): Reconciling jobs
-12-02 22:37:44.168 D/CompatibilityChangeReporter(10719): Compat change id reported: 160794467; UID 10141; state: ENABLED
-12-02 22:37:44.169 D/WM-ForceStopRunnable(10719): Application was force-stopped, rescheduling.
-12-02 22:37:44.177 W/GooglePlayServicesUtil(10719): com.caelumweather requires the Google Play Store, but it is missing.
-12-02 22:37:44.177 W/GoogleApiManager(10719): The service for bm3 is not available: wu{statusCode=SERVICE_INVALID, resolution=null, message=null, clientMethodKey=null}
-12-02 22:37:44.177 W/GooglePlayServicesUtil(10719): com.caelumweather requires the Google Play Store, but it is missing.
-12-02 22:37:44.177 W/GoogleApiManager(10719): The service for bm3 is not available: wu{statusCode=SERVICE_INVALID, resolution=null, message=null, clientMethodKey=null}
-12-02 22:37:44.181 D/CompatibilityChangeReporter(10719): Compat change id reported: 194532703; UID 10141; state: ENABLED
-12-02 22:37:44.181 D/CompatibilityChangeReporter(10719): Compat change id reported: 253665015; UID 10141; state: ENABLED
-12-02 22:37:44.181 D/WM-SystemJobScheduler(10719): Scheduling work ID f32eb8e7-f47b-432e-bc37-685db26de8fa (com.caelumweather.notifiche.PioggiaInArrivoWorker), Job ID 3
-12-02 22:37:44.186 D/CompatibilityChangeReporter(  530): Compat change id reported: 271850009; UID 10141; state: ENABLED
-12-02 22:37:44.186 D/CompatibilityChangeReporter(  530): Compat change id reported: 253665015; UID 10141; state: ENABLED
-12-02 22:37:44.186 D/CompatibilityChangeReporter(  530): Compat change id reported: 194532703; UID 10141; state: ENABLED
-12-02 22:37:44.187 D/WM-SystemJobScheduler(10719): Scheduling work ID 41a8ca83-38d0-4c92-963f-ddc76525dc8c (com.caelumweather.widget.AggiornaWidgetWorker), Job ID 0
-12-02 22:37:44.188 D/WM-SystemJobScheduler(10719): Scheduling work ID a5d39cd1-247a-4b7c-b4d3-7f84447be7f5 (com.caelumweather.notifiche.AllerteUfficialiWorker), Job ID 4
-12-02 22:37:44.192 W/PackageConfigPersister(  530): App-specific configuration not found for packageName: com.caelumweather and userId: 0
-12-02 22:37:44.203 D/CompatibilityChangeReporter(10719): Compat change id reported: 237531167; UID 10141; state: DISABLED
-12-02 22:37:44.203 W/OpenGLRenderer(10719): Unknown dataspace 0
-12-02 22:37:44.208 D/CoreBackPreview(  530): Window{122ed3 u0 com.caelumweather/com.caelumweather.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@3023909, mPriority=-1, mIsAnimationCallback=false}
-12-02 22:37:44.223 D/CompatibilityChangeReporter(10719): Compat change id reported: 193247900; UID 10141; state: ENABLED
-12-02 22:37:44.266 W/MediaProvider( 1547): WorkProfileOwnerApps cache is empty
-12-02 22:37:44.271 D/ControlsListingControllerImpl(  867): ServiceConfig reloaded, count: 0
-12-02 22:37:44.272 D/ControlsListingControllerImpl(  867): ServiceConfig reloaded, count: 0
-12-02 22:37:44.272 D/ControlsListingControllerImpl(  867): ServiceConfig reloaded, count: 0
-12-02 22:37:44.350 W/OpenGLRenderer(10719): Failed to initialize 101010-2 format, error = EGL_SUCCESS
+12-03 11:42:11.578 D/CompatibilityChangeReporter(  528): Compat change id reported: 168419799; UID 1000; state: DISABLED
+12-03 11:42:11.578 D/CompatibilityChangeReporter(  528): Compat change id reported: 273564678; UID 1000; state: DISABLED
+--------- beginning of main
+12-03 11:42:11.586 D/CompatibilityChangeReporter(10959): Compat change id reported: 171979766; UID 1000; state: ENABLED
+12-03 11:42:11.586 D/CompatibilityChangeReporter(10959): Compat change id reported: 242716250; UID 1000; state: ENABLED
+12-03 11:42:11.593 D/CompatibilityChangeReporter(10959): Compat change id reported: 3400644; UID 1000; state: ENABLED
+12-03 11:42:11.598 D/nativeloader(10959): Configuring clns-shared-6 for other apk /system/app/KeyChain/KeyChain.apk. target_sdk_version=34, uses_libraries=, library_path=/system/app/KeyChain/lib/x86_64:/system/app/KeyChain/KeyChain.apk!/lib/x86_64:/system/lib64:/system_ext/lib64, permitted_path=/data:/mnt/expand:/data/user/0/com.android.keychain:/system/app/KeyChain:/system/lib64:/system_ext/lib64
+12-03 11:42:11.604 V/GraphicsEnvironment(10959): Currently set values for:
+12-03 11:42:11.604 V/GraphicsEnvironment(10959):   angle_gl_driver_selection_pkgs=[]
+12-03 11:42:11.604 V/GraphicsEnvironment(10959):   angle_gl_driver_selection_values=[]
+12-03 11:42:11.604 V/GraphicsEnvironment(10959): ANGLE GameManagerService for com.android.keychain: false
+12-03 11:42:11.607 V/GraphicsEnvironment(10959): com.android.keychain is not listed in per-application setting
+12-03 11:42:11.608 V/GraphicsEnvironment(10959): Neither updatable production driver nor prerelease driver is supported.
+12-03 11:42:11.610 I/ActivityManager(  528): Flag disabled. Ignoring finishAttachApplication from uid: 1000. pid: 10959
+12-03 11:42:11.619 D/CompatibilityChangeReporter(  528): Compat change id reported: 161252188; UID 10141; state: DISABLED
+12-03 11:42:11.619 W/ActivityTaskManager(  528): callingPackage for (uid=2000, pid=10987) has no WPC
+12-03 11:42:11.619 D/CompatibilityChangeReporter(  528): Compat change id reported: 265464455; UID 10141; state: DISABLED
+12-03 11:42:11.619 D/CompatibilityChangeReporter(  528): Compat change id reported: 265452344; UID 10141; state: DISABLED
+12-03 11:42:11.619 D/CompatibilityChangeReporter(  528): Compat change id reported: 266124927; UID 10141; state: DISABLED
+12-03 11:42:11.619 D/CompatibilityChangeReporter(  528): Compat change id reported: 265451093; UID 10141; state: DISABLED
+12-03 11:42:11.619 D/CompatibilityChangeReporter(  528): Compat change id reported: 265456536; UID 10141; state: DISABLED
+12-03 11:42:11.620 D/CompatibilityChangeReporter(  528): Compat change id reported: 255940284; UID 10141; state: DISABLED
+12-03 11:42:11.620 D/CompatibilityChangeReporter(  528): Compat change id reported: 236283604; UID 10141; state: DISABLED
+12-03 11:42:11.620 D/CompatibilityChangeReporter(  528): Compat change id reported: 263959004; UID 10141; state: DISABLED
+12-03 11:42:11.620 D/CompatibilityChangeReporter(  528): Compat change id reported: 264304459; UID 10141; state: DISABLED
+12-03 11:42:11.620 D/CompatibilityChangeReporter(  528): Compat change id reported: 264301586; UID 10141; state: DISABLED
+12-03 11:42:11.620 D/CompatibilityChangeReporter(  528): Compat change id reported: 254631730; UID 10141; state: DISABLED
+12-03 11:42:11.620 D/CompatibilityChangeReporter(  528): Compat change id reported: 273509367; UID 10141; state: DISABLED
+12-03 11:42:11.620 D/CompatibilityChangeReporter(  528): Compat change id reported: 263259275; UID 10141; state: DISABLED
+12-03 11:42:11.620 D/CompatibilityChangeReporter(  528): Compat change id reported: 174042980; UID 10141; state: DISABLED
+12-03 11:42:11.620 D/CompatibilityChangeReporter(  528): Compat change id reported: 174042936; UID 10141; state: DISABLED
+12-03 11:42:11.620 D/CompatibilityChangeReporter(  528): Compat change id reported: 181136395; UID 10141; state: DISABLED
+12-03 11:42:11.620 D/CompatibilityChangeReporter(  528): Compat change id reported: 194480991; UID 10141; state: ENABLED
+12-03 11:42:11.625 D/CompatibilityChangeReporter(  528): Compat change id reported: 184838306; UID 10141; state: DISABLED
+12-03 11:42:11.625 D/CompatibilityChangeReporter(  528): Compat change id reported: 185004937; UID 10141; state: DISABLED
+12-03 11:42:11.625 D/CompatibilityChangeReporter(  528): Compat change id reported: 197654537; UID 10141; state: ENABLED
+12-03 11:42:11.626 D/CompatibilityChangeReporter(  528): Compat change id reported: 205907456; UID 10141; state: ENABLED
+12-03 11:42:11.632 D/SplashScreenView(  864): Build android.window.SplashScreenView{1053d28 V.E...... ......ID 0,0-0,0}
+12-03 11:42:11.632 D/SplashScreenView(  864): Icon: view: android.widget.ImageView{ccd6a41 V.ED..... ......I. 0,0-0,0 #10204f0 android:id/splashscreen_icon_view} drawable: com.android.wm.shell.startingsurface.SplashscreenIconDrawableFactory$ImmobileIconDrawable@91c3be6 size: 420
+12-03 11:42:11.632 D/SplashScreenView(  864): Branding: view: android.view.View{529c527 G.ED..... ......I. 0,0-0,0 #10204ef android:id/splashscreen_branding_view} drawable: null size w: 0 h: 0
+12-03 11:42:11.635 I/ActivityTaskManager(  528): START u0 {flg=0x10000000 cmp=com.caelumweather/.MainActivity} with LAUNCH_SINGLE_TOP from uid 2000 (BAL_ALLOW_PERMISSION) result code=0
+12-03 11:42:11.641 V/WindowManagerShell(  864): Transition requested: android.os.BinderProxy@503d4 TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=88 displayId=0 isRunning=true baseIntent=Intent { flg=0x10000000 cmp=com.caelumweather/.MainActivity } baseActivity=ComponentInfo{com.caelumweather/com.caelumweather.MainActivity} topActivity=ComponentInfo{com.caelumweather/com.caelumweather.MainActivity} origActivity=null realActivity=ComponentInfo{com.caelumweather/com.caelumweather.MainActivity} numActivities=1 lastActiveTime=881261 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{android.window.IWindowContainerToken$Stub$Proxy@345697d} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=Rect(0, 128 - 0, 0) topActivityInfo=ActivityInfo{e603072 com.caelumweather.MainActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=false isVisible=false isVisibleRequested=false isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
+12-03 11:42:11.652 D/Zygote  (  348): Forked child process 10992
+12-03 11:42:11.652 I/ActivityManager(  528): Start proc 10992:com.caelumweather/u0a141 for next-top-activity {com.caelumweather/com.caelumweather.MainActivity}
+12-03 11:42:11.656 D/CoreBackPreview(  528): Window{900f05b u0 Splash Screen com.caelumweather}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@19fec36, mPriority=0, mIsAnimationCallback=false}
+12-03 11:42:11.660 I/BpBinder(  411): onLastStrongRef automatically unlinking death recipients: 
+12-03 11:42:11.669 D/CompatibilityChangeReporter(  528): Compat change id reported: 265195908; UID 10141; state: ENABLED
+12-03 11:42:11.679 I/m.caelumweather(10992): Using CollectorTypeCC GC.
+12-03 11:42:11.683 W/m.caelumweather(10992): Unexpected CPU variant for x86: x86_64.
+12-03 11:42:11.683 W/m.caelumweather(10992): Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
+12-03 11:42:11.702 E/m.caelumweather(10992): Not starting debugger since process cannot load the jdwp agent.
+12-03 11:42:11.711 D/CompatibilityChangeReporter(10992): Compat change id reported: 171979766; UID 10141; state: ENABLED
+12-03 11:42:11.711 D/CompatibilityChangeReporter(10992): Compat change id reported: 242716250; UID 10141; state: ENABLED
+12-03 11:42:11.725 V/WindowManager(  528): Sent Transition #173 createdAt=12-03 11:42:11.621 via request=TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=88 displayId=0 isRunning=true baseIntent=Intent { flg=0x10000000 cmp=com.caelumweather/.MainActivity } baseActivity=ComponentInfo{com.caelumweather/com.caelumweather.MainActivity} topActivity=ComponentInfo{com.caelumweather/com.caelumweather.MainActivity} origActivity=null realActivity=ComponentInfo{com.caelumweather/com.caelumweather.MainActivity} numActivities=1 lastActiveTime=881261 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{RemoteToken{b2b0fd3 Task{2a79f3f #88 type=standard A=10141:com.caelumweather}}} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=Rect(0, 128 - 0, 0) topActivityInfo=ActivityInfo{5a3710 com.caelumweather.MainActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=false isVisible=false isVisibleRequested=false isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
+12-03 11:42:11.725 V/WindowManager(  528):     startWCT=WindowContainerTransaction { changes = {} hops = [] errorCallbackToken=null taskFragmentOrganizer=null }
+12-03 11:42:11.725 V/WindowManager(  528):     info={id=173 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[{WCT{RemoteToken{b2b0fd3 Task{2a79f3f #88 type=standard A=10141:com.caelumweather}}} m=OPEN f=NONE leash=Surface(name=Task=88)/@0x4ebd20d sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0},{WCT{RemoteToken{6ca3a59 Task{984f25a #1 type=home}}} m=TO_BACK f=SHOW_WALLPAPER leash=Surface(name=Task=1)/@0xeb136d1 sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0}]}
+12-03 11:42:11.726 V/WindowManagerShell(  864): onTransitionReady android.os.BinderProxy@503d4: {id=173 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[{WCT{android.window.IWindowContainerToken$Stub$Proxy@9a465b1} m=OPEN f=NONE leash=Surface(name=Task=88)/@0x2215bca sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0},{WCT{android.window.IWindowContainerToken$Stub$Proxy@9e16a96} m=TO_BACK f=SHOW_WALLPAPER leash=Surface(name=Task=1)/@0xa67d13b sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0}]}
+12-03 11:42:11.726 V/WindowManagerShell(  864): Playing animation for (#173)android.os.BinderProxy@503d4@0
+12-03 11:42:11.726 V/WindowManagerShell(  864):  try handler com.android.wm.shell.transition.DefaultMixedHandler@11caf39
+12-03 11:42:11.726 V/WindowManagerShell(  864):  try handler com.android.wm.shell.keyguard.KeyguardTransitionHandler@5b0297e
+12-03 11:42:11.726 V/WindowManagerShell(  864):  try handler com.android.wm.shell.activityembedding.ActivityEmbeddingController@e1a3edf
+12-03 11:42:11.726 V/WindowManagerShell(  864):  try handler com.android.wm.shell.recents.RecentsTransitionHandler@fcee72c
+12-03 11:42:11.726 V/ShellRecents(  864): RecentsTransitionHandler.startAnimation: no controller found
+12-03 11:42:11.726 V/WindowManagerShell(  864):  try handler com.android.wm.shell.pip.PipTransition@d9005f5
+12-03 11:42:11.726 V/WindowManagerShell(  864):  try handler com.android.wm.shell.splitscreen.StageCoordinator@8a15f8a
+12-03 11:42:11.726 V/WindowManagerShell(  864):  try handler com.android.wm.shell.transition.RemoteTransitionHandler@68de9fb
+12-03 11:42:11.726 V/WindowManagerShell(  864): Transition doesn't have explicit remote, search filters for match for {id=173 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[{WCT{android.window.IWindowContainerToken$Stub$Proxy@9a465b1} m=OPEN f=NONE leash=Surface(name=Task=88)/@0x2215bca sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0},{WCT{android.window.IWindowContainerToken$Stub$Proxy@9e16a96} m=TO_BACK f=SHOW_WALLPAPER leash=Surface(name=Task=1)/@0xa67d13b sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0}]}
+12-03 11:42:11.726 V/WindowManagerShell(  864):  Checking filter Pair{{types=[] flags=0x0] notFlags=0x100 checks=[{atype=home independent=true modes=[OPEN,TO_FRONT] flags=NONE mustBeTask=false order=TOP topActivity=ComponentInfo{com.android.launcher3/com.android.launcher3.uioverrides.QuickstepLauncher}},{atype=standard independent=true modes=[CLOSE,TO_BACK] flags=NONE mustBeTask=false order=ANY topActivity=null}]} RemoteTransition { remoteTransition = android.window.IRemoteTransition$Stub$Proxy@d3da10a, appThread = android.app.IApplicationThread$Stub$Proxy@20acd7b, debugName = QuickstepLaunchHome }}
+12-03 11:42:11.726 V/WindowManagerShell(  864):  Delegate animation for #173 to null
+12-03 11:42:11.726 V/WindowManagerShell(  864):  try handler com.android.wm.shell.transition.DefaultTransitionHandler@bdea56
+12-03 11:42:11.726 V/WindowManagerShell(  864): start default transition animation, info = {id=173 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[{WCT{android.window.IWindowContainerToken$Stub$Proxy@9a465b1} m=OPEN f=NONE leash=Surface(name=Task=88)/@0x2215bca sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0},{WCT{android.window.IWindowContainerToken$Stub$Proxy@9e16a96} m=TO_BACK f=SHOW_WALLPAPER leash=Surface(name=Task=1)/@0xa67d13b sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0}]}
+12-03 11:42:11.726 V/WindowManagerShell(  864): loadAnimation: anim=android.view.animation.AnimationSet@a5b0a04 animAttr=0x13 type=OPEN isEntrance=false
+12-03 11:42:11.726 V/WindowManagerShell(  864): loadAnimation: anim=android.view.animation.AnimationSet@480c270 animAttr=0x12 type=OPEN isEntrance=true
+12-03 11:42:11.728 V/WindowManagerShell(  864):  animated by com.android.wm.shell.transition.DefaultTransitionHandler@bdea56
+12-03 11:42:11.729 D/CompatibilityChangeReporter(  528): Compat change id reported: 170503758; UID 10141; state: ENABLED
+12-03 11:42:11.729 V/WindowManagerShell(  864): Transition animation finished (aborted=false), notifying core (#173)android.os.BinderProxy@503d4@0
+12-03 11:42:11.730 V/WindowManager(  528): Finish Transition #173: created at 12-03 11:42:11.621 collect-started=0.021ms request-sent=14.304ms started=20.241ms ready=89.769ms sent=103.176ms finished=108.926ms
+12-03 11:42:11.731 V/WindowManagerShell(  864): Track 0 became idle
+12-03 11:42:11.731 V/WindowManagerShell(  864): All active transition animations finished
+12-03 11:42:11.732 D/ApplicationLoaders(10992): Returning zygote-cached class loader: /system_ext/framework/androidx.window.extensions.jar
+12-03 11:42:11.732 D/ApplicationLoaders(10992): Returning zygote-cached class loader: /system_ext/framework/androidx.window.sidecar.jar
+12-03 11:42:11.739 I/m.caelumweather(10992): Failed to add image file: Dex cache count and dex file count mismatch while trying to initialize from image
+12-03 11:42:11.744 D/nativeloader(10992): Configuring clns-6 for other apk /data/app/~~MpKyW6u5-uYnaI2KQSDJyw==/com.caelumweather-T9qsGtIgazVIoZX4p21-Sw==/base.apk. target_sdk_version=36, uses_libraries=, library_path=/data/app/~~MpKyW6u5-uYnaI2KQSDJyw==/com.caelumweather-T9qsGtIgazVIoZX4p21-Sw==/lib/x86_64:/data/app/~~MpKyW6u5-uYnaI2KQSDJyw==/com.caelumweather-T9qsGtIgazVIoZX4p21-Sw==/base.apk!/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/com.caelumweather
+12-03 11:42:11.760 V/GraphicsEnvironment(10992): Currently set values for:
+12-03 11:42:11.760 V/GraphicsEnvironment(10992):   angle_gl_driver_selection_pkgs=[]
+12-03 11:42:11.760 V/GraphicsEnvironment(10992):   angle_gl_driver_selection_values=[]
+12-03 11:42:11.760 V/GraphicsEnvironment(10992): ANGLE GameManagerService for com.caelumweather: false
+12-03 11:42:11.760 V/GraphicsEnvironment(10992): com.caelumweather is not listed in per-application setting
+12-03 11:42:11.760 V/GraphicsEnvironment(10992): Neither updatable production driver nor prerelease driver is supported.
+12-03 11:42:11.793 D/WM-WrkMgrInitializer(10992): Initializing WorkManager with default configuration.
+12-03 11:42:11.802 D/EGL_emulation(  864): app_time_stats: avg=1411.53ms min=10.78ms max=7650.91ms count=6
+12-03 11:42:11.817 D/EGL_emulation(  864): app_time_stats: avg=7787.99ms min=7787.99ms max=7787.99ms count=1
+12-03 11:42:11.830 D/WM-Schedulers(10992): Created SystemJobScheduler and enabled SystemJobService
+12-03 11:42:11.833 D/WM-ForceStopRunnable(10992): The default process name was not specified.
+12-03 11:42:11.833 D/CompatibilityChangeReporter(10992): Compat change id reported: 183155436; UID 10141; state: ENABLED
+12-03 11:42:11.834 D/WM-ForceStopRunnable(10992): Performing cleanup operations.
+12-03 11:42:11.844 W/PackageConfigPersister(  528): App-specific configuration not found for packageName: com.caelumweather and userId: 0
+12-03 11:42:11.845 I/ActivityManager(  528): Flag disabled. Ignoring finishAttachApplication from uid: 10141. pid: 10992
+12-03 11:42:11.860 D/WM-SystemJobScheduler(10992): Reconciling jobs
+12-03 11:42:11.867 D/CompatibilityChangeReporter(10992): Compat change id reported: 160794467; UID 10141; state: ENABLED
+12-03 11:42:11.873 W/PackageConfigPersister(  528): App-specific configuration not found for packageName: com.caelumweather and userId: 0
+12-03 11:42:11.874 D/libEGL  (10992): loaded /vendor/lib64/egl/libEGL_emulation.so
+12-03 11:42:11.875 D/WM-ForceStopRunnable(10992): Found unfinished work, scheduling it.
+12-03 11:42:11.895 D/libEGL  (10992): loaded /vendor/lib64/egl/libGLESv1_CM_emulation.so
+12-03 11:42:11.912 W/KeyChain(10959): Creating new DB.
+12-03 11:42:11.922 D/CompatibilityChangeReporter(10992): Compat change id reported: 194532703; UID 10141; state: ENABLED
+12-03 11:42:11.923 D/CompatibilityChangeReporter(10992): Compat change id reported: 253665015; UID 10141; state: ENABLED
+12-03 11:42:11.923 D/WM-SystemJobScheduler(10992): Scheduling work ID 477aaef1-c92f-463c-8c7a-65a76707edb5 (com.caelumweather.widget.AggiornaWidgetWorker), Job ID 3
+12-03 11:42:11.923 D/CompatibilityChangeReporter(  528): Compat change id reported: 271850009; UID 10141; state: ENABLED
+12-03 11:42:11.923 D/CompatibilityChangeReporter(  528): Compat change id reported: 253665015; UID 10141; state: ENABLED
+12-03 11:42:11.923 D/CompatibilityChangeReporter(  528): Compat change id reported: 194532703; UID 10141; state: ENABLED
+12-03 11:42:11.928 D/libEGL  (10992): loaded /vendor/lib64/egl/libGLESv2_emulation.so
+12-03 11:42:11.933 D/WM-SystemJobScheduler(10992): Scheduling work ID 456b8e84-bcf7-47d9-926d-30fefbb26c61 (com.caelumweather.notifiche.AllerteUfficialiWorker), Job ID 4
+12-03 11:42:11.935 D/WM-SystemJobScheduler(10992): Scheduling work ID cf315035-8ee8-4769-8480-704ebdcb20af (com.caelumweather.notifiche.PioggiaInArrivoWorker), Job ID 8
+12-03 11:42:11.935 W/GooglePlayServicesUtil(10992): com.caelumweather requires the Google Play Store, but it is missing.
+12-03 11:42:11.935 W/GoogleApiManager(10992): The service for bm3 is not available: wu{statusCode=SERVICE_INVALID, resolution=null, message=null, clientMethodKey=null}
+12-03 11:42:11.935 W/GooglePlayServicesUtil(10992): com.caelumweather requires the Google Play Store, but it is missing.
+12-03 11:42:11.935 W/GoogleApiManager(10992): The service for bm3 is not available: wu{statusCode=SERVICE_INVALID, resolution=null, message=null, clientMethodKey=null}
+12-03 11:42:11.950 W/MediaProvider( 1596): WorkProfileOwnerApps cache is empty
+12-03 11:42:11.951 D/ControlsListingControllerImpl(  864): ServiceConfig reloaded, count: 0
+12-03 11:42:11.951 D/ControlsListingControllerImpl(  864): ServiceConfig reloaded, count: 0
+12-03 11:42:11.952 D/CompatibilityChangeReporter(10992): Compat change id reported: 237531167; UID 10141; state: DISABLED
+12-03 11:42:11.952 W/OpenGLRenderer(10992): Unknown dataspace 0
+12-03 11:42:11.954 D/ControlsListingControllerImpl(  864): ServiceConfig reloaded, count: 0
+12-03 11:42:11.984 D/CoreBackPreview(  528): Window{565a91f u0 com.caelumweather/com.caelumweather.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@5e91a35, mPriority=-1, mIsAnimationCallback=false}
+12-03 11:42:12.020 D/CompatibilityChangeReporter(10992): Compat change id reported: 193247900; UID 10141; state: ENABLED
+12-03 11:42:12.114 W/OpenGLRenderer(10992): Failed to initialize 101010-2 format, error = EGL_SUCCESS
 --------- beginning of kernel
-12-02 22:37:44.593 I/servicemanager(    0): Could not find android.hardware.graphics.allocator.IAllocator/default in the VINTF manifest.
-12-02 22:37:44.371 I/hwservicemanager(  153): getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
-12-02 22:37:44.371 I/Gralloc4(10719): mapper 4.x is not supported
-12-02 22:37:44.477 D/StatusBarIconController(  867): ignoring old pipeline callback because the new wifi icon is enabled
-12-02 22:37:45.354 E/SurfaceSyncGroup(10719): Failed to receive transaction ready in 1000ms. Marking SurfaceSyncGroup(wmsSync-VRI[MainActivity]#0) as ready
-12-02 22:37:45.354 E/SurfaceSyncGroup(10719): Failed to receive transaction ready in 1000ms. Marking SurfaceSyncGroup(VRI[MainActivity]#1) as ready
-12-02 22:37:45.358 I/ActivityTaskManager(  530): Displayed com.caelumweather/.MainActivity for user 0: +1s438ms
-12-02 22:37:45.386 W/WindowOnBackDispatcher(  867): sendCancelIfRunning: isInProgress=falsecallback=android.view.ViewRootImpl$$ExternalSyntheticLambda17@634fe37
-12-02 22:37:45.386 W/InputManager-JNI(  530): Input channel object '93553b0 Splash Screen com.caelumweather (client)' was disposed without first being removed with the input manager!
-12-02 22:37:45.387 D/CoreBackPreview(  530): Window{93553b0 u0 Splash Screen com.caelumweather EXITING}: Setting back callback null
-12-02 22:37:45.599 I/ImeTracker( 1142): com.android.launcher3:ed747476: onRequestHide at ORIGIN_CLIENT_HIDE_SOFT_INPUT reason HIDE_SOFT_INPUT
-12-02 22:37:45.599 I/ImeTracker(  530): com.android.launcher3:ed747476: onCancelled at PHASE_SERVER_SHOULD_HIDE
-12-02 22:37:45.609 D/EGL_emulation(  867): app_time_stats: avg=781.43ms min=105.71ms max=1457.15ms count=2
-12-02 22:37:45.617 D/EGL_emulation(  867): app_time_stats: avg=1510.63ms min=1510.63ms max=1510.63ms count=1
-12-02 22:37:45.866 I/logd    (    0): logdr: UID=2000 GID=2000 PID=10756 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
-12-02 22:37:46.915 I/logd    (    0): logdr: UID=2000 GID=2000 PID=10759 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
-12-02 22:37:46.963 I/Choreographer(10719): Skipped 164 frames!  The application may be doing too much work on its main thread.
-12-02 22:37:46.963 I/OpenGLRenderer(10719): Davey! duration=2866ms; Flags=1, FrameTimelineVsyncId=56594, IntendedVsync=793267707823, Vsync=793384374485, InputEventId=0, HandleInputStart=793386164279, AnimationStart=793386164679, PerformTraversalsStart=793386210158, DrawStart=793580357482, FrameDeadline=793284374489, FrameInterval=793385934964, FrameStartTime=16666666, SyncQueued=793592702614, SyncStart=793593106150, IssueDrawCommandsStart=793594704571, SwapBuffers=796009152975, FrameCompleted=796134537474, DequeueBufferDuration=3655, QueueBufferDuration=213591, GpuCompleted=796134537474, SwapBuffersCompleted=796125666820, DisplayPresentTime=0, CommandSubmissionCompleted=796009152975, 
-12-02 22:37:46.980 D/CompatibilityChangeReporter(  530): Compat change id reported: 214016041; UID 10141; state: ENABLED
-12-02 22:37:46.980 I/ImeTracker(  530): com.caelumweather:d82b7493: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_UNSPECIFIED_WINDOW
-12-02 22:37:46.980 I/ImeTracker(  530): com.caelumweather:d82b7493: onCancelled at PHASE_SERVER_SHOULD_HIDE
-12-02 22:37:47.282 I/meteo   (10719): previsione pronta: 24 ore
-12-02 22:37:47.290 I/resolv  (  348): GetAddrInfoHandler::run: {100 100 100 983140 10141 0}
-12-02 22:37:47.291 I/resolv  (  348): GetAddrInfoHandler::run: {100 100 100 983140 10141 0}
-12-02 22:37:47.291 I/resolv  (  348): GetAddrInfoHandler::run: {100 100 100 983140 10141 0}
-12-02 22:37:47.292 I/resolv  (  348): res_nmkquery: (QUERY, IN, AAAA)
-12-02 22:37:47.292 I/resolv  (  348): resolv_cache_lookup: FOUND IN CACHE entry=0x736d9a490c50
-12-02 22:37:47.292 I/resolv  (  348): doQuery: rcode=0, ancount=0, return value=86
-12-02 22:37:47.292 I/resolv  (  348): res_nmkquery: (QUERY, IN, AAAA)
-12-02 22:37:47.292 I/resolv  (  348): GetAddrInfoHandler::run: {100 100 100 983140 10141 0}
-12-02 22:37:47.292 I/resolv  (  348): res_nmkquery: (QUERY, IN, AAAA)
-12-02 22:37:47.292 I/resolv  (  348): res_nmkquery: (QUERY, IN, A)
-12-02 22:37:47.292 I/resolv  (  348): resolv_cache_lookup: FOUND IN CACHE entry=0x736cfa498010
-12-02 22:37:47.293 I/resolv  (  348): resolv_cache_lookup: FOUND IN CACHE entry=0x736d9a492150
-12-02 22:37:47.293 I/resolv  (  348): doQuery: rcode=0, ancount=1, return value=76
-12-02 22:37:47.293 I/resolv  (  348): res_nmkquery: (QUERY, IN, A)
-12-02 22:37:47.293 I/resolv  (  348): resolv_cache_lookup: FOUND IN CACHE entry=0x736d9a492a10
-12-02 22:37:47.293 I/resolv  (  348): doQuery: rcode=0, ancount=1, return value=64
-12-02 22:37:47.293 D/TrafficStats(10719): tagSocket(101) with statsTag=0xffffffff, statsUid=-1
-12-02 22:37:47.294 I/resolv  (  348): resolv_cache_lookup: FOUND IN CACHE entry=0x736c4a49e590
-12-02 22:37:47.292 I/resolv  (  348): doQuery: rcode=0, ancount=1, return value=54
-12-02 22:37:47.294 I/resolv  (  348): doQuery: rcode=0, ancount=0, return value=100
-12-02 22:37:47.295 D/TrafficStats(10719): tagSocket(100) with statsTag=0xffffffff, statsUid=-1
-12-02 22:37:47.295 I/resolv  (  348): GetAddrInfoHandler::run: {100 100 100 983140 10141 0}
-12-02 22:37:47.296 I/resolv  (  348): res_nmkquery: (QUERY, IN, AAAA)
-12-02 22:37:47.296 I/resolv  (  348): resolv_cache_lookup: FOUND IN CACHE entry=0x736d9a491270
-12-02 22:37:47.296 I/resolv  (  348): doQuery: rcode=0, ancount=1, return value=71
-12-02 22:37:47.296 I/resolv  (  348): res_nmkquery: (QUERY, IN, A)
-12-02 22:37:47.296 I/resolv  (  348): resolv_cache_lookup: FOUND IN CACHE entry=0x736d9a492bd0
-12-02 22:37:47.296 I/resolv  (  348): doQuery: rcode=0, ancount=1, return value=59
-12-02 22:37:47.300 I/resolv  (  348): res_nmkquery: (QUERY, IN, AAAA)
-12-02 22:37:47.300 I/resolv  (  348): resolv_cache_lookup: FOUND IN CACHE entry=0x736c4a499eb0
-12-02 22:37:47.300 I/resolv  (  348): doQuery: rcode=0, ancount=0, return value=104
-12-02 22:37:47.300 D/TrafficStats(10719): tagSocket(102) with statsTag=0xffffffff, statsUid=-1
-12-02 22:37:47.301 I/resolv  (  348): res_nmkquery: (QUERY, IN, A)
-12-02 22:37:47.301 I/resolv  (  348): res_nmkquery: (QUERY, IN, A)
-12-02 22:37:47.301 I/resolv  (  348): resolv_cache_lookup: FOUND IN CACHE entry=0x736d9a4925b0
-12-02 22:37:47.301 I/resolv  (  348): doQuery: rcode=0, ancount=1, return value=60
-12-02 22:37:47.301 I/resolv  (  348): resolv_cache_lookup: FOUND IN CACHE entry=0x736cfa498550
-12-02 22:37:47.301 I/resolv  (  348): doQuery: rcode=0, ancount=1, return value=52
-12-02 22:37:47.301 D/TrafficStats(10719): tagSocket(99) with statsTag=0xffffffff, statsUid=-1
-12-02 22:37:47.301 D/TrafficStats(10719): tagSocket(98) with statsTag=0xffffffff, statsUid=-1
-12-02 22:37:47.329 E/TaskPersister(  530): File error accessing recents directory (directory doesn't exist?).
-12-02 22:37:47.414 D/EGL_emulation(  867): app_time_stats: avg=562.06ms min=5.15ms max=1567.16ms count=3
-12-02 22:37:47.692 I/OpenGLRenderer(10719): Davey! duration=3066ms; Flags=0, FrameTimelineVsyncId=56625, IntendedVsync=793401041151, Vsync=796134374375, InputEventId=0, HandleInputStart=796142348546, AnimationStart=796142349477, PerformTraversalsStart=796149260156, DrawStart=796149325374, FrameDeadline=796167707707, FrameInterval=796141198218, FrameStartTime=16666666, SyncQueued=796154096009, SyncStart=796154183261, IssueDrawCommandsStart=796154302620, SwapBuffers=796332845417, FrameCompleted=796467871957, DequeueBufferDuration=3806, QueueBufferDuration=362494, GpuCompleted=796467871957, SwapBuffersCompleted=796459104288, DisplayPresentTime=0, CommandSubmissionCompleted=796332845417, 
-12-02 22:37:47.952 I/logd    (    0): logdr: UID=2000 GID=2000 PID=10782 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
-12-02 22:37:47.811 I/Choreographer(10719): Skipped 30 frames!  The application may be doing too much work on its main thread.
-12-02 22:37:48.004 I/meteo   (10719): MeteoAlarm italy: 15914 caratteri, 10 voci, 3 valide, 0 per Forlì (regione=Emilia-Romagna, paese=Italy)
-12-02 22:37:48.342 I/OpenGLRenderer(10719): Davey! duration=702ms; Flags=0, FrameTimelineVsyncId=56798, IntendedVsync=796151041041, Vsync=796151041041, InputEventId=0, HandleInputStart=796161012166, AnimationStart=796161012927, PerformTraversalsStart=796276711618, DrawStart=796276763656, FrameDeadline=796501041027, FrameInterval=796161005616, FrameStartTime=16666666, SyncQueued=796311838156, SyncStart=796459144799, IssueDrawCommandsStart=796459302486, SwapBuffers=796870130618, FrameCompleted=797001248597, DequeueBufferDuration=3935, QueueBufferDuration=221583, GpuCompleted=797001248597, SwapBuffersCompleted=796986596191, DisplayPresentTime=72057628414509145, CommandSubmissionCompleted=796870130618, 
-12-02 22:37:48.431 D/EGL_emulation(10719): app_time_stats: avg=494.57ms min=333.43ms max=622.81ms count=3
-12-02 22:37:48.434 I/meteo   (10719): aria pronta
-12-02 22:37:48.434 I/Choreographer(10719): Skipped 36 frames!  The application may be doing too much work on its main thread.
-12-02 22:37:48.744 I/OpenGLRenderer(10719): Davey! duration=895ms; Flags=0, FrameTimelineVsyncId=56821, IntendedVsync=796267707703, Vsync=796467707695, InputEventId=0, HandleInputStart=796478760240, AnimationStart=796478761402, PerformTraversalsStart=796511388505, DrawStart=796521829196, FrameDeadline=797034374339, FrameInterval=796468032217, FrameStartTime=16666666, SyncQueued=796531298679, SyncStart=796986615930, IssueDrawCommandsStart=796987083022, SwapBuffers=797519543422, FrameCompleted=797618485600, DequeueBufferDuration=4506, QueueBufferDuration=381753, GpuCompleted=797618485600, SwapBuffersCompleted=797609489097, DisplayPresentTime=0, CommandSubmissionCompleted=797519543422, 
-12-02 22:37:48.766 D/StatusBarIconController(  867): ignoring old pipeline callbacks, because the new mobile icons are enabled
-12-02 22:37:48.948 I/meteo   (10719): allerte ufficiali: 0 per Forlì
-12-02 22:37:48.950 I/Choreographer(10719): Skipped 30 frames!  The application may be doing too much work on its main thread.
-12-02 22:37:48.992 I/OpenGLRenderer(10719): Davey! duration=1152ms; Flags=0, FrameTimelineVsyncId=56836, IntendedVsync=796484374361, Vsync=796984374341, InputEventId=0, HandleInputStart=796988910587, AnimationStart=796988910877, PerformTraversalsStart=797097648759, DrawStart=797097747107, FrameDeadline=797651040981, FrameInterval=796988716796, FrameStartTime=16666666, SyncQueued=797109907064, SyncStart=797609513844, IssueDrawCommandsStart=797609652482, SwapBuffers=797921521145, FrameCompleted=798136332101, DequeueBufferDuration=3896, QueueBufferDuration=382515, GpuCompleted=798136332101, SwapBuffersCompleted=798124155577, DisplayPresentTime=72904454231359540, CommandSubmissionCompleted=797921521145, 
-12-02 22:37:49.219 I/OpenGLRenderer(10719): Davey! duration=869ms; Flags=0, FrameTimelineVsyncId=56883, IntendedVsync=797001041007, Vsync=797601040983, InputEventId=0, HandleInputStart=797612677335, AnimationStart=797612677766, PerformTraversalsStart=797623921634, DrawStart=797623963848, FrameDeadline=798167707627, FrameInterval=797612482883, FrameStartTime=16666666, SyncQueued=797626312094, SyncStart=798124336008, IssueDrawCommandsStart=798124424030, SwapBuffers=798163528843, FrameCompleted=798368636197, DequeueBufferDuration=3726, QueueBufferDuration=209514, GpuCompleted=798368636197, SwapBuffersCompleted=798362464615, DisplayPresentTime=0, CommandSubmissionCompleted=798163528843, 
-12-02 22:37:49.593 D/EGL_emulation(10719): app_time_stats: avg=290.32ms min=181.23ms max=514.66ms count=4
-12-02 22:37:49.598 I/OpenGLRenderer(10719): Davey! duration=764ms; Flags=0, FrameTimelineVsyncId=56898, IntendedVsync=797617707649, Vsync=798117707629, InputEventId=0, HandleInputStart=798128183326, AnimationStart=798128183867, PerformTraversalsStart=798141839726, DrawStart=798141882210, FrameDeadline=798401040951, FrameInterval=798127880221, FrameStartTime=16666666, SyncQueued=798143703486, SyncStart=798362513759, IssueDrawCommandsStart=798363352589, SwapBuffers=798384253300, FrameCompleted=798601233561, DequeueBufferDuration=3586, QueueBufferDuration=203085, GpuCompleted=798601233561, SwapBuffersCompleted=798589565253, DisplayPresentTime=0, CommandSubmissionCompleted=798384253300, 
-12-02 22:37:49.635 D/ProfileInstaller(10719): Installing profile for com.caelumweather
-12-02 22:37:50.791 W/BpBinder(10786): Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
-12-02 22:37:50.792 W/ProcessState(10786): Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
-12-02 22:37:50.805 I/hwservicemanager(  153): getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
-12-02 22:37:50.806 I/Gralloc4(10786): mapper 4.x is not supported
-12-02 22:37:51.029 I/servicemanager(    0): Could not find android.hardware.graphics.allocator.IAllocator/default in the VINTF manifest.
-12-02 22:37:51.096 I/ActivityManager(  530): Broadcasting: Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x400000 }
-12-02 22:37:51.096 I/ActivityManager(  530): Enqueued broadcast Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x400000 }: 0
-12-02 22:37:51.100 I/ActivityManager(  530): Broadcast completed: result=0
-12-02 22:37:51.100 I/MediaProvider( 1547): Begin Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x1400010 cmp=com.android.providers.media.module/com.android.providers.media.MediaService }
-12-02 22:37:51.098 W/com.android.providers.media.module( 1547): type=1400 audit(0.0:782): avc:  denied  { search } for  comm=4173796E635461736B202331 name="tmp" dev="dm-38" ino=65538 scontext=u:r:mediaprovider_app:s0:c127,c256,c512,c768 tcontext=u:object_r:shell_data_file:s0 tclass=dir permissive=0 app=com.android.providers.media.module
-12-02 22:37:51.327 W/audit   (    0): audit_lost=286 audit_rate_limit=5 audit_backlog_limit=64
-12-02 22:37:51.333 E/audit   (    0): rate limit exceeded
-12-02 22:37:51.107 W/ModernMediaScanner( 1547): Failed to visit /data/local/tmp/rel.png: java.nio.file.AccessDeniedException: /data/local/tmp/rel.png
-12-02 22:37:51.108 I/MediaProvider( 1547): Scanned internal due to REASON_DEMAND, found 0 items in 7ms, 0 inserts 0 updates 0 deletes
-12-02 22:37:51.109 I/MediaProvider( 1547): End Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x1400010 cmp=com.android.providers.media.module/com.android.providers.media.MediaService }
-12-02 22:37:51.098 W/com.android.providers.media.module( 1547): type=1400 audit(0.0:783): avc:  denied  { getattr } for  comm=4173796E635461736B202331 path="/data/local/tmp" dev="dm-38" ino=65538 scontext=u:r:mediaprovider_app:s0:c127,c256,c512,c768 tcontext=u:object_r:shell_data_file:s0 tclass=dir permissive=0 app=com.android.providers.media.module
-12-02 22:37:51.098 W/com.android.providers.media.module( 1547): type=1400 audit(0.0:784): avc:  denied  { search } for  comm=4173796E635461736B202331 name="tmp" dev="dm-38" ino=65538 scontext=u:r:mediaprovider_app:s0:c127,c256,c512,c768 tcontext=u:object_r:shell_data_file:s0 tclass=dir permissive=0 app=com.android.providers.media.module
-12-02 22:37:51.098 W/com.android.providers.media.module( 1547): type=1400 audit(0.0:785): avc:  denied  { getattr } for  comm=4173796E635461736B202331 path="/data/local/tmp" dev="dm-38" ino=65538 scontext=u:r:mediaprovider_app:s0:c127,c256,c512,c768 tcontext=u:object_r:shell_data_file:s0 tclass=dir permissive=0 app=com.android.providers.media.module
-12-02 22:37:51.098 W/com.android.providers.media.module( 1547): type=1400 audit(0.0:786): avc:  denied  { search } for  comm=4173796E635461736B202331 name="tmp" dev="dm-38" ino=65538 scontext=u:r:mediaprovider_app:s0:c127,c256,c512,c768 tcontext=u:object_r:shell_data_file:s0 tclass=dir permissive=0 app=com.android.providers.media.module
+12-03 11:42:12.418 I/servicemanager(    0): Could not find android.hardware.graphics.allocator.IAllocator/default in the VINTF manifest.
+12-03 11:42:12.155 I/hwservicemanager(  154): getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+12-03 11:42:12.155 I/Gralloc4(10992): mapper 4.x is not supported
+12-03 11:42:13.107 E/SurfaceSyncGroup(10992): Failed to receive transaction ready in 1000ms. Marking SurfaceSyncGroup(wmsSync-VRI[MainActivity]#0) as ready
+12-03 11:42:13.107 E/SurfaceSyncGroup(10992): Failed to receive transaction ready in 1000ms. Marking SurfaceSyncGroup(VRI[MainActivity]#1) as ready
+12-03 11:42:13.114 I/ActivityTaskManager(  528): Displayed com.caelumweather/.MainActivity for user 0: +1s490ms
+12-03 11:42:13.258 W/WindowOnBackDispatcher(  864): sendCancelIfRunning: isInProgress=falsecallback=android.view.ViewRootImpl$$ExternalSyntheticLambda17@c442079
+12-03 11:42:13.259 D/CoreBackPreview(  528): Window{900f05b u0 Splash Screen com.caelumweather EXITING}: Setting back callback null
+12-03 11:42:13.259 W/InputManager-JNI(  528): Input channel object '900f05b Splash Screen com.caelumweather (client)' was disposed without first being removed with the input manager!
+12-03 11:42:13.324 I/ImeTracker( 1130): com.android.launcher3:bbfb4477: onRequestHide at ORIGIN_CLIENT_HIDE_SOFT_INPUT reason HIDE_SOFT_INPUT
+12-03 11:42:13.325 I/ImeTracker(  528): com.android.launcher3:bbfb4477: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-03 11:42:13.327 D/EGL_emulation(  864): app_time_stats: avg=762.87ms min=104.12ms max=1421.62ms count=2
+12-03 11:42:13.330 D/EGL_emulation(  864): app_time_stats: avg=1513.21ms min=1513.21ms max=1513.21ms count=1
+12-03 11:42:13.624 I/logd    (    0): logdr: UID=2000 GID=2000 PID=11029 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-03 11:42:14.270 I/Choreographer(10992): Skipped 136 frames!  The application may be doing too much work on its main thread.
+12-03 11:42:14.279 D/CompatibilityChangeReporter(  528): Compat change id reported: 214016041; UID 10141; state: ENABLED
+12-03 11:42:14.279 I/ImeTracker(  528): com.caelumweather:7c1a7825: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_UNSPECIFIED_WINDOW
+12-03 11:42:14.279 I/ImeTracker(  528): com.caelumweather:7c1a7825: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-03 11:42:14.720 I/logd    (    0): logdr: UID=2000 GID=2000 PID=11035 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-03 11:42:14.473 I/OpenGLRenderer(10992): Davey! duration=2466ms; Flags=1, FrameTimelineVsyncId=58536, IntendedVsync=881436026386, Vsync=881586026380, InputEventId=0, HandleInputStart=881600937299, AnimationStart=881600938229, PerformTraversalsStart=881600970683, DrawStart=881794378413, FrameDeadline=881452693052, FrameInterval=881600837462, FrameStartTime=16666666, SyncQueued=881804767452, SyncStart=881805011211, IssueDrawCommandsStart=881805592601, SwapBuffers=883815566630, FrameCompleted=883902902230, DequeueBufferDuration=3747, QueueBufferDuration=239443, GpuCompleted=883902902230, SwapBuffersCompleted=883885378649, DisplayPresentTime=0, CommandSubmissionCompleted=883815566630, 
+12-03 11:42:14.506 D/StatusBarIconController(  864): ignoring old pipeline callback because the new wifi icon is enabled
+12-03 11:42:14.571 I/meteo   (10992): previsione pronta: 24 ore
+12-03 11:42:14.599 I/resolv  (  347): GetAddrInfoHandler::run: {100 100 100 983140 10141 0}
+12-03 11:42:14.602 I/resolv  (  347): GetAddrInfoHandler::run: {100 100 100 983140 10141 0}
+12-03 11:42:14.603 I/resolv  (  347): res_nmkquery: (QUERY, IN, A)
+12-03 11:42:14.603 I/resolv  (  347): res_nmkquery: (QUERY, IN, AAAA)
+12-03 11:42:14.603 I/resolv  (  347): resolv_cache_lookup: FOUND IN CACHE entry=0x76ab9b32d890
+12-03 11:42:14.603 I/resolv  (  347): doQuery: rcode=0, ancount=0, return value=100
+12-03 11:42:14.603 I/resolv  (  347): res_nmkquery: (QUERY, IN, A)
+12-03 11:42:14.603 I/resolv  (  347): resolv_cache_lookup: FOUND IN CACHE entry=0x76ab8b31deb0
+12-03 11:42:14.603 I/resolv  (  347): GetAddrInfoHandler::run: {100 100 100 983140 10141 0}
+12-03 11:42:14.603 I/resolv  (  347): res_nmkquery: (QUERY, IN, AAAA)
+12-03 11:42:14.603 I/resolv  (  347): GetAddrInfoHandler::run: {100 100 100 983140 10141 0}
+12-03 11:42:14.603 I/resolv  (  347): resolv_cache_lookup: FOUND IN CACHE entry=0x76ac3b329850
+12-03 11:42:14.603 I/resolv  (  347): doQuery: rcode=0, ancount=1, return value=54
+12-03 11:42:14.608 I/resolv  (  347): doQuery: rcode=0, ancount=1, return value=64
+12-03 11:42:14.608 I/resolv  (  347): GetAddrInfoHandler::run: {100 100 100 983140 10141 0}
+12-03 11:42:14.608 I/resolv  (  347): resolv_cache_lookup: FOUND IN CACHE entry=0x76ab8b31db30
+12-03 11:42:14.608 I/resolv  (  347): res_nmkquery: (QUERY, IN, AAAA)
+12-03 11:42:14.608 I/resolv  (  347): doQuery: rcode=0, ancount=1, return value=76
+12-03 11:42:14.608 I/resolv  (  347): resolv_cache_lookup: FOUND IN CACHE entry=0x76ab8b31cc50
+12-03 11:42:14.608 I/resolv  (  347): doQuery: rcode=0, ancount=1, return value=71
+12-03 11:42:14.609 D/TrafficStats(10992): tagSocket(103) with statsTag=0xffffffff, statsUid=-1
+12-03 11:42:14.609 D/TrafficStats(10992): tagSocket(105) with statsTag=0xffffffff, statsUid=-1
+12-03 11:42:14.610 I/resolv  (  347): res_nmkquery: (QUERY, IN, AAAA)
+12-03 11:42:14.610 I/resolv  (  347): res_nmkquery: (QUERY, IN, AAAA)
+12-03 11:42:14.611 I/resolv  (  347): resolv_cache_lookup: FOUND IN CACHE entry=0x76ab8b31ea10
+12-03 11:42:14.611 I/resolv  (  347): doQuery: rcode=0, ancount=0, return value=86
+12-03 11:42:14.611 I/resolv  (  347): res_nmkquery: (QUERY, IN, A)
+12-03 11:42:14.611 I/resolv  (  347): resolv_cache_lookup: FOUND IN CACHE entry=0x76ac3b32a990
+12-03 11:42:14.611 I/resolv  (  347): doQuery: rcode=0, ancount=1, return value=52
+12-03 11:42:14.614 I/resolv  (  347): resolv_cache_lookup: FOUND IN CACHE entry=0x76ab9b32b910
+12-03 11:42:14.615 I/resolv  (  347): doQuery: rcode=0, ancount=0, return value=104
+12-03 11:42:14.615 I/resolv  (  347): res_nmkquery: (QUERY, IN, A)
+12-03 11:42:14.615 I/resolv  (  347): resolv_cache_lookup: FOUND IN CACHE entry=0x76ab8b31c7f0
+12-03 11:42:14.615 I/resolv  (  347): doQuery: rcode=0, ancount=1, return value=60
+12-03 11:42:14.615 D/TrafficStats(10992): tagSocket(104) with statsTag=0xffffffff, statsUid=-1
+12-03 11:42:14.615 D/TrafficStats(10992): tagSocket(106) with statsTag=0xffffffff, statsUid=-1
+12-03 11:42:14.616 I/resolv  (  347): res_nmkquery: (QUERY, IN, A)
+12-03 11:42:14.616 I/resolv  (  347): resolv_cache_lookup: FOUND IN CACHE entry=0x76ab8b31c0f0
+12-03 11:42:14.616 I/resolv  (  347): doQuery: rcode=0, ancount=1, return value=59
+12-03 11:42:14.618 D/TrafficStats(10992): tagSocket(107) with statsTag=0xffffffff, statsUid=-1
+12-03 11:42:15.043 I/OpenGLRenderer(10992): Davey! duration=2584ms; Flags=0, FrameTimelineVsyncId=58589, IntendedVsync=881619359712, Vsync=883886026288, InputEventId=0, HandleInputStart=883896968768, AnimationStart=883896969362, PerformTraversalsStart=883899974046, DrawStart=883900020304, FrameDeadline=883936026286, FrameInterval=883896656572, FrameStartTime=16666666, SyncQueued=883901962911, SyncStart=883902012646, IssueDrawCommandsStart=883902114372, SwapBuffers=884100293828, FrameCompleted=884203448404, DequeueBufferDuration=3279, QueueBufferDuration=162889, GpuCompleted=884203448404, SwapBuffersCompleted=884188930490, DisplayPresentTime=0, CommandSubmissionCompleted=884100293828, 
+12-03 11:42:15.141 I/Choreographer(10992): Skipped 32 frames!  The application may be doing too much work on its main thread.
+12-03 11:42:15.186 E/TaskPersister(  528): File error accessing recents directory (directory doesn't exist?).
+12-03 11:42:15.287 I/meteo   (10992): MeteoAlarm italy: 12927 caratteri, 8 voci, 4 valide, 1 per Forlì (regione=Emilia-Romagna, paese=Italy)
+12-03 11:42:15.401 I/meteo   (10992): aria pronta
+12-03 11:42:15.574 D/EGL_emulation(10992): app_time_stats: avg=328.83ms min=176.10ms max=577.15ms count=4
+12-03 11:42:15.581 I/meteo   (10992): allerte ufficiali: 1 per Forlì
+12-03 11:42:16.026 I/logd    (    0): logdr: UID=2000 GID=2000 PID=11056 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-03 11:42:17.085 D/ProfileInstaller(10992): Installing profile for com.caelumweather
+12-03 11:42:17.511 D/StatusBarIconController(  864): ignoring old pipeline callback because the new wifi icon is enabled
+12-03 11:42:18.489 D/StatusBarIconController(  864): ignoring old pipeline callbacks, because the new mobile icons are enabled
+12-03 11:42:18.494 D/EGL_emulation(  864): app_time_stats: avg=1701.84ms min=1.60ms max=4961.91ms count=3
+12-03 11:42:18.836 W/BpBinder(11060): Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-03 11:42:18.836 W/ProcessState(11060): Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-03 11:42:18.851 I/hwservicemanager(  154): getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+12-03 11:42:18.851 I/Gralloc4(11060): mapper 4.x is not supported
+12-03 11:42:19.120 I/servicemanager(    0): Could not find android.hardware.graphics.allocator.IAllocator/default in the VINTF manifest.
+12-03 11:42:19.180 I/ActivityManager(  528): Broadcasting: Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x400000 }
+12-03 11:42:19.181 I/ActivityManager(  528): Enqueued broadcast Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x400000 }: 0
+12-03 11:42:19.185 I/ActivityManager(  528): Broadcast completed: result=0
+12-03 11:42:19.186 I/MediaProvider( 1596): Begin Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x1400010 cmp=com.android.providers.media.module/com.android.providers.media.MediaService }
+12-03 11:42:19.189 W/ModernMediaScanner( 1596): Failed to visit /data/local/tmp/rel.png: java.nio.file.AccessDeniedException: /data/local/tmp/rel.png
+12-03 11:42:19.190 I/MediaProvider( 1596): Scanned internal due to REASON_DEMAND, found 0 items in 3ms, 0 inserts 0 updates 0 deletes
+12-03 11:42:19.190 I/MediaProvider( 1596): End Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x1400010 cmp=com.android.providers.media.module/com.android.providers.media.MediaService }
+12-03 11:42:19.458 W/audit   (    0): audit_lost=286 audit_rate_limit=5 audit_backlog_limit=64
+12-03 11:42:19.460 E/audit   (    0): rate limit exceeded
+12-03 11:42:19.184 W/com.android.providers.media.module( 1596): type=1400 audit(0.0:782): avc:  denied  { search } for  comm=4173796E635461736B202331 name="tmp" dev="dm-38" ino=65538 scontext=u:r:mediaprovider_app:s0:c124,c256,c512,c768 tcontext=u:object_r:shell_data_file:s0 tclass=dir permissive=0 app=com.android.providers.media.module
+12-03 11:42:19.184 W/com.android.providers.media.module( 1596): type=1400 audit(0.0:783): avc:  denied  { getattr } for  comm=4173796E635461736B202331 path="/data/local/tmp" dev="dm-38" ino=65538 scontext=u:r:mediaprovider_app:s0:c124,c256,c512,c768 tcontext=u:object_r:shell_data_file:s0 tclass=dir permissive=0 app=com.android.providers.media.module
+12-03 11:42:19.184 W/com.android.providers.media.module( 1596): type=1400 audit(0.0:784): avc:  denied  { search } for  comm=4173796E635461736B202331 name="tmp" dev="dm-38" ino=65538 scontext=u:r:mediaprovider_app:s0:c124,c256,c512,c768 tcontext=u:object_r:shell_data_file:s0 tclass=dir permissive=0 app=com.android.providers.media.module
+12-03 11:42:19.184 W/com.android.providers.media.module( 1596): type=1400 audit(0.0:785): avc:  denied  { getattr } for  comm=4173796E635461736B202331 path="/data/local/tmp" dev="dm-38" ino=65538 scontext=u:r:mediaprovider_app:s0:c124,c256,c512,c768 tcontext=u:object_r:shell_data_file:s0 tclass=dir permissive=0 app=com.android.providers.media.module
+12-03 11:42:19.184 W/com.android.providers.media.module( 1596): type=1400 audit(0.0:786): avc:  denied  { search } for  comm=4173796E635461736B202331 name="tmp" dev="dm-38" ino=65538 scontext=u:r:mediaprovider_app:s0:c124,c256,c512,c768 tcontext=u:object_r:shell_data_file:s0 tclass=dir permissive=0 app=com.android.providers.media.module
