@@ -1,120 +1,120 @@
-12-03 11:40:33.092 W/ActivityTaskManager(  528): Force removing ActivityRecord{652ade3 u0 com.caelumweather/.MainActivity t76 f}}: app died, no saved state
-12-03 11:40:33.131 W/WindowManager(  528): android.os.DeadObjectException
-12-03 11:40:33.219 W/WindowManager(  528): Exception thrown during dispatchAppVisibility Window{8eeb579 u0 com.caelumweather/com.caelumweather.MainActivity EXITING}
-12-03 11:40:33.219 W/WindowManager(  528): android.os.DeadObjectException
-12-03 11:40:34.531 I/meteo   ( 9921): agganci: ora=12 sezione=-1 meteo=-1 nuvolosita=-1 polline=-1 allerta=-1 impostazioni=true legali=false cattura=true
-12-03 11:40:36.543 I/meteo   ( 9921): previsione pronta: 24 ore
-12-03 11:40:37.290 I/meteo   ( 9921): aria pronta
-12-03 11:40:37.436 I/meteo   ( 9921): MeteoAlarm italy: 12927 caratteri, 8 voci, 4 valide, 1 per Forlì (regione=Emilia-Romagna, paese=Italy)
-12-03 11:40:37.602 I/meteo   ( 9921): allerte ufficiali: 1 per Forlì
-12-03 11:40:41.729 W/ModernMediaScanner( 1596): Failed to visit /data/local/tmp/shot.png: java.nio.file.AccessDeniedException: /data/local/tmp/shot.png
-12-03 11:40:41.770 W/ActivityTaskManager(  528): Force removing ActivityRecord{cc6d3c4 u0 com.caelumweather/.MainActivity t77 f}}: app died, no saved state
-12-03 11:40:41.793 W/WindowManager(  528): android.os.DeadObjectException
-12-03 11:40:41.793 W/WindowManager(  528): 	at com.android.server.wm.WindowState$DeathRecipient.binderDied(WindowState.java:2929)
-12-03 11:40:41.793 W/WindowManager(  528): 	at android.os.IBinder$DeathRecipient.binderDied(IBinder.java:319)
-12-03 11:40:41.908 W/WindowManager(  528): android.os.DeadObjectException
-12-03 11:40:41.922 W/WindowManager(  528): Exception thrown during dispatchAppVisibility Window{30ef142 u0 com.caelumweather/com.caelumweather.MainActivity EXITING}
-12-03 11:40:41.922 W/WindowManager(  528): android.os.DeadObjectException
-12-03 11:40:43.309 I/meteo   (10014): agganci: ora=12 sezione=-1 meteo=-1 nuvolosita=-1 polline=-1 allerta=-1 impostazioni=false legali=true cattura=true
-12-03 11:40:45.200 I/meteo   (10014): previsione pronta: 24 ore
-12-03 11:40:45.944 I/meteo   (10014): MeteoAlarm italy: 12927 caratteri, 8 voci, 4 valide, 1 per Forlì (regione=Emilia-Romagna, paese=Italy)
-12-03 11:40:45.975 I/meteo   (10014): aria pronta
-12-03 11:40:46.119 I/meteo   (10014): allerte ufficiali: 1 per Forlì
-12-03 11:40:50.423 W/ModernMediaScanner( 1596): Failed to visit /data/local/tmp/shot.png: java.nio.file.AccessDeniedException: /data/local/tmp/shot.png
-12-03 11:40:50.480 W/ActivityTaskManager(  528): Force removing ActivityRecord{8ef176f u0 com.caelumweather/.MainActivity t78 f}}: app died, no saved state
-12-03 11:40:50.511 W/WindowManager(  528): android.os.DeadObjectException
-12-03 11:40:50.624 W/WindowManager(  528): Exception thrown during dispatchAppVisibility Window{585dde5 u0 com.caelumweather/com.caelumweather.MainActivity EXITING}
-12-03 11:40:50.624 W/WindowManager(  528): android.os.DeadObjectException
-12-03 11:40:51.891 I/meteo   (10109): agganci: ora=2 sezione=0 meteo=-1 nuvolosita=-1 polline=-1 allerta=-1 impostazioni=false legali=false cattura=true
-12-03 11:40:54.384 I/meteo   (10109): previsione pronta: 24 ore
-12-03 11:40:55.087 I/meteo   (10109): MeteoAlarm italy: 12927 caratteri, 8 voci, 4 valide, 1 per Forlì (regione=Emilia-Romagna, paese=Italy)
-12-03 11:40:55.937 I/meteo   (10109): aria pronta
-12-03 11:40:55.937 I/meteo   (10109): allerte ufficiali: 1 per Forlì
-12-03 11:40:59.156 W/ModernMediaScanner( 1596): Failed to visit /data/local/tmp/shot.png: java.nio.file.AccessDeniedException: /data/local/tmp/shot.png
-12-03 11:40:59.215 W/ActivityTaskManager(  528): Force removing ActivityRecord{66f9b59 u0 com.caelumweather/.MainActivity t79 f}}: app died, no saved state
-12-03 11:40:59.253 W/WindowManager(  528): android.os.DeadObjectException
-12-03 11:40:59.367 W/WindowManager(  528): Exception thrown during dispatchAppVisibility Window{f71c1df u0 com.caelumweather/com.caelumweather.MainActivity EXITING}
-12-03 11:40:59.367 W/WindowManager(  528): android.os.DeadObjectException
-12-03 11:41:00.651 I/meteo   (10202): agganci: ora=2 sezione=1 meteo=-1 nuvolosita=-1 polline=-1 allerta=-1 impostazioni=false legali=false cattura=true
-12-03 11:41:03.154 I/meteo   (10202): previsione pronta: 24 ore
-12-03 11:41:03.232 I/m.caelumweather(10202): Compiler allocated 5898KB to compile kotlin.Unit com.caelumweather.ui.sala.rooms.SalaPioggiaKt.SalaPioggiaScreen$lambda$10(java.util.List, com.caelumweather.ui.sala.SalaPalette, java.util.List, com.caelumweather.data.HourForecast, com.caelumweather.ui.UiState, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function0, boolean, java.lang.String, double, androidx.compose.runtime.MutableIntState, boolean, com.caelumweather.ui.motion.VibrazioniMeteo, java.util.List, double, int, kotlin.jvm.functions.Function1, androidx.compose.foundation.layout.ColumnScope, androidx.compose.runtime.Composer, int)
-12-03 11:41:03.820 I/meteo   (10202): MeteoAlarm italy: 12927 caratteri, 8 voci, 4 valide, 1 per Forlì (regione=Emilia-Romagna, paese=Italy)
-12-03 11:41:04.581 I/meteo   (10202): aria pronta
-12-03 11:41:04.582 I/meteo   (10202): allerte ufficiali: 1 per Forlì
-12-03 11:41:07.885 W/ModernMediaScanner( 1596): Failed to visit /data/local/tmp/shot.png: java.nio.file.AccessDeniedException: /data/local/tmp/shot.png
-12-03 11:41:07.938 W/ActivityTaskManager(  528): Force removing ActivityRecord{5e1b7f0 u0 com.caelumweather/.MainActivity t80 f}}: app died, no saved state
-12-03 11:41:07.959 W/WindowManager(  528): android.os.DeadObjectException
-12-03 11:41:07.959 W/WindowManager(  528): 	at com.android.server.wm.WindowState$DeathRecipient.binderDied(WindowState.java:2929)
-12-03 11:41:07.959 W/WindowManager(  528): 	at android.os.IBinder$DeathRecipient.binderDied(IBinder.java:319)
-12-03 11:41:08.089 W/WindowManager(  528): Exception thrown during dispatchAppVisibility Window{82b3768 u0 com.caelumweather/com.caelumweather.MainActivity EXITING}
-12-03 11:41:08.089 W/WindowManager(  528): android.os.DeadObjectException
-12-03 11:41:09.321 I/meteo   (10295): agganci: ora=2 sezione=2 meteo=-1 nuvolosita=-1 polline=-1 allerta=-1 impostazioni=false legali=false cattura=true
-12-03 11:41:12.167 I/meteo   (10295): previsione pronta: 24 ore
-12-03 11:41:12.904 I/meteo   (10295): MeteoAlarm italy: 12927 caratteri, 8 voci, 4 valide, 1 per Forlì (regione=Emilia-Romagna, paese=Italy)
-12-03 11:41:13.231 I/meteo   (10295): aria pronta
-12-03 11:41:13.244 I/meteo   (10295): allerte ufficiali: 1 per Forlì
-12-03 11:41:16.695 W/ModernMediaScanner( 1596): Failed to visit /data/local/tmp/shot.png: java.nio.file.AccessDeniedException: /data/local/tmp/shot.png
-12-03 11:41:16.753 W/ActivityTaskManager(  528): Force removing ActivityRecord{7913c7d u0 com.caelumweather/.MainActivity t81 f}}: app died, no saved state
-12-03 11:41:16.794 W/WindowManager(  528): android.os.DeadObjectException
-12-03 11:41:16.904 W/WindowManager(  528): Exception thrown during dispatchAppVisibility Window{b87b3a3 u0 com.caelumweather/com.caelumweather.MainActivity EXITING}
-12-03 11:41:16.904 W/WindowManager(  528): android.os.DeadObjectException
-12-03 11:41:18.114 I/meteo   (10389): agganci: ora=2 sezione=3 meteo=-1 nuvolosita=-1 polline=-1 allerta=-1 impostazioni=false legali=false cattura=true
-12-03 11:41:20.636 I/meteo   (10389): previsione pronta: 24 ore
-12-03 11:41:21.244 I/meteo   (10389): MeteoAlarm italy: 12927 caratteri, 8 voci, 4 valide, 1 per Forlì (regione=Emilia-Romagna, paese=Italy)
-12-03 11:41:21.894 I/meteo   (10389): aria pronta
-12-03 11:41:21.894 I/meteo   (10389): allerte ufficiali: 1 per Forlì
-12-03 11:41:25.460 W/ModernMediaScanner( 1596): Failed to visit /data/local/tmp/shot.png: java.nio.file.AccessDeniedException: /data/local/tmp/shot.png
-12-03 11:41:25.516 W/ActivityTaskManager(  528): Force removing ActivityRecord{c85a4ea u0 com.caelumweather/.MainActivity t82 f}}: app died, no saved state
-12-03 11:41:25.542 W/WindowManager(  528): android.os.DeadObjectException
-12-03 11:41:25.542 W/WindowManager(  528): 	at com.android.server.wm.WindowState$DeathRecipient.binderDied(WindowState.java:2929)
-12-03 11:41:25.542 W/WindowManager(  528): 	at android.os.IBinder$DeathRecipient.binderDied(IBinder.java:319)
-12-03 11:41:25.668 W/WindowManager(  528): android.os.DeadObjectException
-12-03 11:41:25.669 W/WindowManager(  528): Exception thrown during dispatchAppVisibility Window{6bd897 u0 com.caelumweather/com.caelumweather.MainActivity EXITING}
-12-03 11:41:25.669 W/WindowManager(  528): android.os.DeadObjectException
-12-03 11:41:26.819 I/meteo   (10483): agganci: ora=2 sezione=4 meteo=-1 nuvolosita=-1 polline=-1 allerta=-1 impostazioni=false legali=false cattura=true
-12-03 11:41:29.568 I/meteo   (10483): previsione pronta: 24 ore
-12-03 11:41:30.162 I/meteo   (10483): MeteoAlarm italy: 12927 caratteri, 8 voci, 4 valide, 1 per Forlì (regione=Emilia-Romagna, paese=Italy)
-12-03 11:41:30.881 I/meteo   (10483): allerte ufficiali: 1 per Forlì
-12-03 11:41:30.885 I/meteo   (10483): aria pronta
-12-03 11:41:34.169 W/ModernMediaScanner( 1596): Failed to visit /data/local/tmp/shot.png: java.nio.file.AccessDeniedException: /data/local/tmp/shot.png
-12-03 11:41:34.238 W/ActivityTaskManager(  528): Force removing ActivityRecord{30e26ba u0 com.caelumweather/.MainActivity t83 f}}: app died, no saved state
-12-03 11:41:34.256 W/WindowManager(  528): android.os.DeadObjectException
-12-03 11:41:34.394 W/WindowManager(  528): Exception thrown during dispatchAppVisibility Window{74c9d09 u0 com.caelumweather/com.caelumweather.MainActivity EXITING}
-12-03 11:41:34.394 W/WindowManager(  528): android.os.DeadObjectException
-12-03 11:41:35.589 I/meteo   (10577): agganci: ora=2 sezione=5 meteo=-1 nuvolosita=-1 polline=-1 allerta=-1 impostazioni=false legali=false cattura=true
-12-03 11:41:38.034 I/meteo   (10577): previsione pronta: 24 ore
-12-03 11:41:38.609 I/meteo   (10577): MeteoAlarm italy: 12927 caratteri, 8 voci, 4 valide, 1 per Forlì (regione=Emilia-Romagna, paese=Italy)
-12-03 11:41:39.479 I/meteo   (10577): allerte ufficiali: 1 per Forlì
-12-03 11:41:39.480 I/meteo   (10577): aria pronta
-12-03 11:41:42.948 W/ModernMediaScanner( 1596): Failed to visit /data/local/tmp/shot.png: java.nio.file.AccessDeniedException: /data/local/tmp/shot.png
-12-03 11:41:43.006 W/ActivityTaskManager(  528): Force removing ActivityRecord{5b7753d u0 com.caelumweather/.MainActivity t84 f}}: app died, no saved state
-12-03 11:41:43.032 W/WindowManager(  528): android.os.DeadObjectException
-12-03 11:41:43.172 W/WindowManager(  528): Exception thrown during dispatchAppVisibility Window{c7eb9bf u0 com.caelumweather/com.caelumweather.MainActivity EXITING}
-12-03 11:41:43.172 W/WindowManager(  528): android.os.DeadObjectException
-12-03 11:41:44.343 I/meteo   (10671): agganci: ora=2 sezione=-1 meteo=-1 nuvolosita=-1 polline=-1 allerta=-1 impostazioni=false legali=false cattura=true
-12-03 11:41:46.884 I/meteo   (10671): previsione pronta: 24 ore
-12-03 11:41:47.447 I/meteo   (10671): MeteoAlarm italy: 12927 caratteri, 8 voci, 4 valide, 1 per Forlì (regione=Emilia-Romagna, paese=Italy)
-12-03 11:41:48.442 I/meteo   (10671): allerte ufficiali: 1 per Forlì
-12-03 11:41:48.442 I/meteo   (10671): aria pronta
-12-03 11:41:52.543 W/ModernMediaScanner( 1596): Failed to visit /data/local/tmp/shot.png: java.nio.file.AccessDeniedException: /data/local/tmp/shot.png
-12-03 11:41:52.597 W/ActivityTaskManager(  528): Force removing ActivityRecord{6db4376 u0 com.caelumweather/.MainActivity t85 f}}: app died, no saved state
-12-03 11:41:52.633 W/WindowManager(  528): android.os.DeadObjectException
-12-03 11:41:52.702 W/WindowManager(  528): Exception thrown during dispatchAppVisibility Window{6e3fe44 u0 com.caelumweather/com.caelumweather.MainActivity EXITING}
-12-03 11:41:52.702 W/WindowManager(  528): android.os.DeadObjectException
-12-03 11:41:54.213 I/meteo   (10765): agganci: ora=2 sezione=-1 meteo=-1 nuvolosita=-1 polline=-1 allerta=-1 impostazioni=true legali=false cattura=true
-12-03 11:41:55.861 I/meteo   (10765): previsione pronta: 24 ore
-12-03 11:41:56.633 I/meteo   (10765): MeteoAlarm italy: 12927 caratteri, 8 voci, 4 valide, 1 per Forlì (regione=Emilia-Romagna, paese=Italy)
-12-03 11:41:56.657 I/meteo   (10765): aria pronta
-12-03 11:41:56.799 I/meteo   (10765): allerte ufficiali: 1 per Forlì
-12-03 11:42:00.250 W/ModernMediaScanner( 1596): Failed to visit /data/local/tmp/shot.png: java.nio.file.AccessDeniedException: /data/local/tmp/shot.png
-12-03 11:42:00.306 W/ActivityTaskManager(  528): Force removing ActivityRecord{7649c07 u0 com.caelumweather/.MainActivity t86 f}}: app died, no saved state
-12-03 11:42:00.356 W/WindowManager(  528): android.os.DeadObjectException
-12-03 11:42:00.459 W/WindowManager(  528): android.os.DeadObjectException
-12-03 11:42:00.462 W/WindowManager(  528): Exception thrown during dispatchAppVisibility Window{d54bc3d u0 com.caelumweather/com.caelumweather.MainActivity EXITING}
-12-03 11:42:00.462 W/WindowManager(  528): android.os.DeadObjectException
-12-03 11:42:01.669 I/meteo   (10859): agganci: ora=2 sezione=-1 meteo=-1 nuvolosita=-1 polline=-1 allerta=-1 impostazioni=false legali=true cattura=true
-12-03 11:42:03.823 I/meteo   (10859): previsione pronta: 24 ore
-12-03 11:42:04.622 I/meteo   (10859): aria pronta
-12-03 11:42:04.674 I/meteo   (10859): MeteoAlarm italy: 12927 caratteri, 8 voci, 4 valide, 1 per Forlì (regione=Emilia-Romagna, paese=Italy)
-12-03 11:42:04.919 I/meteo   (10859): allerte ufficiali: 1 per Forlì
-12-03 11:42:08.813 W/ModernMediaScanner( 1596): Failed to visit /data/local/tmp/shot.png: java.nio.file.AccessDeniedException: /data/local/tmp/shot.png
+12-03 11:59:08.156 I/meteo   ( 9493): agganci: ora=12 sezione=5 meteo=-1 nuvolosita=-1 polline=-1 allerta=-1 impostazioni=false legali=false cattura=true
+12-03 11:59:11.016 I/meteo   ( 9493): previsione pronta: 24 ore
+12-03 11:59:11.481 I/meteo   ( 9493): MeteoAlarm italy: 12927 caratteri, 8 voci, 4 valide, 1 per Forlì (regione=Emilia-Romagna, paese=Italy)
+12-03 11:59:11.574 I/meteo   ( 9493): aria pronta
+12-03 11:59:11.949 I/meteo   ( 9493): allerte ufficiali: 1 per Forlì
+12-03 11:59:15.458 W/ModernMediaScanner( 1571): Failed to visit /data/local/tmp/shot.png: java.nio.file.AccessDeniedException: /data/local/tmp/shot.png
+12-03 11:59:15.531 W/ActivityTaskManager(  534): Force removing ActivityRecord{d64590f u0 com.caelumweather/.MainActivity t75 f}}: app died, no saved state
+12-03 11:59:15.583 W/WindowManager(  534): android.os.DeadObjectException
+12-03 11:59:15.648 W/WindowManager(  534): Exception thrown during dispatchAppVisibility Window{781d885 u0 com.caelumweather/com.caelumweather.MainActivity EXITING}
+12-03 11:59:15.648 W/WindowManager(  534): android.os.DeadObjectException
+12-03 11:59:15.650 W/WindowManager(  534): android.os.DeadObjectException
+12-03 11:59:16.919 I/meteo   ( 9586): agganci: ora=12 sezione=-1 meteo=-1 nuvolosita=-1 polline=-1 allerta=-1 impostazioni=false legali=false cattura=true
+12-03 11:59:19.774 I/meteo   ( 9586): previsione pronta: 24 ore
+12-03 11:59:20.218 I/meteo   ( 9586): MeteoAlarm italy: 12927 caratteri, 8 voci, 4 valide, 1 per Forlì (regione=Emilia-Romagna, paese=Italy)
+12-03 11:59:20.623 I/meteo   ( 9586): aria pronta
+12-03 11:59:20.623 I/meteo   ( 9586): allerte ufficiali: 1 per Forlì
+12-03 11:59:25.140 W/ModernMediaScanner( 1571): Failed to visit /data/local/tmp/shot.png: java.nio.file.AccessDeniedException: /data/local/tmp/shot.png
+12-03 11:59:25.193 W/ActivityTaskManager(  534): Force removing ActivityRecord{5fa8dc1 u0 com.caelumweather/.MainActivity t76 f}}: app died, no saved state
+12-03 11:59:25.222 W/WindowManager(  534): android.os.DeadObjectException
+12-03 11:59:25.299 W/WindowManager(  534): Exception thrown during dispatchAppVisibility Window{f0f0552 u0 com.caelumweather/com.caelumweather.MainActivity EXITING}
+12-03 11:59:25.299 W/WindowManager(  534): android.os.DeadObjectException
+12-03 11:59:26.471 I/meteo   ( 9680): agganci: ora=12 sezione=-1 meteo=-1 nuvolosita=-1 polline=-1 allerta=-1 impostazioni=true legali=false cattura=true
+12-03 11:59:28.467 I/meteo   ( 9680): previsione pronta: 24 ore
+12-03 11:59:28.917 I/meteo   ( 9680): MeteoAlarm italy: 12927 caratteri, 8 voci, 4 valide, 1 per Forlì (regione=Emilia-Romagna, paese=Italy)
+12-03 11:59:28.994 I/meteo   ( 9680): aria pronta
+12-03 11:59:29.156 I/meteo   ( 9680): allerte ufficiali: 1 per Forlì
+12-03 11:59:33.706 W/ModernMediaScanner( 1571): Failed to visit /data/local/tmp/shot.png: java.nio.file.AccessDeniedException: /data/local/tmp/shot.png
+12-03 11:59:33.757 W/ActivityTaskManager(  534): Force removing ActivityRecord{c1536a u0 com.caelumweather/.MainActivity t77 f}}: app died, no saved state
+12-03 11:59:33.774 W/WindowManager(  534): android.os.DeadObjectException
+12-03 11:59:33.854 W/WindowManager(  534): Exception thrown during dispatchAppVisibility Window{e94aa35 u0 com.caelumweather/com.caelumweather.MainActivity EXITING}
+12-03 11:59:33.854 W/WindowManager(  534): android.os.DeadObjectException
+12-03 11:59:35.102 I/meteo   ( 9773): agganci: ora=12 sezione=-1 meteo=-1 nuvolosita=-1 polline=-1 allerta=-1 impostazioni=false legali=true cattura=true
+12-03 11:59:37.110 I/meteo   ( 9773): previsione pronta: 24 ore
+12-03 11:59:37.572 I/meteo   ( 9773): MeteoAlarm italy: 12927 caratteri, 8 voci, 4 valide, 1 per Forlì (regione=Emilia-Romagna, paese=Italy)
+12-03 11:59:37.737 I/meteo   ( 9773): allerte ufficiali: 1 per Forlì
+12-03 11:59:41.385 W/ModernMediaScanner( 1571): Failed to visit /data/local/tmp/shot.png: java.nio.file.AccessDeniedException: /data/local/tmp/shot.png
+12-03 11:59:41.449 W/ActivityTaskManager(  534): Force removing ActivityRecord{99b0be2 u0 com.caelumweather/.MainActivity t78 f}}: app died, no saved state
+12-03 11:59:41.485 W/WindowManager(  534): android.os.DeadObjectException
+12-03 11:59:41.570 W/WindowManager(  534): Exception thrown during dispatchAppVisibility Window{aa4090 u0 com.caelumweather/com.caelumweather.MainActivity EXITING}
+12-03 11:59:41.570 W/WindowManager(  534): android.os.DeadObjectException
+12-03 11:59:42.792 I/meteo   ( 9863): agganci: ora=2 sezione=0 meteo=-1 nuvolosita=-1 polline=-1 allerta=-1 impostazioni=false legali=false cattura=true
+12-03 11:59:45.830 I/meteo   ( 9863): previsione pronta: 24 ore
+12-03 11:59:46.305 I/meteo   ( 9863): MeteoAlarm italy: 12927 caratteri, 8 voci, 4 valide, 1 per Forlì (regione=Emilia-Romagna, paese=Italy)
+12-03 11:59:47.064 I/meteo   ( 9863): allerte ufficiali: 1 per Forlì
+12-03 11:59:50.221 W/ModernMediaScanner( 1571): Failed to visit /data/local/tmp/shot.png: java.nio.file.AccessDeniedException: /data/local/tmp/shot.png
+12-03 11:59:50.282 W/ActivityTaskManager(  534): Force removing ActivityRecord{f864114 u0 com.caelumweather/.MainActivity t79 f}}: app died, no saved state
+12-03 11:59:50.317 W/WindowManager(  534): android.os.DeadObjectException
+12-03 11:59:50.427 W/WindowManager(  534): Exception thrown during dispatchAppVisibility Window{d840f12 u0 com.caelumweather/com.caelumweather.MainActivity EXITING}
+12-03 11:59:50.427 W/WindowManager(  534): android.os.DeadObjectException
+12-03 11:59:51.694 I/meteo   ( 9957): agganci: ora=2 sezione=1 meteo=-1 nuvolosita=-1 polline=-1 allerta=-1 impostazioni=false legali=false cattura=true
+12-03 11:59:54.495 I/meteo   ( 9957): previsione pronta: 24 ore
+12-03 11:59:54.770 I/m.caelumweather( 9957): Compiler allocated 5898KB to compile kotlin.Unit com.caelumweather.ui.sala.rooms.SalaPioggiaKt.SalaPioggiaScreen$lambda$10(java.util.List, com.caelumweather.ui.sala.SalaPalette, java.util.List, com.caelumweather.data.HourForecast, com.caelumweather.ui.UiState, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function0, boolean, java.lang.String, double, androidx.compose.runtime.MutableIntState, boolean, com.caelumweather.ui.motion.VibrazioniMeteo, java.util.List, double, int, kotlin.jvm.functions.Function1, androidx.compose.foundation.layout.ColumnScope, androidx.compose.runtime.Composer, int)
+12-03 11:59:55.104 I/meteo   ( 9957): MeteoAlarm italy: 12927 caratteri, 8 voci, 4 valide, 1 per Forlì (regione=Emilia-Romagna, paese=Italy)
+12-03 11:59:56.113 I/meteo   ( 9957): aria pronta
+12-03 11:59:56.113 I/meteo   ( 9957): allerte ufficiali: 1 per Forlì
+12-03 11:59:59.174 W/ModernMediaScanner( 1571): Failed to visit /data/local/tmp/shot.png: java.nio.file.AccessDeniedException: /data/local/tmp/shot.png
+12-03 11:59:59.221 W/ActivityTaskManager(  534): Force removing ActivityRecord{786451e u0 com.caelumweather/.MainActivity t80 f}}: app died, no saved state
+12-03 11:59:59.254 W/WindowManager(  534): android.os.DeadObjectException
+12-03 11:59:59.328 W/WindowManager(  534): Exception thrown during dispatchAppVisibility Window{9db8b56 u0 com.caelumweather/com.caelumweather.MainActivity EXITING}
+12-03 11:59:59.328 W/WindowManager(  534): android.os.DeadObjectException
+12-03 11:59:59.330 W/WindowManager(  534): android.os.DeadObjectException
+12-03 12:00:00.515 I/meteo   (10049): agganci: ora=2 sezione=2 meteo=-1 nuvolosita=-1 polline=-1 allerta=-1 impostazioni=false legali=false cattura=true
+12-03 12:00:03.929 I/meteo   (10049): previsione pronta: 24 ore
+12-03 12:00:05.097 I/meteo   (10049): aria pronta
+12-03 12:00:08.885 W/ModernMediaScanner( 1571): Failed to visit /data/local/tmp/shot.png: java.nio.file.AccessDeniedException: /data/local/tmp/shot.png
+12-03 12:00:08.953 W/ActivityTaskManager(  534): Force removing ActivityRecord{50b5e8f u0 com.caelumweather/.MainActivity t81 f}}: app died, no saved state
+12-03 12:00:08.982 W/WindowManager(  534): android.os.DeadObjectException
+12-03 12:00:08.982 W/WindowManager(  534): 	at com.android.server.wm.WindowState$DeathRecipient.binderDied(WindowState.java:2929)
+12-03 12:00:08.982 W/WindowManager(  534): 	at android.os.IBinder$DeathRecipient.binderDied(IBinder.java:319)
+12-03 12:00:09.074 W/WindowManager(  534): Exception thrown during dispatchAppVisibility Window{190da05 u0 com.caelumweather/com.caelumweather.MainActivity EXITING}
+12-03 12:00:09.074 W/WindowManager(  534): android.os.DeadObjectException
+12-03 12:00:10.329 I/meteo   (10147): agganci: ora=2 sezione=3 meteo=-1 nuvolosita=-1 polline=-1 allerta=-1 impostazioni=false legali=false cattura=true
+12-03 12:00:13.190 I/meteo   (10147): previsione pronta: 24 ore
+12-03 12:00:17.648 W/ModernMediaScanner( 1571): Failed to visit /data/local/tmp/shot.png: java.nio.file.AccessDeniedException: /data/local/tmp/shot.png
+12-03 12:00:17.699 W/ActivityTaskManager(  534): Force removing ActivityRecord{5c0ba40 u0 com.caelumweather/.MainActivity t82 f}}: app died, no saved state
+12-03 12:00:17.722 W/WindowManager(  534): android.os.DeadObjectException
+12-03 12:00:17.829 W/WindowManager(  534): android.os.DeadObjectException
+12-03 12:00:17.834 W/WindowManager(  534): Exception thrown during dispatchAppVisibility Window{dd6b01e u0 com.caelumweather/com.caelumweather.MainActivity EXITING}
+12-03 12:00:17.834 W/WindowManager(  534): android.os.DeadObjectException
+12-03 12:00:19.050 I/meteo   (10241): agganci: ora=2 sezione=4 meteo=-1 nuvolosita=-1 polline=-1 allerta=-1 impostazioni=false legali=false cattura=true
+12-03 12:00:21.964 I/meteo   (10241): previsione pronta: 24 ore
+12-03 12:00:23.510 I/meteo   (10241): aria pronta
+12-03 12:00:26.379 W/ModernMediaScanner( 1571): Failed to visit /data/local/tmp/shot.png: java.nio.file.AccessDeniedException: /data/local/tmp/shot.png
+12-03 12:00:26.448 W/ActivityTaskManager(  534): Force removing ActivityRecord{63096ea u0 com.caelumweather/.MainActivity t83 f}}: app died, no saved state
+12-03 12:00:26.482 W/WindowManager(  534): android.os.DeadObjectException
+12-03 12:00:26.568 W/WindowManager(  534): Exception thrown during dispatchAppVisibility Window{8cbdad8 u0 com.caelumweather/com.caelumweather.MainActivity EXITING}
+12-03 12:00:26.568 W/WindowManager(  534): android.os.DeadObjectException
+12-03 12:00:27.758 I/meteo   (10334): agganci: ora=2 sezione=5 meteo=-1 nuvolosita=-1 polline=-1 allerta=-1 impostazioni=false legali=false cattura=true
+12-03 12:00:30.647 I/meteo   (10334): previsione pronta: 24 ore
+12-03 12:00:35.140 W/ModernMediaScanner( 1571): Failed to visit /data/local/tmp/shot.png: java.nio.file.AccessDeniedException: /data/local/tmp/shot.png
+12-03 12:00:35.201 W/ActivityTaskManager(  534): Force removing ActivityRecord{704814f u0 com.caelumweather/.MainActivity t84 f}}: app died, no saved state
+12-03 12:00:35.240 W/WindowManager(  534): android.os.DeadObjectException
+12-03 12:00:35.318 W/WindowManager(  534): Exception thrown during dispatchAppVisibility Window{216fac5 u0 com.caelumweather/com.caelumweather.MainActivity EXITING}
+12-03 12:00:35.318 W/WindowManager(  534): android.os.DeadObjectException
+12-03 12:00:36.541 I/meteo   (10427): agganci: ora=2 sezione=-1 meteo=-1 nuvolosita=-1 polline=-1 allerta=-1 impostazioni=false legali=false cattura=true
+12-03 12:00:39.578 I/meteo   (10427): previsione pronta: 24 ore
+12-03 12:00:40.679 I/meteo   (10427): MeteoAlarm italy: 12927 caratteri, 8 voci, 4 valide, 1 per Forlì (regione=Emilia-Romagna, paese=Italy)
+12-03 12:00:41.462 I/meteo   (10427): allerte ufficiali: 1 per Forlì
+12-03 12:00:45.835 W/ModernMediaScanner( 1571): Failed to visit /data/local/tmp/shot.png: java.nio.file.AccessDeniedException: /data/local/tmp/shot.png
+12-03 12:00:45.872 W/ActivityTaskManager(  534): Force removing ActivityRecord{c7bc2a6 u0 com.caelumweather/.MainActivity t85 f}}: app died, no saved state
+12-03 12:00:45.903 W/WindowManager(  534): android.os.DeadObjectException
+12-03 12:00:45.993 W/WindowManager(  534): android.os.DeadObjectException
+12-03 12:00:45.994 W/WindowManager(  534): Exception thrown during dispatchAppVisibility Window{90815de u0 com.caelumweather/com.caelumweather.MainActivity EXITING}
+12-03 12:00:45.994 W/WindowManager(  534): android.os.DeadObjectException
+12-03 12:00:47.210 I/meteo   (10522): agganci: ora=2 sezione=-1 meteo=-1 nuvolosita=-1 polline=-1 allerta=-1 impostazioni=true legali=false cattura=true
+12-03 12:00:49.230 I/meteo   (10522): previsione pronta: 24 ore
+12-03 12:00:49.840 I/meteo   (10522): MeteoAlarm italy: 12927 caratteri, 8 voci, 4 valide, 1 per Forlì (regione=Emilia-Romagna, paese=Italy)
+12-03 12:00:49.964 I/meteo   (10522): aria pronta
+12-03 12:00:50.093 I/meteo   (10522): allerte ufficiali: 1 per Forlì
+12-03 12:00:54.491 W/ModernMediaScanner( 1571): Failed to visit /data/local/tmp/shot.png: java.nio.file.AccessDeniedException: /data/local/tmp/shot.png
+12-03 12:00:54.544 W/ActivityTaskManager(  534): Force removing ActivityRecord{b2a58aa u0 com.caelumweather/.MainActivity t86 f}}: app died, no saved state
+12-03 12:00:54.599 W/WindowManager(  534): android.os.DeadObjectException
+12-03 12:00:54.640 W/WindowManager(  534): android.os.DeadObjectException
+12-03 12:00:54.663 W/WindowManager(  534): Exception thrown during dispatchAppVisibility Window{820b298 u0 com.caelumweather/com.caelumweather.MainActivity EXITING}
+12-03 12:00:54.663 W/WindowManager(  534): android.os.DeadObjectException
+12-03 12:00:55.860 I/meteo   (10618): agganci: ora=2 sezione=-1 meteo=-1 nuvolosita=-1 polline=-1 allerta=-1 impostazioni=false legali=true cattura=true
+12-03 12:00:57.867 I/meteo   (10618): previsione pronta: 24 ore
+12-03 12:00:58.519 I/meteo   (10618): MeteoAlarm italy: 12927 caratteri, 8 voci, 4 valide, 1 per Forlì (regione=Emilia-Romagna, paese=Italy)
+12-03 12:00:58.748 I/meteo   (10618): allerte ufficiali: 1 per Forlì
+12-03 12:01:02.231 W/ModernMediaScanner( 1571): Failed to visit /data/local/tmp/shot.png: java.nio.file.AccessDeniedException: /data/local/tmp/shot.png
