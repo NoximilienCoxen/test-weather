@@ -136,7 +136,7 @@ private val mareJson = Json {
  */
 internal fun parseMare(body: String): Mare? {
     val dto = mareJson.decodeFromString<MareDto>(body)
-    if (dto.error == true) error(dto.reason ?: "Open-Meteo (mare) ha risposto con un errore")
+    if (dto.error == true) erroreOpenMeteo(dto.reason, "Open-Meteo (mare)")
     val h = dto.hourly ?: return null
     val ore = h.time.mapIndexedNotNull { i, iso ->
         val quando = runCatching { LocalDateTime.parse(iso) }.getOrNull() ?: return@mapIndexedNotNull null

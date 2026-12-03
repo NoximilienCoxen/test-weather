@@ -19,6 +19,8 @@ data class Place(
     val country: String? = null,
     val latitude: Double,
     val longitude: Double,
+    /** Codice ISO del paese (IT, DE...), quando la fonte lo da'. */
+    val countryCode: String? = null,
 ) {
     /** Riga di dettaglio sotto al nome nella lista dei risultati. */
     val detail: String get() = listOfNotNull(admin, country).joinToString(", ")
@@ -32,6 +34,7 @@ data class Place(
             country = tr("Italia", "Italy", "Italien", "Italie", "Italia"),
             latitude = 44.2226,
             longitude = 12.0407,
+            countryCode = "IT",
         )
 
         /**
@@ -58,12 +61,6 @@ data class Place(
 
 /** Chiave stabile per confronti e chiavi di lista, senza portarsi dietro un id. */
 val Place.key: String get() = "$name$latitude$longitude"
-
-// **Qui c'era `Place.isItaly`, coi suoi due rettangoli di coordinate.**
-// Non la chiamava nessuno, ed era gia' scritto: `CONTESTO.md` sezione 7 la
-// segnala come inutilizzata da parecchio, e nel frattempo era rimasta li'.
-// Chi dovesse riscriverla sappia che i dati di Open-Meteo non portano un
-// codice ISO del paese: era per questo che finiva a confrontare rettangoli.
 
 /**
  * Vero se le coordinate sono due numeri veri.

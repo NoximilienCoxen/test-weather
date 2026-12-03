@@ -63,7 +63,7 @@ class AllerteUfficialiWorker(contesto: Context, parametri: WorkerParameters) : C
         val allerte = WeatherAlertsRepository(posto).load().getOrElse { errore ->
             // Fuori da cio' che le fonti coprono non c'e' niente da chiedere,
             // e riprovare non cambierebbe la risposta.
-            return if (errore is WeatherAlertsRepository.OutOfCoverage) Result.success() else Result.retry()
+            return if (errore is WeatherAlertsRepository.OutOfCoverage) Result.success() else ritentaSeServe(errore)
         }
 
         val memoria = contesto.getSharedPreferences(MEMORIA, Context.MODE_PRIVATE)

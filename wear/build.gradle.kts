@@ -100,9 +100,10 @@ android {
             // `app/proguard-rules.pro`). Si accende quando l'orologio avra' un
             // percorso di rilascio che qualcuno ha davvero provato.
             isMinifyEnabled = false
-            // Con la chiave di caricamento, quella; senza, la chiave di debug
-            // come prima. Sempre la stessa di `app`.
-            signingConfig = signingConfigs.getByName(if (firmaDiRilascio) "release" else "debug")
+            // Con la chiave di caricamento, quella (la stessa di `app`); senza,
+            // non firmata come il telefono: un bundle firmato con la chiave di
+            // debug lo store lo rifiuta, e sembrerebbe pronto.
+            if (firmaDiRilascio) signingConfig = signingConfigs.getByName("release")
         }
     }
 

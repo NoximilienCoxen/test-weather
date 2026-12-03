@@ -10,7 +10,7 @@ mkdir -p /tmp/ciout
 # Il simulatore fa girare la raccolta piu' volte e scrive il file alla fine.
 # EMULATOR fra gli errori soppressi: la libreria rifiuta gli emulatori per le
 # misure di tempo, ma il profilo non e' una misura di tempo.
-./gradlew :baselineprofile:connectedDebugAndroidTest --no-daemon \
+./gradlew :baselineprofile:connectedDebugAndroidTest -Pcattura=true --no-daemon \
   -Pandroid.testInstrumentationRunnerArguments.androidx.benchmark.enabledRules=BaselineProfile \
   -Pandroid.testInstrumentationRunnerArguments.androidx.benchmark.suppressErrors=EMULATOR,DEBUGGABLE,LOW-BATTERY \
   2>&1 | tee /tmp/ciout/raccolta.log

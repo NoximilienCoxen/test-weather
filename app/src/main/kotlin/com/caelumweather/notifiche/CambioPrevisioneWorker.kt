@@ -18,8 +18,7 @@ import androidx.work.WorkerParameters
 import com.caelumweather.MainActivity
 import com.caelumweather.R
 import com.caelumweather.data.DayForecast
-import com.caelumweather.data.ScortaPrevisioni
-import com.caelumweather.data.WeatherRepository
+import com.caelumweather.data.PrevisioneCondivisa
 import com.caelumweather.data.key
 import com.caelumweather.lingua.Lingue
 import com.caelumweather.lingua.tr
@@ -57,8 +56,7 @@ class CambioPrevisioneWorker(contesto: Context, parametri: WorkerParameters) : C
 
         val posto = impostazioni.place
         val modello = impostazioni.model
-        val (previsione, testo) = WeatherRepository(posto, modello).loadWithBody().getOrElse { return Result.retry() }
-        runCatching { ScortaPrevisioni.conserva(ScortaPrevisioni.file(contesto.noBackupFilesDir, posto, modello), testo) }
+        val (previsione, _) = PrevisioneCondivisa.carica(contesto.noBackupFilesDir, posto, modello).getOrElse { return ritentaSeServe(it) }
 
         val oggi = previsione.nowThere().toLocalDate()
         val memoria = contesto.getSharedPreferences(MEMORIA, Context.MODE_PRIVATE)

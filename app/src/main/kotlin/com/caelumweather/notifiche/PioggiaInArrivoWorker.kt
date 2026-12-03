@@ -24,6 +24,8 @@ import androidx.work.WorkManager
 import androidx.work.WorkerParameters
 import com.caelumweather.MainActivity
 import com.caelumweather.R
+import com.caelumweather.data.PrevisioneCondivisa
+import com.caelumweather.data.Forecast
 import com.caelumweather.data.PrecipitazioneInArrivo
 import com.caelumweather.data.PrevisioneABreve
 import com.caelumweather.data.TipoPrecipitazione
@@ -32,6 +34,7 @@ import com.caelumweather.data.precipitazioneInArrivo
 import com.caelumweather.prefs.SettingsPrefs
 import com.caelumweather.ui.sala.SalaRoom
 import kotlinx.coroutines.flow.first
+import java.time.temporal.ChronoUnit
 import java.time.Duration
 import java.time.LocalDateTime
 import java.util.Locale
@@ -55,7 +58,12 @@ class PioggiaInArrivoWorker(contesto: Context, parametri: WorkerParameters) : Co
         if (!puoNotificare(contesto)) return Result.success()
 
         val posto = impostazioni.place
-        val risposta = PrevisioneABreve.carica(posto).getOrElse { return Result.retry() }
+        // Se la previsione oraria in scorta non vede gocce nelle prossime ore,
+        // non si chiede il quarto d'ora alla rete: e' il giro piu' frequente
+        // dell'app, e quasi sempre non c'e' niente da dire.
+        val oraria = PrevisioneCondivisa.soloScorta(contesto.noBackupFilesDir, posto, impostazioni.model, maxMinuti = SCORTA_UTILE_MINUTI)
+        if (oraria != null && !puoBagnare(oraria, oraria.nowThere())) return Result.success()
+        val risposta = PrevisioneABreve.carica(posto).getOrElse { return ritentaSeServe(it) }
         val evento = precipitazioneInArrivo(risposta.quarti, risposta.adesso) ?: return Result.success()
 
         val memoria = contesto.getSharedPreferences(MEMORIA, Context.MODE_PRIVATE)
@@ -79,6 +87,26 @@ class PioggiaInArrivoWorker(contesto: Context, parametri: WorkerParameters) : Co
     }
 
     companion object {
+        /** Oltre quest'eta' la scorta oraria non basta a dire "niente pioggia". */
+        private const val SCORTA_UTILE_MINUTI = 90L
+
+        /** Ore guardate per decidere se vale la pena chiedere il quarto d'ora. */
+        private const val ORE_DA_GUARDARE = 3L
+
+        /**
+         * Vero se fra adesso e le prossime [ORE_DA_GUARDARE] ore la previsione
+         * oraria da' una probabilita' o dei millimetri: solo allora serve il
+         * quarto d'ora.
+         */
+        internal fun puoBagnare(previsione: Forecast, adesso: LocalDateTime): Boolean {
+            val da = adesso.truncatedTo(ChronoUnit.HOURS)
+            val a = adesso.plusHours(ORE_DA_GUARDARE)
+            val ore = previsione.allHours.filter { !it.time.isBefore(da) && !it.time.isAfter(a) }
+            // Senza ore o senza numeri non si sa: meglio chiedere.
+            if (ore.isEmpty() || ore.all { it.precipProbability == null && it.precipitation == null }) return true
+            return ore.any { (it.precipProbability ?: 0) > 0 || (it.precipitation ?: 0.0) > 0.0 || (it.snowfall ?: 0.0) > 0.0 }
+        }
+
         private const val LAVORO = "caelum-pioggia-in-arrivo"
         private const val MEMORIA = "notifiche_pioggia"
         private const val SILENZIO_MINUTI = 90L

@@ -228,7 +228,7 @@ class AirQualityRepository(private val place: Place = Place.FORLI) {
                 append("&forecast_days=3")
             }
             val dto = json.decodeFromString<AirQualityDto>(httpGet(url, fonte = "la qualità dell'aria"))
-            if (dto.error == true) error(dto.reason ?: "Open-Meteo ha risposto con un errore")
+            if (dto.error == true) erroreOpenMeteo(dto.reason, "Open-Meteo")
             // **Sceglie il dato, non un rettangolo di longitudini.** Se
             // l'endpoint riempie l'indice europeo si e' dentro il dominio della
             // sua convenzione; se lo lascia nullo si e' fuori, e li' quella che

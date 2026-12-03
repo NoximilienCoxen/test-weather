@@ -104,27 +104,12 @@ import kotlinx.coroutines.flow.collectLatest
 import kotlin.math.abs
 
 /**
- * Caelum: sette sale in un carosello verticale, **davanti a un cielo solo**.
+ * Caelum: sette sale in un carosello verticale, davanti a un cielo solo.
  *
- * ### Cos'e' cambiato rispetto alla galleria di carta
- *
- * Prima ogni sala si disegnava il proprio fondo, perche' quel fondo era una
- * pagina e una pagina appartiene a chi la scrive. Adesso il fondo e' il tempo:
- * il cielo, le colline, cio' che cade stanno **qui**, una volta sola, e le
- * sette sale sono pannelli che ci passano davanti. Scorrendo il carosello il
- * cielo non ricomincia - resta, e questo e' esattamente il punto della
- * direzione scelta nel prototipo.
- *
- * Ne segue che anche tutto il resto della cornice vive qui: l'intestazione con
- * gli avvisi, la colonna delle scorciatoie sul fianco, la barra delle ore e i
- * sette trattini del percorso. Sono gli stessi a ogni sala, e ripeterli sette
- * volte vorrebbe dire che alla prima rifinitura sei restano indietro.
- *
- * ### Dove vivono le animazioni
- *
- * Tutte qui, e in nessun altro posto. Le sale ricevono numeri **gia' smorzati**
- * - la tavolozza, la scena - e non sanno che esista una molla. E' cio' che
- * permette di cambiare il modo in cui un colore passa senza aprire sette file.
+ * Il fondo (cielo, colline, precipitazioni) e la cornice (intestazione,
+ * colonna delle scorciatoie, barra delle ore) stanno qui, una volta sola; le
+ * sale sono pannelli che ci passano davanti. Anche le animazioni vivono qui:
+ * le sale ricevono numeri gia' smorzati e non sanno che esista una molla.
  */
 // Il tirare per aggiornare di Material 3 e' ancora dichiarato sperimentale.
 @OptIn(ExperimentalMaterial3Api::class)
@@ -166,7 +151,7 @@ fun SalaShell(
         }
     }
 
-    // **Quando la neve compare o sparisce, si resta sulla stessa scheda.** La
+    // Quando la neve compare o sparisce, si resta sulla stessa scheda. La
     // neve sta in mezzo: senza questo, chi guarda la luna e cambia localita'
     // verso una senza neve si ritroverebbe sull'aria, perche' il carosello
     // tiene il numero della pagina e non la scheda. Se sparisce proprio la
@@ -178,7 +163,7 @@ fun SalaShell(
 
     // L'aggancio di verifica automatica: `--ei sezione`, riletto per le sale.
     //
-    // Legge la sala **dalla richiesta** e non da `state.room`, che il carosello
+    // Legge la sala dalla richiesta e non da `state.room`, che il carosello
     // qui sopra riscrive da se' a ogni pagina posata: due scrittori sullo
     // stesso campo sono una gara, e la richiesta la perderebbe ogni volta che
     // la prima emissione - pagina zero - arriva prima che l'effetto la legga.
@@ -191,50 +176,21 @@ fun SalaShell(
 
     val posizione = { pagerState.currentPage + pagerState.currentPageOffsetFraction }
 
-    // **Il carosello non resta mai a meta' fra due sale.**
+    // Il carosello non resta mai a meta' fra due sale. Lo scorrimento annidato
+    // dei pannelli lo sposta senza un gesto suo, e alzando il dito nel modo
+    // sbagliato nessuno gli chiedeva di posarsi: la rete qui sotto lo posa
+    // quando e' fermo, a dito alzato, fuori pagina. Il dito si segue a parte
+    // (`ditoSulCarosello`): `isScrollInProgress` non vede lo scorrimento annidato.
     //
-    // Succedeva, ogni tanto: una scheda sopra e l'altra sotto, ferme. Il
-    // pannello scorre dentro il carosello, e quando il dito lo porta in fondo
-    // il resto del gesto passa al carosello con lo scorrimento annidato -
-    // che lo sposta **senza** un gesto suo. Se il dito si alza in quel momento
-    // nel modo sbagliato - senza velocita', o con la velocita' presa tutta dal
-    // pannello - nessuno chiede al carosello di posarsi.
-    //
-    // La rete e' semplice: dito alzato, carosello fermo, pagina non posata,
-    // per piu' di un istante -> ci si posa. Il dito si segue a parte
-    // (`ditoSulCarosello`, sotto) perche' `isScrollInProgress` non si accende
-    // per lo scorrimento annidato: senza, la rete tirerebbe via la pagina da
-    // sotto un dito ancora appoggiato.
-    //
-    // ── Dove porta un gesto ─────────────────────────────────────────────────
-    //
-    // **Lo decide il dito, e si parte da dove il carosello stava andando.**
-    // Due difetti, uno dietro l'altro, entrambi misurati sul telefono:
-    //
-    // - col gesto che parte dal pannello e' lo scorrimento annidato a spostare
-    //   il carosello, e un colpetto lo sposta di pochi centesimi: posandosi
-    //   sulla sala piu' vicina, il colpetto tornava sempre indietro (150 pixel
-    //   sul pannello non cambiavano sala, 300 si');
-    // - a colpetti rapidi - uno ogni tre decimi di secondo, registrati mentre
-    //   chi usa l'app diceva "si blocca a meta'" - ogni colpetto interrompeva
-    //   l'aggancio del precedente, e la sala dopo si calcolava da quella
-    //   **visibile in cima**: a 5,9 in viaggio verso la 6, il colpetto dopo
-    //   puntava di nuovo alla 6. Dieci tocchi di fila sulla stessa sala, e il
-    //   carosello sempre a mezz'aria.
-    //
-    // Adesso al tocco si ricorda la sala verso cui il carosello stava gia'
-    // andando (`targetPage`, se si muoveva), e il gesto porta a quella dopo o
-    // a quella prima **secondo il verso del dito**, purche' il dito abbia fatto
-    // piu' di [SOGLIA_COLPETTO] di pagina e il carosello si sia mosso davvero in
-    // quel verso: un pannello lungo che scorre dentro di se' non cambia sala.
-    // La stessa decisione la prendono l'aggancio del carosello
-    // ([PagerSnapDistance] qui sotto) e la rete, che interviene quando nessuno
-    // ha chiesto al carosello di posarsi.
+    // Dove porta un gesto lo decide il verso del dito, partendo dalla sala verso
+    // cui il carosello stava gia' andando (`targetPage`): a colpetti rapidi la
+    // sala visibile in cima rimandava sempre alla stessa. Serve una corsa oltre
+    // [SOGLIA_COLPETTO] e un movimento vero in quel verso.
     var ditoSulCarosello by remember { mutableStateOf(false) }
     var paginaAlTocco by remember { mutableIntStateOf(0) }
     var posizioneAlTocco by remember { mutableFloatStateOf(0f) }
     var corsaDelDito by remember { mutableFloatStateOf(0f) }
-    // Vero se il dito si e' alzato **lanciando**: vedi [VELOCITA_COLPETTO].
+    // Vero se il dito si e' alzato lanciando: vedi [VELOCITA_COLPETTO].
     var lancioDelDito by remember { mutableStateOf(false) }
     // La sala verso cui il carosello sta andando per un gesto: `targetPage` di
     // Compose, durante un aggancio, la dice solo dopo meta' strada - da 5,1 in
@@ -288,21 +244,11 @@ fun SalaShell(
 
     // ── La garanzia: dove il dito ha chiesto, ci si arriva ───────────────────
     //
-    // `metaDelGesto` non basta da sola, e il perche' sta nel sorgente di
-    // Compose (`PagerSnapLayoutInfoProvider`): per un salto di **una** sala il
-    // carosello non chiede a `PagerSnapDistance` dove andare. Sopra 400 punti
-    // al secondo si posa sulla sala vicina **alla posizione in cui si trova**,
-    // e sotto usa la soglia di posizione. A colpetti fitti - sei o sette al
-    // secondo, CONTESTO §41.1 - il colpetto arriva con il carosello a 5,8 in
-    // viaggio verso la 6, e "la vicina nel verso del dito" e' di nuovo la 6: il
-    // colpetto si perde. Un colpetto corto sotto i 400 punti al secondo torna
-    // indietro per la soglia di posizione.
-    //
-    // Quindi all'alzata si scrive la sala voluta, e quando il carosello si
-    // ferma - dito alzato, nessuno scorrimento - se non e' li' ce lo si porta.
-    // Posato dove doveva, la richiesta si cancella. I novanta millesimi
-    // lasciano partire il lancio del carosello, che fra la fine del
-    // trascinamento e l'inizio del lancio puo' dirsi fermo per un istante.
+    // Per un salto di una sala Compose non chiede a `PagerSnapDistance` dove
+    // andare (`PagerSnapLayoutInfoProvider`), e a colpetti fitti il colpetto si
+    // perdeva (CONTESTO §41.1). Quindi all'alzata si scrive la sala voluta, e a
+    // carosello fermo, se non e' li', ce lo si porta. I 90 ms lasciano partire
+    // il lancio.
     LaunchedEffect(pagerState) {
         snapshotFlow { Triple(pagerState.isScrollInProgress, ditoSulCarosello, metaVoluta) }
             .collectLatest { (scorre, dito, meta) ->
@@ -316,22 +262,10 @@ fun SalaShell(
             }
     }
 
-    // Andare a una sala si scrive una volta sola: lo chiedono la colonna sul
-    // fianco, i sette trattini, il collegamento di Sala I e i sei riquadri di
-    // Sala II, e quattro copie della stessa riga divergono alla prima che
-    // qualcuno tara.
-    //
-    // **Chi comanda una sala lo dice anche alla rete.** La rete qui sopra
-    // rimette il carosello su una sala quando lo trova fermo a mezz'aria, e la
-    // sala la chiede a `metaDelGesto`, cioe' all'ultimo gesto del dito. Ma un
-    // tocco su un riquadro della settimana e' anch'esso un gesto - fermo, sulla
-    // sala di partenza - e lo stesso tocco cambia l'ora: sulla barra compare
-    // "torna all'ora attuale", la barra si alza, il carosello si accorcia e si
-    // ritrova di qualche pixel fuori posto. La rete lo vedeva a mezz'aria e lo
-    // riportava **alla sala del tocco**: si arrivava alla pioggia e, un
-    // attimo dopo, si tornava da soli alla settimana (video dell'11 novembre
-    // 2026). Adesso il comando riscrive la partenza: per la rete l'ultima
-    // richiesta e' questa.
+    // Andare a una sala si scrive una volta sola (colonna, trattini, Sala I,
+    // Sala II). Chi comanda una sala lo dice anche alla rete: se no un tocco su
+    // un giorno della settimana, che cambia l'ora e accorcia il carosello di
+    // qualche pixel, faceva tornare la rete alla sala del tocco.
     fun metaDaComando(pagina: Int) {
         metaVoluta = null
         paginaAlTocco = pagina
@@ -346,7 +280,7 @@ fun SalaShell(
         scope.launch { pagerState.animateScrollToPage(pagina) }
     }
 
-    // **Il gemello senza molla, per il dito che trascina la colonna.**
+    // Il gemello senza molla, per il dito che trascina la colonna.
     //
     // Un tocco e' un salto e va raccontato: parte da dove sei, arriva dove hai
     // chiesto, e la molla e' il racconto. Un trascinamento no - il racconto e'
@@ -379,7 +313,7 @@ fun SalaShell(
         }
     }
 
-    // **L'ora del giorno scelto, non l'ora di oggi.** Toccando una colonna
+    // L'ora del giorno scelto, non l'ora di oggi. Toccando una colonna
     // della settimana tutto il resto la segue - cielo, scena, avvisi, pannello -
     // che e' la richiesta con cui Sala I e' stata rifatta. `detailHour` la
     // risolve gia': stessa ora, giorno giusto.
@@ -405,7 +339,7 @@ fun SalaShell(
             pioggiaMm = hour?.precipitation,
         )
     }
-    // **Due interruttori, una richiesta sola.** Quello delle impostazioni di
+    // Due interruttori, una richiesta sola. Quello delle impostazioni di
     // Caelum c'era gia'; quello del telefono - "rimuovi animazioni", che su una
     // pagina web si chiamerebbe `prefers-reduced-motion` - non lo leggeva
     // nessuno. Chi lo aveva spento nel sistema apriva quest'app e trovava un
@@ -458,17 +392,10 @@ fun SalaShell(
     // le colline e l'arco. Viene da valori gia' animati, quindi non ha bisogno
     // di una molla sua.
     val chiusura = livelloCielo(scena.copertura, scena.tempesta)
-    // **`remember` anche se la chiave e' animata**, e vale la pena dire
-    // perche': mentre il cielo si muove i tre numeri cambiano a ogni
-    // fotogramma e questo non guadagna niente. Serve a cielo **fermo**, che e'
-    // come sta quasi sempre: li' una `List<Color>` nuova a ogni ricomposizione
-    // bastava a impedire a `SalaCielo` di essere saltata, perche' un parametro
-    // diverso per riferimento e' un parametro cambiato.
-    //
-    // **La tinta della scena d'apertura** passa sopra, e sposta solo il colore:
-    // la luce di ogni fermata resta quella della tabella, e con lei i conti del
-    // contrasto (vedi `tingiCielo`). Sotto un fronte cala fino a sparire: un
-    // cielo di temporale e' plumbeo qualunque quadretto si sia visto aprendo.
+    // `remember` anche se la chiave e' animata: a cielo fermo una lista nuova a
+    // ogni ricomposizione impedirebbe a `SalaCielo` di essere saltata.
+    // La tinta della scena d'apertura sposta solo il colore, non la luce (vedi
+    // `tingiCielo`), e sotto un fronte sparisce.
     val stops = remember(fase, chiusura, scena.neve, scena.notte, scena.tempesta, scenaDAvvio) {
         val base = cieloStops(fase, chiusura, scena.neve)
         if (scenaDAvvio == null) base
@@ -502,10 +429,10 @@ fun SalaShell(
         animationSpec = mollaCarta(state.animazioniIstantanee, ridotte),
         label = "crepuscolo",
     )
-    // **Due palette quando il tema e' scelto a mano.** Le schede seguono la
+    // Due palette quando il tema e' scelto a mano. Le schede seguono la
     // scelta; cio' che sta sul cielo - intestazione, numero grande, colline,
     // barra delle ore, crediti - segue il cielo. In automatico sono la stessa.
-    // **I colori del telefono**, se chiesti (Android 12+): il primario delle
+    // I colori del telefono, se chiesti (Android 12+): il primario delle
     // due tinte che il telefono ricava dallo sfondo prende il posto
     // dell'arancione. Vedi `SalaPalette.conTelefono`.
     val contestoColori = LocalContext.current
@@ -537,17 +464,11 @@ fun SalaShell(
         }.conCieloDi(paletteCielo)
     }
 
-    // ── Le icone delle barre di sistema ──────────────────────────────────────
+    // ── Le icone delle barre di sistema ─────────────────────────────────
     //
-    // Si decidono su cio' che c'e' **davvero** dietro, e dietro ci sono due
-    // cose diverse. Con una pagina a schermo pieno aperta (impostazioni,
-    // localita', confronto, note legali, bollettino) e' il suo fondo, `schermoPieno`, che
-    // segue il tema e non il cielo. Altrimenti in alto c'e' la prima fermata
-    // del cielo e in fondo la collina davanti, che poggia sul bordo.
-    //
-    // Prima le decideva `MeteoApp` sulla sfumatura del benvenuto, che in Sala
-    // non si vede: di sera, con la carta chiara del bollettino, icone chiare
-    // su chiaro (CONTESTO §27.8).
+    // Si decidono su cio' che c'e' davvero dietro: il fondo di una pagina a
+    // schermo pieno, che segue il tema, oppure il cielo in alto e la collina in
+    // fondo (CONTESTO §27.8).
     val paginaPiena = state.settingsOpen || state.locationsOpen || state.confrontoOpen ||
         state.legaliOpen || state.bollettinoAperto
     SystemBarIcons(
@@ -555,16 +476,11 @@ fun SalaShell(
         behindNavigationBar = if (paginaPiena) palette.schermoPieno else palette.collina3,
     )
 
-    // ── L'orologio della scena ───────────────────────────────────────────────
+    // ── L'orologio della scena ──────────────────────────────────────────
     //
-    // **E' un'eccezione dichiarata alla regola dei zero fotogrammi a schermo
-    // fermo, ed e' piu' larga di quella di prima.** Prima si muoveva la sola
-    // Sala I; adesso il cielo sta dietro tutte e sette, quindi quando si muove
-    // si muove sempre. E' il prezzo della direzione scelta: un cielo fermo non
-    // e' un cielo, e' uno sfondo.
-    //
-    // Dichiararla senza lasciare una via d'uscita sarebbe dichiararla a meta':
-    // `animazioniRidotte` la spegne, e con lei le vibrazioni.
+    // Eccezione dichiarata alla regola dei zero fotogrammi a schermo fermo: il
+    // cielo dietro le sale si muove sempre. `animazioniRidotte` lo spegne, e con
+    // lui le vibrazioni.
     val tempo = rememberTempoScena(attivo = !ferme)
 
     // Il telefono sente cio' che cade, con lo stesso orologio che lo disegna.
@@ -574,7 +490,7 @@ fun SalaShell(
         attiva = !ferme,
     )
 
-    // **La fase segue il giorno scelto**, non l'oggi del telefono: scorrendo
+    // La fase segue il giorno scelto, non l'oggi del telefono: scorrendo
     // alla notte di giovedi' la luna deve essere quella di giovedi'. Ed e' una
     // sola per tutta l'app - il cielo, Sala IV, la cella di Sala I e il
     // riquadro di Sala II - perche' quattro letture della stessa data
@@ -591,7 +507,7 @@ fun SalaShell(
     }
     val giorno = state.detailDay ?: state.forecast?.days?.firstOrNull()
 
-    // **Il giorno mostrato, scritto una volta e letto da tutte e sette.** La
+    // Il giorno mostrato, scritto una volta e letto da tutte e sette. La
     // striscia di Sala I e la scheda di Sala II lo dicevano gia'; le altre
     // cinque no, e da "La pioggia" o da "Il vento" l'unico modo di sapere se
     // quei numeri erano di oggi o di giovedi' era risalire di due schermate.
@@ -599,8 +515,8 @@ fun SalaShell(
     // sotto ogni sala.
     val etichettaGiorno = remember(state.selectedDay, state.forecast) {
         val scelto = settimanaDi(state.forecast).getOrNull(state.selectedDay)
-        // **Corta, perche' divide una riga con l'ora e con la pillola del
-        // ritorno al presente.** "giovedì 18 set" accanto a "13:00" spingeva
+        // Corta, perche' divide una riga con l'ora e con la pillola del
+        // ritorno al presente. "giovedì 18 set" accanto a "13:00" spingeva
         // l'ora contro la pillola sugli schermi stretti; "gio 18" no.
         when {
             scelto == null -> tr("oggi", "today", "heute", "aujourd'hui", "hoy")
@@ -617,8 +533,8 @@ fun SalaShell(
     // erano strette. Con le schede larghe la colonna non c'e' e i margini
     // sono dodici per parte.
     val larghe = state.schedeLarghe
-    // **Tablet e pieghevoli aperti, in orizzontale: cielo a sinistra, schede
-    // a destra.** Da 840 punti di larghezza (la classe "espansa" di Material)
+    // Tablet e pieghevoli aperti, in orizzontale: cielo a sinistra, schede
+    // a destra. Da 840 punti di larghezza (la classe "espansa" di Material)
     // una colonna centrata copriva proprio il centro della scena, e sopra il
     // pannello restava una striscia di cielo bassa e larga. Affiancate, la
     // scena si vede intera e il pannello puo' salire quasi fino in cima: il
@@ -718,16 +634,10 @@ fun SalaShell(
                 },
             )
 
-            // **Su uno schermo largo le sale non si allargano con lui.** Dai
-            // seicento punti di lato corto - tablet, pieghevoli aperti -
-            // Android 16 ignora il blocco in verticale (§38), e senza un tetto
-            // le schede diventavano strisce larghe quanto lo schermo, coi
-            // numeri a un capo e le parole all'altro. Il cielo resta da bordo
-            // a bordo; schede, intestazione, barra delle ore e colonna stanno
-            // in una colonna centrata. Su un telefono il tetto non si
-            // raggiunge e non cambia un punto.
-            // Uscita del tutto, la colonna non si compone: cosi' il cielo sotto
-            // riceve ogni tocco. Il carosello ricorda la sala da solo.
+            // Su uno schermo largo (tablet, pieghevoli, §38) schede,
+            // intestazione, barra e colonna stanno in una colonna centrata; il
+            // cielo resta da bordo a bordo. Uscita del tutto, la colonna non si
+            // compone e il cielo sotto riceve ogni tocco.
             if (viaDati < 0.999f) Column(
                 modifier = Modifier
                     .align(allineamentoSale)
@@ -756,16 +666,10 @@ fun SalaShell(
                         .onGloballyPositioned { rIntestazione = it.boundsInRoot() },
                 )
 
-                // **La citta' di un widget, in visita.** Si dice da dove viene
-                // e come si torna, perche' l'intestazione da sola mostrerebbe
-                // Fontevivo a chi l'app l'ha impostata su Noceto, senza
-                // spiegare perche'. L'indietro torna a casa anche lui; le
-                // impostazioni e le localita', composte dopo, lo precedono.
-                //
-                // Le due pastiglie qui sotto **aprono il proprio spazio**
-                // comparendo, invece di spingere di colpo la scheda in giu'.
-                // L'ultima casa vista resta ricordata perche' la pastiglia
-                // abbia ancora un nome da scrivere mentre se ne va.
+                // La citta' di un widget, in visita: si dice da dove viene e
+                // come si torna a casa. Le pastiglie aprono il proprio spazio
+                // comparendo; l'ultima casa resta ricordata per il nome mentre
+                // la pastiglia se ne va.
                 val casa = state.casa
                 // Un ricordo e non uno stato: scriverlo non deve ricomporre.
                 val ultimaCasa = remember { arrayOfNulls<com.caelumweather.data.Place>(1) }
@@ -783,13 +687,13 @@ fun SalaShell(
                     )
                 }
 
-                // **Quando i numeri non sono di adesso, lo si dice qui.** Aperta
+                // Quando i numeri non sono di adesso, lo si dice qui. Aperta
                 // senza rete l'app mostra l'ultima previsione rimasta su disco;
                 // e' meglio dei trattini solo finche' non passa per quella di
                 // adesso. Toccata, riprova.
                 ComparsaMorbida(visibile = state.previsioneVecchia) {
                     PastigliaAccento(
-                        testo = etichettaDatiVecchi(state.fetchedAt, senzaRete = state.error != null),
+                        testo = etichettaDatiVecchi(state.fetchedAt, senzaRete = state.error != null, occupato = state.servizioOccupato),
                         palette = palette,
                         modifier = Modifier
                             .padding(start = 22.dp, top = 8.dp)
@@ -798,33 +702,11 @@ fun SalaShell(
                     )
                 }
 
-                // Il carosello lascia libero il fianco destro: sotto la colonna
-                // delle scorciatoie non deve finirci niente da leggere.
-                //
-                // **Le sale si sfogliano in su e in giu', come dice la
-                // colonna.** Per un periodo sono andate di lato, per non
-                // contendere il dito allo scorrimento dei pannelli: ma la
-                // colonna di destra e' verticale, e chi apriva l'app provava
-                // per prima cosa a scorrere in verticale - era la colonna a
-                // suggerirlo, e il gesto non faceva niente. Un indice e un
-                // gesto che dicono due cose diverse sono un'interfaccia da
-                // imparare; adesso dicono la stessa.
-                //
-                // Il vecchio difetto del verticale era la fatica: "bisogna
-                // scorrere molto per passare da un menu' all'altro". Qui la
-                // soglia e' bassa - un colpetto basta - e i pannelli sono
-                // stati accorciati nel frattempo, quindi quasi sempre stanno
-                // in uno schermo e il gesto va dritto alla sala dopo. Quando un
-                // pannello non ci sta, il dito lo scorre prima fino in fondo
-                // (scorrimento annidato di Compose) e poi passa alla sala.
-                //
-                // **Tirando in giu' dalla prima sala si aggiorna.** E' lo
-                // stesso scorrimento annidato: sulla prima sala il carosello
-                // non ha niente sopra, e cio' che avanza del gesto arriva qui.
-                // Sulle altre sale lo stesso gesto torna alla sala prima, come
-                // sempre. L'indicatore prende i colori della scheda: quello di
-                // Material, viola su bianco, starebbe addosso al cielo come un
-                // adesivo.
+                // Il carosello lascia libero il fianco destro per la colonna.
+                // Le sale si sfogliano in verticale, come dice la colonna; un
+                // pannello lungo si scorre prima fino in fondo (scorrimento
+                // annidato) e poi passa alla sala. Tirando in giu' dalla prima
+                // sala si aggiorna; l'indicatore prende i colori della scheda.
                 val tiro = rememberPullToRefreshState()
                 PullToRefreshBox(
                     isRefreshing = state.aggiornandoAMano,
@@ -838,7 +720,7 @@ fun SalaShell(
                             altezzaRadice = it.findRootCoordinates().size.height.toFloat()
                         },
                     indicator = {
-                        // **Non il cerchio di Material**: un sole, una luna o
+                        // Non il cerchio di Material: un sole, una luna o
                         // un fiocco, secondo il cielo che c'e' (vedi
                         // `IndicatoreCielo`). Scende col dito, e a molla
                         // aperta resta a meta' della sua corsa finche' si
@@ -921,7 +803,7 @@ fun SalaShell(
                                     }
                                 }
                             }
-                        // **Il dito tenuto sul cielo libero**, sopra la scheda:
+                        // Il dito tenuto sul cielo libero, sopra la scheda:
                         // vedi `soloCielo`. Solo guarda, come il blocco qui
                         // sopra, finche' il tempo non scade; un dito che si
                         // muove e' uno sfoglio e lascia stare.
@@ -947,15 +829,9 @@ fun SalaShell(
                             }
                         },
                         // Tre centesimi di pagina, la stessa soglia della rete
-                        // (`SOGLIA_COLPETTO`): un tocco che trema non cambia
-                        // sala, un colpetto si'. Era un dodicesimo, e chi usa
-                        // l'app ha detto che bisognava scorrere troppo. La
-                        // molla e' rigida e senza rimbalzo, perche' l'attesa
-                        // dopo il dito pesa quanto il dito.
-                        //
-                        // La molla e' piu' rigida di prima (media invece di
-                        // medio-bassa): si posa in un quarto di secondo invece
-                        // che in piu' di mezzo, cioe' prima del colpetto dopo.
+                        // (`SOGLIA_COLPETTO`): un tremolio non cambia sala, un
+                        // colpetto si'. Molla media e senza rimbalzo: si posa in
+                        // un quarto di secondo, prima del colpetto dopo.
                         flingBehavior = PagerDefaults.flingBehavior(
                             state = pagerState,
                             pagerSnapDistance = distanzaDelGesto,
@@ -966,34 +842,19 @@ fun SalaShell(
                             ),
                         ),
                     ) { page ->
-                        // **La scheda scorre quando non ci sta, e prima si faceva
-                        // tagliare.** Il pannello e' ancorato in basso e si
-                        // dimensiona sul contenuto: finche' il contenuto ci sta,
-                        // niente cambia di un punto. Quando non ci sta - "La
-                        // settimana" su uno schermo corto, o col corpo di sistema
-                        // ingrandito - il `Column` veniva misurato all'altezza
-                        // disponibile e i figli in eccesso, margine inferiore
-                        // compreso, finivano fuori dal ritaglio. Si faceva
-                        // tagliare in fondo, ed e' successo davvero (sezione 15.4).
-                        //
-                        // Il `Box` da' l'ancora in basso, il `verticalScroll` da'
-                        // la via d'uscita. Lo stato sta dentro `key(page)` perche'
-                        // ogni sala si ricordi il proprio: condiviso, aprendo una
-                        // sala corta dopo una lunga si troverebbe scorrevole senza
-                        // niente da scorrere.
-                        //
-                        // Col carosello verticale questo scorrimento viene prima
-                        // di lui: su una scheda lunga il dito la porta in fondo, e
-                        // solo li' cambia sala. Vedi la nota sul carosello.
+                        // La scheda, ancorata in basso, scorre quando non ci sta
+                        // (schermo corto, carattere di sistema grande) invece di
+                        // farsi tagliare. Lo stato sta dentro `key(page)`: ogni
+                        // sala ricorda il proprio.
                         val scorrimento = key(page) { rememberScrollState() }
                         //
-                        // **Lo scarto dal centro, per i pezzi della scheda**: lo
+                        // Lo scarto dal centro, per i pezzi della scheda: lo
                         // legge `ColonnaInRitardo` mentre posa i figli. Zero con
                         // le animazioni ferme, e il carosello resta nudo.
                         val scartoDellaScheda = remember(page, ferme) {
                             { if (ferme) 0f else pagerState.getOffsetDistanceInPages(page).coerceIn(-1f, 1f) }
                         }
-                        // **Almeno il 30 per cento dello schermo resta cielo**:
+                        // Almeno il 30 per cento dello schermo resta cielo:
                         // vedi `LocalAltezzaPannello`. Sotto i 260 punti non si
                         // scende, o su uno schermo basso il pannello sarebbe
                         // una feritoia.
@@ -1017,7 +878,7 @@ fun SalaShell(
                         Box(
                             modifier = Modifier
                                 .fillMaxSize()
-                                // **Il passaggio da una schermata all'altra.** La
+                                // Il passaggio da una schermata all'altra. La
                                 // scheda che se ne va si allontana - un poco piu'
                                 // piccola, un poco piu' trasparente - e quella che
                                 // arriva fa il contrario, cosi' lo scorrimento si
@@ -1105,9 +966,9 @@ fun SalaShell(
                 }
 
                 BarraDelleOre(
-                    // **Le ore del giorno mostrato, senza ripieghi.** Qui c'era
+                    // Le ore del giorno mostrato, senza ripieghi. Qui c'era
                     // un `ifEmpty { state.hours }`: con un giorno senza ore la
-                    // barra dipingeva **oggi** sotto l'intestazione di un altro
+                    // barra dipingeva oggi sotto l'intestazione di un altro
                     // giorno. Un binario spento dice la verita'; quello pieno
                     // di un giorno sbagliato no.
                     hours = state.shownHours,
@@ -1125,7 +986,7 @@ fun SalaShell(
                         .onGloballyPositioned { rBarra = it.boundsInRoot() },
                 )
 
-                // **Il credito delle fonti sta qui, accanto ai dati.** La
+                // Il credito delle fonti sta qui, accanto ai dati. La
                 // licenza di Open-Meteo chiede un collegamento "next to any
                 // location Open-Meteo data are displayed": la barra delle ore
                 // e' sotto ogni sala, e quindi lo e' anche questa riga.
@@ -1152,16 +1013,8 @@ fun SalaShell(
                 )
             }
 
-            // **I sette trattini qui sotto non ci sono piu'.** Facevano lo
-            // stesso mestiere di questa colonna - dire dove sei, e portartici -
-            // a due bordi diversi dello schermo, e lo facevano **in
-            // orizzontale**, promettendo che le schede si sfogliassero di lato
-            // mentre si sfogliano in su e in giu'.
-            //
-            // Costavano quarantotto punti di bersaglio piu' dodici di margine:
-            // sessanta punti che da qui in poi sono delle schede, che erano
-            // strette. La colonna ha preso la cosa che i trattini facevano
-            // meglio - seguire il dito in continuo - tramite `posizione`.
+            // Niente trattini orizzontali: la colonna dice gia' dove sei e
+            // segue il dito (`posizione`), e i sessanta punti vanno alle schede.
             if (!larghe && viaDati < 0.999f) Box(
                 // Lo stesso tetto della colonna qui sopra: la colonna delle
                 // sale sta accanto alle schede, non sul bordo di un tablet.
@@ -1190,23 +1043,12 @@ fun SalaShell(
                     .onGloballyPositioned { rColonna = it.boundsInRoot() },
             ) }
 
-            // ── L'ordine di questi due blocchi e' funzionale ─────────────────
+            // ── L'ordine di questi blocchi e' funzionale ──────────────────
             //
-            // **Le localita' vanno composte dopo le impostazioni, e non e' una
-            // questione di gusto.** In un `Box` l'ultimo composto sta sopra, e
-            // da li' viene meta' del motivo: "Le localita'" si apre **dalle**
-            // impostazioni, quindi deve entrare davanti a loro. Con l'ordine
-            // opposto la lista si apriva sotto un pannello opaco e chi la
-            // chiedeva non vedeva succedere niente.
-            //
-            // L'altra meta' e' il tasto indietro, ed e' la ragione per cui non
-            // basta uno `zIndex`: `BackHandler` da' la precedenza **all'ultimo
-            // registrato**, cioe' all'ordine di composizione, non
-            // all'impilamento. Con `zIndex` si vedrebbe la cosa giusta e
-            // l'indietro chiuderebbe le impostazioni per prime, lasciando la
-            // lista orfana a schermo.
-            //
-            // Chi riordina questi due blocchi per pulizia riapre il difetto.
+            // Le localita' si compongono dopo le impostazioni: si aprono da li',
+            // quindi devono stare sopra, e `BackHandler` da' la precedenza
+            // all'ultimo registrato (uno `zIndex` non basterebbe). Riordinarli
+            // riapre il difetto.
             val scorrimentoImpostazioni by animateFloatAsState(
                 targetValue = if (state.settingsOpen) 1f else 0f,
                 animationSpec = spring(dampingRatio = 0.9f, stiffness = 420f),
@@ -1245,7 +1087,7 @@ fun SalaShell(
                         onChooseCaptionStyle = viewModel::setCaptionStyle,
                         onToggleAlert = viewModel::setAlertToggle,
                         onApriLocalita = viewModel::openLocations,
-                        onAggiorna = viewModel::refresh,
+                        onAggiorna = { viewModel.refresh(forzata = true) },
                         onApriLegali = viewModel::openLegali,
                         onClose = viewModel::closeSettings,
                     )
@@ -1272,7 +1114,7 @@ fun SalaShell(
                         onPick = viewModel::choosePlace,
                         // Due funzioni distinte, e non due nomi per lo stesso
                         // interruttore: toccare nei risultati una citta' gia'
-                        // salvata la **cancellava**, in silenzio, mentre chi
+                        // salvata la cancellava, in silenzio, mentre chi
                         // guardava aveva appena chiesto di aggiungerla.
                         onAdd = viewModel::addFavorite,
                         onRemove = viewModel::removeFavorite,
@@ -1309,16 +1151,9 @@ fun SalaShell(
                 }
             }
 
-            // **E le note legali vanno per ultime, per la stessa ragione delle
-            // localita'.** Si aprono dalle impostazioni, quindi devono entrare
-            // davanti a loro; e siccome `BackHandler` da' la precedenza
-            // all'ultimo registrato, l'indietro deve trovare prima questa e poi
-            // il pannello da cui e' stata chiesta. Vale la nota tre blocchi piu'
-            // su: chi riordina per pulizia riapre il difetto.
-            //
-            // Con le localita' non si sovrappongono mai - si aprono da due
-            // righe diverse della stessa schermata - quindi fra loro l'ordine
-            // non conta: conta che stiano tutte e due dopo le impostazioni.
+            // Le note legali per ultime, per la stessa ragione delle localita'
+            // (si aprono dalle impostazioni). Fra loro e le localita' l'ordine
+            // non conta: non si sovrappongono mai.
             val scorrimentoLegali by animateFloatAsState(
                 targetValue = if (state.legaliOpen) 1f else 0f,
                 animationSpec = spring(dampingRatio = 0.9f, stiffness = 420f),
@@ -1362,7 +1197,7 @@ fun SalaShell(
                         palette = palette,
                         onClose = viewModel::chiudiBollettino,
                         statoUfficiali = state.statoUfficiali,
-                        fontePosto = WeatherAlertsRepository.fonteDi(state.place.country),
+                        fontePosto = WeatherAlertsRepository.fonteDi(state.place.country, state.place.countryCode),
                     )
                 }
             }
@@ -1395,11 +1230,15 @@ fun SalaShell(
 
 /**
  * La pastiglia dei dati vecchi: "SENZA RETE · DATI DELLE 14:10", "DATI DI IERI
- * 18:40". Senza rete solo quando l'ultima richiesta e' davvero fallita; prima,
- * mentre i tentativi girano ancora, si dice solo di quando sono.
+ * 18:40". Il prefisso solo quando l'ultima richiesta e' davvero fallita; se il
+ * servizio ha rifiutato per troppe richieste la rete c'e', e si dice quello.
  */
-private fun etichettaDatiVecchi(quando: LocalDateTime?, senzaRete: Boolean): String {
-    val prima = if (senzaRete) tr("SENZA RETE · ", "OFFLINE · ", "OFFLINE · ", "HORS LIGNE · ", "SIN RED · ") else ""
+private fun etichettaDatiVecchi(quando: LocalDateTime?, senzaRete: Boolean, occupato: Boolean = false): String {
+    val prima = when {
+        occupato -> tr("SERVIZIO OCCUPATO · ", "SERVICE BUSY · ", "DIENST AUSGELASTET · ", "SERVICE SATURÉ · ", "SERVICIO SATURADO · ")
+        senzaRete -> tr("SENZA RETE · ", "OFFLINE · ", "OFFLINE · ", "HORS LIGNE · ", "SIN RED · ")
+        else -> ""
+    }
     if (quando == null) return prima + tr("DATI NON AGGIORNATI", "DATA NOT UPDATED", "DATEN NICHT AKTUALISIERT", "DONNÉES NON ACTUALISÉES", "DATOS SIN ACTUALIZAR")
     val ora = oraMinuto(quando)
     val oggi = LocalDate.now()
@@ -1422,16 +1261,9 @@ private fun oraMinuto(t: LocalDateTime): String =
 private const val SOGLIA_COLPETTO = 0.03f
 
 /**
- * La corsa che basta **se il dito e' stato lanciato**: un centesimo e mezzo di
- * pagina, una trentina di pixel. Non meno: sotto la soglia di trascinamento
- * del sistema (otto punti, una ventina di pixel) il carosello non parte
- * nemmeno, e `metaDelGesto` vuole anche che si sia mosso.
- *
- * A colpetti fitti - sei o sette al secondo - la corsa di ciascuno si accorcia,
- * e scendeva sotto [SOGLIA_COLPETTO] pur essendo un lancio netto:
- * il carosello tornava sulla sala di partenza e il colpetto si perdeva
- * (CONTESTO §41.1). La velocita' distingue il lancio corto dal tremolio, che
- * di corsa ne fa altrettanta ma piano.
+ * La corsa che basta se il dito e' stato lanciato: un centesimo e mezzo di
+ * pagina. A colpetti fitti la corsa si accorcia sotto [SOGLIA_COLPETTO]; la
+ * velocita' distingue il lancio corto dal tremolio (CONTESTO §41.1).
  */
 private const val SOGLIA_COLPETTO_LANCIATO = 0.015f
 
@@ -1463,7 +1295,7 @@ private const val QUOTA_CIELO_AFFIANCATO = 0.08f
 private const val ATTESA_GUIDA_MS = 3800L
 
 /**
- * Gli avvisi in corso **all'ora mostrata**, il piu' grave per primo.
+ * Gli avvisi in corso all'ora mostrata, il piu' grave per primo.
  *
  * Si filtrano sull'ora scelta e non sull'adesso: la barra delle ore sposta
  * tutta la schermata avanti e indietro nella giornata, e una pastiglia che
@@ -1480,19 +1312,10 @@ private fun List<WeatherAlert>.attiveA(momento: LocalDateTime?): List<WeatherAle
 }
 
 /**
- * La prossima allerta **ufficiale** che comincia dopo [momento], o nulla.
- *
- * **Prima la pastiglia diceva "nessun avviso" anche con un'allerta gia'
- * emessa.** Il servizio meteorologico pubblica le allerte con uno o due giorni
- * d'anticipo: il 4 ottobre MeteoAlarm aveva un'allerta gialla per temporali
- * sull'Emilia-Romagna valida dalle 14 del 6. L'app la scaricava, il
- * bollettino la elencava, ma la pastiglia guardava solo l'ora mostrata e
- * rassicurava - e nessuno apre un bollettino sotto "nessun avviso". Google
- * la mostrava; Caelum, che l'aveva in mano, no.
- *
- * Solo le ufficiali: un avviso calcolato sulle soglie di dopodomani e' una
- * previsione fra le altre, non una notizia che qualcuno ha emesso. A parita'
- * di inizio vince la piu' grave.
+ * La prossima allerta ufficiale che comincia dopo [momento], o nulla: le
+ * allerte escono con uno o due giorni d'anticipo, e la pastiglia non deve dire
+ * "nessun avviso" se una e' gia' emessa. Solo le ufficiali; a parita' di
+ * inizio vince la piu' grave.
  */
 internal fun List<WeatherAlert>.prossimaUfficiale(momento: LocalDateTime): WeatherAlert? =
     filter { it.official && it.onset?.isAfter(momento) == true }
@@ -1525,7 +1348,7 @@ val LocalPaletteCielo = androidx.compose.runtime.compositionLocalOf<SalaPalette?
 private const val QUOTA_CIELO = 0.30f
 
 /**
- * **Col testo grande il cielo cede il posto.** Chi ingrandisce i caratteri
+ * Col testo grande il cielo cede il posto. Chi ingrandisce i caratteri
  * dalle impostazioni del telefono ha bisogno di leggere prima che di guardare
  * il cielo: a 1,3 le schede piene superavano il tetto di un centinaio di
  * punti e tornavano a scorrere dentro di se'. La quota del cielo scende col

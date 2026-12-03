@@ -133,7 +133,7 @@ class WidgetConfigActivity : ComponentActivity() {
         val tipo = kind
         if (tipo != null && tipo.needsPlace && place != null && tipo != WidgetKind.ARIA && tipo != WidgetKind.MARE && vista != VistaWidget.ARIA && vista != VistaWidget.MARE) {
             val scaricata = withTimeoutOrNull(DOWNLOAD_TIMEOUT_MS) {
-                WidgetForecast.scarica(this@WidgetConfigActivity, place)
+                WidgetForecast.scarica(this@WidgetConfigActivity, place).isSuccess
             } ?: false
             if (!scaricata) runCatching { AggiornaWidgetWorker.appenaPossibile(this) }
         }

@@ -4,6 +4,10 @@ on:
   push:
     branches:
       - "**"
+  # Le sonde delle API girano una volta a settimana e a mano, non a ogni push:
+  # sono circa duecento richieste a Open-Meteo per giro.
+  schedule:
+    - cron: "23 3 * * 1"
   workflow_dispatch:
     inputs:
       # Il baseline profile si genera su richiesta, non a ogni giro: vuole un
@@ -24,17 +28,14 @@ concurrency:
   group: build-${{ github.ref }}
   cancel-in-progress: true
 
-# **I runner sono fissati a `ubuntu-26.04`, non `ubuntu-latest`.** Le due
-# cose che questo workflow prende dall'immagine - l'SDK Android e l'emulatore -
-# sono gia' cadute una volta per un cambio d'immagine (il 17 settembre, vedi il
-# passo "SDK Android dell'immagine"). Il passaggio da 24 a 26 si e' fatto
-# apposta, con due giri dedicati tutti verdi (37041436318 e 37220941697), e non
-# come effetto collaterale del 19 ottobre. Il prossimo si fa allo stesso modo.
+# Runner fissati a `ubuntu-26.04`, non `ubuntu-latest`: SDK ed emulatore
+# vengono dall'immagine, e un cambio d'immagine li ha gia' rotti una volta.
 # CONTESTO §46, §49.7.
 jobs:
   # Indipendente dal build: voglio il contratto reale dell'API anche quando
   # la compilazione fallisce.
   probe-api:
+    if: github.event_name != 'push'
     runs-on: ${{ inputs.runner || 'ubuntu-26.04' }}
     permissions:
       contents: write
@@ -66,15 +67,8 @@ jobs:
           head -c 400 /tmp/ciout/safe.json; echo
           head -c 400 /tmp/ciout/extra.json; echo
 
-      # La qualita' dell'aria sta su un altro host e ha un contratto suo: il
-      # widget che la mostra si fida di questi nomi di campo, e qui si vede se
-      # sono ancora quelli.
-      # **E fuori Europa?** L'indice europeo e' una scala europea, e applicarla
-      # a Tokyo da' un numero giusto su una scala sbagliata. La domanda vera e'
-      # se l'endpoint lo riempia comunque fuori dal suo dominio o lo lasci
-      # nullo: da quella risposta dipende se l'app puo' lasciar decidere ai
-      # dati quale scala usare, o se deve deciderlo da se'. Si chiede quindi
-      # negli stessi tre punti in cui si guarda tutto il resto.
+      # Qualita' dell'aria: altro host, contratto suo. Si chiede anche fuori
+      # Europa, per vedere se l'indice europeo arriva nullo o pieno.
       - name: Interroga la qualita' dell'aria
         run: |
           mkdir -p /tmp/ciout
@@ -120,13 +114,8 @@ jobs:
             head -c 500 "/tmp/ciout/mare-$nome.json"; echo
           done
 
-      # L'archivio, per "un anno fa oggi" (CONTESTO §64.4): un giorno, una
-      # localita'. **E' il solo posto da cui il formato si e' potuto vedere**:
-      # dal container in cui il codice e' stato scritto l'host era bloccato,
-      # quindi `parseStorico` e' provato solo su un esempio fatto a mano. Se qui
-      # la forma di `daily` non e' quella attesa, la riga "un anno fa" non
-      # comparira' e nessuno lo dira'. La neve (zero termico e quota) si guarda
-      # sulle Dolomiti, dove ce n'e' piu' spesso.
+      # L'archivio, per "un anno fa oggi" (CONTESTO §64.4); la neve (zero
+      # termico e quota) si guarda sulle Dolomiti.
       - name: Interroga archivio e quota neve
         continue-on-error: true
         run: |
@@ -141,25 +130,9 @@ jobs:
             -o /tmp/ciout/neve-dolomiti.json || true
           head -c 600 /tmp/ciout/neve-dolomiti.json; echo
 
-      # Le allerte vengono da MeteoAlarm, che e' l'unica fonte pubblica e senza
-      # accordi su cui i servizi nazionali - per l'Italia la Protezione Civile e
-      # i centri funzionali regionali - pubblicano i propri avvisi.
-      #
-      # Questo passo e' l'unico posto del progetto da cui il feed sia davvero
-      # raggiungibile, e serve a due cose. La prima: gli RSS legacy sono stati
-      # spenti il 14 gennaio 2026, quindi si verifica che l'Atom risponda. La
-      # seconda, piu' importante: il parser si fida di `cap:event` - dove il
-      # colore sta scritto in inglese dentro la frase - e di `cap:severity`,
-      # `cap:areaDesc`, `cap:expires`. Se uno di quei nomi cambia a monte l'app
-      # smetterebbe di mostrare le allerte **senza dirlo a nessuno**.
-      #
-      # Questo passo si e' gia' guadagnato lo stipendio: la prima stesura del
-      # parser cercava `awareness_level` e `awareness_type`, che nel feed non
-      # esistono. Zero occorrenze su trentacinquemila byte, e ogni allerta
-      # sarebbe uscita come una gialla generica.
-      #
-      # Non fa fallire il giro: un feed di allertamento momentaneamente giu' non
-      # e' un difetto del codice, e l'app in quel caso ripiega sulle soglie.
+      # Le allerte MeteoAlarm (Atom, CAP): si verifica che il feed risponda e
+      # che i campi letti dal parser (`cap:event`, `cap:severity`,
+      # `cap:areaDesc`, `cap:expires`) ci siano ancora. Non fa fallire il giro.
       - name: Interroga MeteoAlarm
         continue-on-error: true
         run: |
@@ -168,11 +141,8 @@ jobs:
           curl -sSL -w "\nHTTP %{http_code}\n" "$FEED" -o /tmp/ciout/allerte.xml
           echo "--- byte ricevuti: $(wc -c < /tmp/ciout/allerte.xml) ---"
           head -c 600 /tmp/ciout/allerte.xml; echo
-          # La stessa richiesta con gli header dell'app (`Http.kt`,
-          # `WeatherAlertsRepository.FEED_ACCEPT`). Non e' scrupolo: con i soli
-          # tipi XML il server rispondeva 406 all'app e 200 a curl, che manda
-          # `*/*`, e nessuna allerta ufficiale arrivava senza che
-          # questa sonda lo vedesse (CONTESTO §8-ter).
+          # La stessa richiesta con gli header dell'app: con i soli tipi XML il
+          # server rispondeva 406 (CONTESTO §8-ter).
           curl -sS -o /dev/null -w "con gli header dell'app: HTTP %{http_code}, %{size_download} byte, %{content_type}\n" \
             -H "Accept: application/atom+xml, application/xml;q=0.9, */*;q=0.8" \
             -H "User-Agent: Caelum/1.0 (+https://github.com/NoximilienCoxen/test-weather)" \
@@ -185,58 +155,15 @@ jobs:
             fi
           done
 
-      # Quale modello numerico e' il piu' fine sopra l'Emilia-Romagna non si
-      # risponde a memoria: i modelli vengono aggiunti e ritirati, e uno
-      # accettato non e' lo stesso di uno che ha davvero dei valori sopra
-      # Noceto. Lo si chiede all'API, e la risposta finisce fra gli artefatti.
-      # ── E le allerte fuori Europa? ──────────────────────────────────────────
-      #
-      # MeteoAlarm copre l'Europa e basta: a Tokyo, New York o Sydney l'app non
-      # mostra **nessun** avviso, e non perche' non ce ne siano. Il buco di
-      # copertura mondiale e' questo, non la previsione - quella `best_match` la
-      # prende gia' dai modelli nazionali.
-      #
-      # La fonte mondiale plausibile e' il Severe Weather Information Centre
-      # della WMO, gestito dall'osservatorio di Hong Kong, che raccoglie in CAP
-      # i bollettini di oltre centotrenta servizi nazionali. Il formato e' lo
-      # stesso che l'app **sa gia' leggere**: `parseFeed` e `toAlert` esistono,
-      # sono provati contro il bollettino vero, e una seconda fonte CAP
-      # riuserebbe parser, modello e schermata.
-      #
-      # Qui non si scrive ancora una riga di parser, e non e' prudenza: e' la
-      # lezione che questo passo si e' gia' guadagnata una volta. La prima
-      # stesura del lettore di MeteoAlarm cercava `awareness_level` e
-      # `awareness_type`, che nel feed **non esistono** - zero occorrenze su
-      # trentacinquemila byte - e ogni allerta sarebbe uscita gialla generica.
-      # Da questo container gli indirizzi qui sotto non si raggiungono, quindi
-      # scrivere il parser adesso vorrebbe dire scriverlo a memoria: **prima si
-      # guarda cosa risponde davvero.**
-      #
-      # **Il primo giro ha gia' insegnato qualcosa**: quattro indirizzi provati a
-      # memoria, quattro 404. Risponde solo la pagina che li elenca, e gli
-      # indirizzi veri stanno scritti dentro di lei - quindi adesso si leggono
-      # di li' invece di continuare a indovinarli. E' la stessa disciplina di
-      # `probe_models`, che l'elenco dei modelli se lo fa dare dall'errore
-      # dell'API invece di tenerne una copia.
-      #
-      # Nessun passo qui fa fallire il giro: una fonte di allertamento
-      # momentaneamente giu' non e' un difetto del codice.
-      #
-      # Il FOSS Public Alert Server, l'altra fonte mondiale in circolazione, non
-      # e' fra questi apposta: chi lo scrive dichiara che **non e' ancora pronto
-      # per la produzione**, e una fonte di allertamento in sviluppo e' la cosa
-      # meno adatta a cui affidare un avviso di temporale.
+      # Il modello piu' fine sopra l'Emilia-Romagna si chiede all'API.
+      # Allerte fuori Europa: si guarda cosa risponde la fonte WMO (SWIC)
+      # prima di scrivere un lettore. Nessun passo qui fa fallire il giro.
       - name: Interroga le allerte mondiali
         continue-on-error: true
         run: |
           mkdir -p /tmp/ciout
           {
             echo "=== la pagina degli indirizzi, e quali indirizzi porta ==="
-            #
-            # Il primo giro aveva provato quattro strade indovinate a memoria e
-            # **tutte e quattro erano 404**: risponde solo questa pagina, e gli
-            # indirizzi veri stanno scritti dentro. Leggerli di li' e' l'unico
-            # modo che non passa per un'ipotesi.
             PAGE="https://severeweather.wmo.int/feeds.html"
             curl -sSL --max-time 25 -H "User-Agent: caelum-probe" "$PAGE" \
               -o /tmp/ciout/_feeds.html || true
@@ -249,12 +176,8 @@ jobs:
               | grep -viE '\.(css|js|png|jpg|ico|ttf|woff2?)' | sort -u | head -40
             echo
 
-            # **La pagina non porta nessun indirizzo di feed nel suo HTML**: la
-            # lista se la costruisce da sola con JavaScript, e il titolo dice
-            # "(Demo)". Restano allora i link che la pagina **s'i** contiene, e
-            # il piu' promettente e' il registro delle autorita' di
-            # allertamento: e' li' che stanno, se stanno da qualche parte, gli
-            # indirizzi CAP dei servizi nazionali.
+            # La pagina costruisce la lista in JavaScript: si legge il registro
+            # delle autorita' di allertamento.
             echo "=== cosa risponde davvero ==="
             for url in \
               "https://alertingauthority.wmo.int/authorities.json" \
@@ -291,23 +214,13 @@ jobs:
       - name: Quali modelli coprono l'Italia
         run: python3 scripts/probe_models.py
 
-      # Quali versioni delle dipendenze esistano oggi non si risponde a memoria,
-      # ed e' un guaio silenzioso: il progetto si e' ritrovato una Compose BOM
-      # del 2026 accanto a un core-ktx del 2024 senza che niente lo segnalasse.
-      # Da dentro il container di sviluppo dl.google.com e Maven Central non si
-      # raggiungono (403 al CONNECT), quindi la domanda si gira qui, come gia'
-      # si fa per i modelli numerici e per il formato del feed MeteoAlarm.
-      #
-      # Non fa fallire il giro: una dipendenza vecchia e' una decisione da
-      # prendere leggendo l'elenco, non un errore di compilazione.
+      # Le versioni delle dipendenze disponibili oggi, nel log. Non fa
+      # fallire il giro.
       - name: Quali versioni esistono davvero
         continue-on-error: true
         run: OUT=/tmp/ciout/dipendenze.txt python3 scripts/probe_deps.py
 
-      # Lo stesso, per le azioni di questo workflow: quale versione esiste e
-      # su quale Node gira. GitHub ha cominciato ad avvisare che alcune sono
-      # ancora su Node 20 (CONTESTO §46), e i loro repository da dentro il
-      # container non si leggono.
+      # Lo stesso per le azioni del workflow (versione e Node).
       # Le pagine di licenza delle fonti, per copiare verbatim le frasi di
       # attribuzione nelle note legali (CONTESTO §47).
       - name: Le licenze delle fonti
@@ -332,10 +245,7 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: bash scripts/publish.sh api
 
-  # I test stanno in un job loro e non dentro `build`: sono veloci, non hanno
-  # bisogno dell'SDK completo, e con l'APK che dipende da `build` un test rosso
-  # non deve impedire di avere comunque un APK da installare. Cio' che dicono
-  # si legge lo stesso.
+  # I test in un job loro: un test rosso non toglie l'APK da installare.
   test:
     runs-on: ${{ inputs.runner || 'ubuntu-26.04' }}
     # Scrittura solo per pubblicare i disegni dei widget su `ci-artifacts`.
@@ -351,26 +261,14 @@ jobs:
 
       - uses: gradle/actions/setup-gradle@v5
 
-      # **Niente `setup-android`, e il perche' vale piu' della riga.**
-      #
-      # Il 17 settembre 2026 quel passo e' caduto in tutti e due i job, prima
-      # con `v3` e poi con `v4`: giri rossi senza una riga `e:`, senza
-      # annotazioni d'errore e senza `/tmp/build.log`, perche' non si arrivava a
-      # compilare. La prima diagnosi - "GitHub forza Node 24 e la v3 dichiara
-      # node20" - era **plausibile e sbagliata**: la v4 dichiara `node24` e
-      # cade identica. Era stata dedotta da un avviso che si trovava li' per
-      # caso, che e' lo stesso errore di metodo gia' pagato due volte da questo
-      # progetto deducendo dai pixel.
-      #
-      # Il motivo vero non si e' mai potuto leggere: il log grezzo sta su un
-      # host che la politica di uscita del container blocca al CONNECT. E di
-      # fronte a una dipendenza che fallisce **e non sa dire perche'**, la
-      # risposta non e' cambiarle versione una terza volta: e' toglierla.
-      #
-      # L'immagine del runner porta gia' l'SDK Android. Qui si dichiara
-      # dove sta e lo si mette nel PATH; se non ci fosse, lo si dice con un
-      # `::error::`, che si legge dall'API anche quando i log non si leggono.
-      # Cosi' il prossimo guasto in questo punto arriva gia' spiegato.
+      # I jar di Robolectric (android-all) fra un giro e l'altro.
+      - uses: actions/cache@v4
+        with:
+          path: ~/.m2/repository/org/robolectric
+          key: robolectric-${{ hashFiles('gradle/libs.versions.toml') }}
+
+      # Niente `setup-android` (caduto il 17/9/2026 senza un log leggibile): si
+      # usa l'SDK dell'immagine e, se manca, lo si dice con `::error::`.
       - name: SDK Android dell'immagine
         run: |
           SDK="${ANDROID_SDK_ROOT:-${ANDROID_HOME:-}}"
@@ -399,36 +297,13 @@ jobs:
           sdkmanager --install "platforms;android-37.2" "build-tools;36.0.0" \
             || echo "sdkmanager non ha installato: lascio che sia AGP a scaricare"
 
-      # Lint gira accanto ai test e non dentro `build`: sono i due controlli che
-      # parlano del codice, mentre `build` produce l'artefatto.
-      #
-      # Con `textReport` il referto finisce **nel log**, non solo in un HTML da
-      # scaricare: da qui gli artefatti non si aprono, e un rapporto che nessuno
-      # legge non e' un controllo.
+      # Lint accanto ai test; `textReport` mette il referto nel log.
       - name: lintDebug
         run: ./gradlew lintDebug --no-daemon
 
-      # **I test girano prima di qualunque caricamento, e girano comunque.**
-      #
-      # Prima stavano dopo l'upload del referto di lint, e questo bastava a
-      # saltarli del tutto. Il change che lo ha insegnato: sul commit 87746a1 di
-      # `main` il caricamento ha trasferito i suoi trentamila byte e poi e'
-      # morto nel *finalizzare* l'artefatto, con un 403 che veniva
-      # dall'archivio di GitHub e non da noi:
-      #
-      #   Failed to FinalizeArtifact: non-retryable error: (403) Forbidden
-      #
-      # Il passo non aveva `continue-on-error`, quindi `testDebugUnitTest` e'
-      # stato **saltato**, e il caricamento seguente lo ha confermato senza che
-      # nessuno lo leggesse: "No files were found with the provided path:
-      # app/build/reports/tests/". Ottantasei prove non eseguite, e la
-      # schermata delle Actions che diceva "test: failure" - cioe' la stessa
-      # faccia che avrebbe avuto un test rosso davvero.
-      #
-      # Da qui le tre regole di questo job: i test stanno prima, hanno
-      # `if: always()` cosi' un lint rosso non se li porta dietro, e **nessun
-      # caricamento puo' far fallire niente**. Un artefatto e' una comodita' per
-      # chi legge dopo; le prove sono il controllo.
+      # I test prima di ogni caricamento e con `if: always()`: un 403
+      # dell'archivio artefatti li aveva fatti saltare. Nessun caricamento puo'
+      # far fallire il job.
       - name: testDebugUnitTest
         if: always()
         run: |
@@ -441,14 +316,7 @@ jobs:
             exit 1
           }
 
-      # **Il conto, scritto nel log.**
-      #
-      # Un giro verde non dice se le prove sono girate: puo' voler dire che sono
-      # passate tutte, oppure che non ne e' partita nessuna. Sono due cose molto
-      # diverse e finora avevano la stessa faccia. Qui si contano dagli XML e il
-      # numero finisce nel log, dove si legge senza scaricare niente.
-      #
-      # Zero prove **fa fallire il giro**: e' la guardia che sarebbe servita.
+      # Il conto delle prove nel log; zero prove fa fallire il giro.
       - name: Quante prove sono girate
         if: always()
         run: |
@@ -487,12 +355,8 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
-      # I due referti, in coda e senza potere di nuocere.
-      #
-      # `continue-on-error` su entrambi: un 403 dell'archivio artefatti di
-      # GitHub non e' un difetto di questo progetto, e non deve tingere di rosso
-      # un giro in cui il codice sta bene ne' - come e' successo - impedire ai
-      # test di partire.
+      # I referti, con `continue-on-error`: un 403 dell'archivio artefatti non
+      # e' un difetto del codice.
       - uses: actions/upload-artifact@v6
         if: always()
         continue-on-error: true
@@ -516,20 +380,11 @@ jobs:
 
   build:
     runs-on: ${{ inputs.runner || 'ubuntu-26.04' }}
-    # **Mancava, e non si vedeva.** Gli altri tre job che pubblicano su
-    # `ci-artifacts` lo dichiarano; questo no, quindi il suo `GITHUB_TOKEN` era
-    # in sola lettura e la `git push` di `publish.sh` veniva respinta. Il passo
-    # che doveva pubblicare gli errori di compilazione moriva percio' in
-    # silenzio, proprio nel giro in cui serviva.
+    # Scrittura per `publish.sh`, che spinge gli errori su `ci-artifacts`.
     permissions:
       contents: write
     steps:
-      # `fetch-depth: 0`, cioe' la storia intera, e non e' un vezzo: il
-      # `versionCode` adesso e' il numero di commit del ramo, e il checkout
-      # predefinito ne scarica **uno solo**. Con lo shallow ogni build direbbe
-      # di essere la versione 1 - esattamente il numero fisso da cui si voleva
-      # uscire, ma stavolta in un modo che sembra funzionare. Il repository sta
-      # in due megabyte: la storia intera non costa niente.
+      # Storia intera: il `versionCode` e' il numero di commit.
       - uses: actions/checkout@v5
         with:
           fetch-depth: 0
@@ -541,26 +396,8 @@ jobs:
 
       - uses: gradle/actions/setup-gradle@v5
 
-      # **Niente `setup-android`, e il perche' vale piu' della riga.**
-      #
-      # Il 17 settembre 2026 quel passo e' caduto in tutti e due i job, prima
-      # con `v3` e poi con `v4`: giri rossi senza una riga `e:`, senza
-      # annotazioni d'errore e senza `/tmp/build.log`, perche' non si arrivava a
-      # compilare. La prima diagnosi - "GitHub forza Node 24 e la v3 dichiara
-      # node20" - era **plausibile e sbagliata**: la v4 dichiara `node24` e
-      # cade identica. Era stata dedotta da un avviso che si trovava li' per
-      # caso, che e' lo stesso errore di metodo gia' pagato due volte da questo
-      # progetto deducendo dai pixel.
-      #
-      # Il motivo vero non si e' mai potuto leggere: il log grezzo sta su un
-      # host che la politica di uscita del container blocca al CONNECT. E di
-      # fronte a una dipendenza che fallisce **e non sa dire perche'**, la
-      # risposta non e' cambiarle versione una terza volta: e' toglierla.
-      #
-      # L'immagine del runner porta gia' l'SDK Android. Qui si dichiara
-      # dove sta e lo si mette nel PATH; se non ci fosse, lo si dice con un
-      # `::error::`, che si legge dall'API anche quando i log non si leggono.
-      # Cosi' il prossimo guasto in questo punto arriva gia' spiegato.
+      # Niente `setup-android` (caduto il 17/9/2026 senza un log leggibile): si
+      # usa l'SDK dell'immagine e, se manca, lo si dice con `::error::`.
       - name: SDK Android dell'immagine
         run: |
           SDK="${ANDROID_SDK_ROOT:-${ANDROID_HOME:-}}"
@@ -609,12 +446,8 @@ jobs:
             grep -E "^e: |^w: .*(error|Error)" /tmp/build.log | head -40
             echo "=========================================================="
 
-            # **Le stesse righe, anche come annotazioni.** E' la via che non
-            # chiede niente a nessuno: un `::error::` finisce nella check-run, e
-            # le annotazioni si leggono dall'API di GitHub, che passa - mentre il
-            # log grezzo sta su un host che la politica di uscita del container
-            # di sviluppo blocca al CONNECT. Otto righe: la prima e' quasi
-            # sempre quella vera, e il tetto per passo e' dieci.
+            # Le stesse righe come annotazioni, leggibili dall'API (al massimo
+            # dieci per passo).
             grep -E "^e: " /tmp/build.log | head -8 | while IFS= read -r riga; do
               echo "::error::$riga"
             done
@@ -622,18 +455,8 @@ jobs:
             exit 1
           }
 
-      # ── Gli errori di compilazione, dove si possono leggere ─────────────
-      #
-      # **Il passo qui sopra li stampa gia', e per tre volte non e' bastato.**
-      # Il log grezzo di Actions sta su `results-receiver.actions.githubusercontent.com`,
-      # che la politica di uscita di questo container blocca al CONNECT: non si
-      # aggira, si dichiara. Risultato: a ogni build rossa l'errore vero esisteva
-      # e nessuno poteva leggerlo, e si ripiegava sul dedurlo - che in questo
-      # progetto e' andato male ogni volta (trappola #9).
-      #
-      # Il ramo `ci-artifacts` invece si legge con un `git fetch`, che passa. Gli
-      # errori vanno li'. Non e' un giro attorno alla politica: e' la stessa
-      # informazione su un canale a cui si ha gia' accesso.
+      # Gli errori di compilazione anche su `ci-artifacts`, leggibili con un
+      # `git fetch` quando il log di Actions non si raggiunge.
       - name: Errori di compilazione, in chiaro
         if: failure()
         env:
@@ -647,16 +470,12 @@ jobs:
             echo "=== ultime 120 righe del log ==="
             tail -120 /tmp/build.log 2>/dev/null || echo "(nessun /tmp/build.log)"
           } > /tmp/ciout/errori.txt
-          # `|| true`: un guasto nel **raccontare** il guasto non deve
-          # sostituirsi a lui. E' l'inciampo del giro scorso - questo passo e'
-          # fallito per il permesso mancante, e da fuori sembrava che fosse
-          # fallito lui e non la compilazione.
+          # `|| true`: un guasto nel pubblicare non deve coprire quello vero.
           bash scripts/publish.sh compilazione || echo "pubblicazione fallita: resta l'annotazione"
           true
 
-      # La release adesso passa da R8, e un flag che non compila nessuno non e'
-      # acceso: e' solo scritto. Qui ci passa a ogni giro, cosi' una regola di
-      # keep che manca si vede subito invece che il giorno in cui si pubblica.
+      # La release passa da R8 a ogni giro: una regola di keep che manca si
+      # vede subito.
       - name: assembleRelease
         run: |
           set -o pipefail
@@ -668,13 +487,8 @@ jobs:
             exit 1
           }
 
-      # **La release, firmata con la chiave di debug, solo per provarla.**
-      # Nessuno aveva mai aperto la build che passa da R8: compilava e basta, e
-      # una regola di keep mancante rompe la lettura della previsione in
-      # silenzio, a runtime. Firmata con la stessa chiave di debug della build
-      # di debug, si installa sopra di lei sull'emulatore (`prova_release.sh`)
-      # e ne eredita i dati. Non finisce in nessun rilascio: e' un artefatto a
-      # parte, `apk-release-prova`, e lo store riceve il bundle qui sotto.
+      # La release firmata con la chiave di debug, solo per provarla
+      # sull'emulatore (`prova_release.sh`). Artefatto a parte, mai rilasciata.
       - name: Release firmata per la prova
         run: |
           set -e
@@ -695,16 +509,9 @@ jobs:
           path: apk-release/*.apk
           if-no-files-found: error
 
-      # **Cio' che lo store vuole: un bundle (.aab), non un APK.** Telefono e
-      # orologio, uno per ciascuno. Si compila a ogni giro per la stessa
-      # ragione di `assembleRelease`: un percorso che gira solo il giorno della
-      # pubblicazione si rompe quel giorno.
-      #
-      # La chiave di caricamento arriva dai segreti del repository, in base64
-      # (`CAELUM_KEYSTORE_BASE64`) con le sue tre parole. **Finche' i segreti
-      # non ci sono il passo resta verde** e lo dice con un avviso: il bundle
-      # esce lo stesso, ma non e' firmato per lo store. I segreti non arrivano
-      # ai giri lanciati da un fork, ed e' giusto cosi'. PUBBLICAZIONE.md.
+      # Il bundle per lo store (telefono e orologio), a ogni giro. Firmato se
+      # ci sono i segreti (`CAELUM_KEYSTORE_BASE64` e le tre parole), altrimenti
+      # esce non firmato con un avviso. PUBBLICAZIONE.md.
       - name: bundleRelease (per lo store)
         env:
           CAELUM_KEYSTORE_BASE64: ${{ secrets.CAELUM_KEYSTORE_BASE64 }}
@@ -734,16 +541,8 @@ jobs:
           path: bundle/*.aab
           if-no-files-found: error
 
-      # **Quanto pesa, detto e non dedotto.** Questo giro di pulizia ha tolto un
-      # megabyte di risorse senza un solo riferimento, e per saperlo bisognava
-      # scaricare due APK e confrontarli a mano. Un numero stampato a ogni giro
-      # costa una riga e fa vedere la prossima crescita il giorno in cui
-      # succede, non sei mesi dopo. Risorse e codice si contano separati perche'
-      # crescono per ragioni diverse: le prime senza che nessuno scriva niente.
-      #
-      # Il totale e' quello vero dell'APK, compresso; le due voci sotto sono
-      # **scompattate**, perche' e' cio' che `unzip -l` sa dire. Servono a
-      # confrontare un giro con l'altro, non a sommare al totale.
+      # Le dimensioni dell'APK nel log. Il totale e' compresso; risorse e
+      # codice sono scompattati (`unzip -l`), per confrontare i giri.
       - name: Quanto pesa
         if: always()
         run: |
@@ -778,10 +577,21 @@ jobs:
           path: app/build/outputs/apk/debug/*.apk
           if-no-files-found: error
 
-      # **Un artifact a parte, non dentro `apk`.** `screenshots` e `rilascio`
-      # prendono "il primo .apk" che trovano in `apk/`: con due file dentro
-      # avrebbero potuto installare l'orologio sull'emulatore del telefono, o
-      # pubblicarlo come `weather.apk`. CONTESTO §50.
+      # La stessa debug con gli agganci della galleria, solo per `screenshots`:
+      # quella pubblicata qui sopra non li ha (app/build.gradle.kts).
+      - name: assembleDebug con gli agganci
+        if: success()
+        run: ./gradlew :app:assembleDebug -Pcattura=true --no-daemon
+
+      - uses: actions/upload-artifact@v6
+        if: success()
+        with:
+          name: apk-cattura
+          path: app/build/outputs/apk/debug/*.apk
+          if-no-files-found: error
+
+      # Un artifact a parte: `screenshots` e `rilascio` prendono il primo .apk
+      # in `apk/`. CONTESTO §50.
       - uses: actions/upload-artifact@v6
         if: success()
         with:
@@ -789,13 +599,8 @@ jobs:
           path: wear/build/outputs/apk/debug/*.apk
           if-no-files-found: error
 
-  # Livello 3: l'APK in mano al telefono. Tag fisso, cosi' il link resta
-  # sempre lo stesso e si puo' salvare fra i preferiti.
-  #
-  # Solo da main: un push su un branch di lavoro non deve mai
-  # sovrascrivere l'unica release che le persone installano. Prima di
-  # questa condizione ogni branch in corso, mai unito agli altri, poteva
-  # spedire sul telefono una build con funzionalita' diverse a caso.
+  # L'APK per il telefono, sotto un tag fisso (`apk-latest`). Solo da main:
+  # un ramo di lavoro non deve sovrascrivere la build che le persone installano.
   rilascio:
     needs: build
     if: github.ref == 'refs/heads/main'
@@ -820,12 +625,8 @@ jobs:
           cp "$(find wear-apk -name '*.apk' | head -1)" rilascio/wear.apk
           ls -la rilascio
 
-      # **v3, la prima su Node 24** (`probe_azioni.py`, 2 ottobre 2026). Questo
-      # job gira solo su `main`, quindi da un ramo non si prova: prima di alzarla
-      # la sonda ha confrontato i parametri di v2 e v3, e nessuno di quelli
-      # usati qui (`tag_name`, `name`, `prerelease`, `files`, `body`) e'
-      # sparito. Il primo rilascio dopo l'unione va guardato: la pagina della
-      # release `apk-latest` deve avere ancora `weather.apk`. CONTESTO §48.
+      # v3, la prima su Node 24. Dopo l'unione, la release `apk-latest` deve
+      # avere ancora `weather.apk`. CONTESTO §48.
       - uses: softprops/action-gh-release@v3
         with:
           tag_name: apk-latest
@@ -853,10 +654,7 @@ jobs:
 
             Commit: ${{ github.sha }}
 
-      # Il rilascio conserva gli allegati che nessuno sovrascrive. Rinominando
-      # l'APK ne sono rimasti due, uno vecchio e uno nuovo, e chi arriva sulla
-      # pagina non ha modo di sapere quale sia quello buono: se ne scarica uno a
-      # caso e installa l'app di ieri.
+      # Via gli allegati vecchi: resta un solo APK da scaricare.
       - name: Togli gli allegati che non c'entrano piu'
         env:
           GH_TOKEN: ${{ github.token }}
@@ -875,9 +673,7 @@ jobs:
   screenshots:
     needs: build
     runs-on: ${{ inputs.runner || 'ubuntu-26.04' }}
-    # 40 e non 30: con la serie inglese nei due temi (CONTESTO §49.6) la
-    # cattura e' arrivata a 27 minuti, e un giro che scade perde tutta la
-    # galleria, non solo la coda.
+    # 40 minuti: la galleria in due lingue e due temi arriva a 27 (CONTESTO §49.6).
     timeout-minutes: 40
     permissions:
       contents: write
@@ -894,7 +690,7 @@ jobs:
 
       - uses: actions/download-artifact@v7
         with:
-          name: apk
+          name: apk-cattura
           path: apk
 
       # Fuori da `apk/`: `capture.sh` installa "il primo .apk" che trova li'.
@@ -915,14 +711,8 @@ jobs:
           target: default
           arch: x86_64
           profile: pixel_6
-          # Il giro precedente moriva a meta' con "Failed to find ColorBuffer"
-          # (trappola #38, e adesso se ne conosce il meccanismo): trenta scatti
-          # vogliono trenta riavvii dell'app, ogni riavvio ricrea una superficie
-          # GL, e prima o poi il guest chiede al lato host un buffer che il lato
-          # host non ha piu'. Qui si tolgono le due cose che glielo rendono piu'
-          # probabile - poca memoria e uno snapshot che gia' nel log falliva il
-          # caricamento - e gli si danno i quattro processori del runner invece
-          # di uno.
+          # Piu' memoria, niente snapshot e quattro CPU: con trenta riavvii
+          # dell'app l'emulatore perdeva i buffer GL (trappola #38).
           ram-size: 4096M
           cores: 4
           disable-animations: true
@@ -947,13 +737,9 @@ jobs:
           path: /tmp/ciout
           if-no-files-found: warn
 
-  # ── Il baseline profile (CONTESTO §45) ─────────────────────────────────────
-  #
-  # Solo a mano, con `profilo` acceso. Gira il modulo `:baselineprofile` su un
-  # emulatore come quello degli scatti, e pubblica il file prodotto fra gli
-  # artefatti (`profilo`). Il file si copia poi in `app/src/main/`, a mano:
-  # un giro di CI che scrive nel ramo da solo sarebbe un commit che nessuno ha
-  # letto.
+  # ── Il baseline profile (CONTESTO §45) ──
+  # Solo a mano, con `profilo` acceso; il file prodotto si copia a mano in
+  # `app/src/main/`.
   profilo:
     if: github.event_name == 'workflow_dispatch' && inputs.profilo
     runs-on: ${{ inputs.runner || 'ubuntu-26.04' }}
@@ -1002,7 +788,7 @@ jobs:
       - name: Compila app e generatore
         run: |
           mkdir -p /tmp/ciout
-          ./gradlew :app:assembleDebug :baselineprofile:assembleDebug --no-daemon 2>&1 | tee /tmp/ciout/compila.log
+          ./gradlew :app:assembleDebug :baselineprofile:assembleDebug -Pcattura=true --no-daemon 2>&1 | tee /tmp/ciout/compila.log
           exit ${PIPESTATUS[0]}
 
       - name: Emulatore e raccolta

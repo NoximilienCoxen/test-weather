@@ -1,5 +1,6 @@
 package com.caelumweather
 
+import com.caelumweather.data.impostaVersioneAgente
 import android.app.Application
 import com.caelumweather.lingua.Lingue
 import com.caelumweather.lingua.inizializza
@@ -13,6 +14,7 @@ import com.caelumweather.sync.SincronizzaOrologio
 class CaelumApp : Application() {
     override fun onCreate() {
         super.onCreate()
+        impostaVersioneAgente(BuildConfig.VERSION_NAME)
         Lingue.inizializza(this)
         // Localita', unita' e lingua all'orologio, se ce n'e' uno (CONTESTO §50).
         SincronizzaOrologio.avvia(this)

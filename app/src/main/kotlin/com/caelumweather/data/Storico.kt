@@ -68,7 +68,7 @@ private val storicoJson = Json {
  */
 internal fun parseStorico(body: String): GiornoStorico? {
     val dto = storicoJson.decodeFromString<StoricoDto>(body)
-    if (dto.error == true) error(dto.reason ?: "Open-Meteo (archivio) ha risposto con un errore")
+    if (dto.error == true) erroreOpenMeteo(dto.reason, "Open-Meteo (archivio)")
     val d = dto.daily ?: return null
     val data = d.time.firstOrNull()?.let { runCatching { LocalDate.parse(it) }.getOrNull() } ?: return null
     val g = GiornoStorico(

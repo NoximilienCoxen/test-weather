@@ -36,8 +36,11 @@ Il pacchetto e' `com.caelumweather`.
 ## Compila e installa
 
 ```bash
-./gradlew :app:assembleDebug
+./gradlew :app:assembleDebug -Pcattura=true
 ```
+
+`-Pcattura=true` accende gli agganci `--ei`/`--ez` di `MainActivity`; senza,
+la debug e' quella pubblicata su `apk-latest` e gli agganci tacciono.
 
 poi, da PowerShell:
 

@@ -3,12 +3,9 @@ package com.caelumweather.widget
 import android.content.Context
 import com.caelumweather.data.Forecast
 import com.caelumweather.data.Place
+import com.caelumweather.data.PrevisioneCondivisa
 import com.caelumweather.data.ScortaPrevisioni
-import com.caelumweather.data.WeatherRepository
 import com.caelumweather.data.conOra
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.withContext
-import java.io.File
 import java.time.LocalDateTime
 import java.time.ZoneOffset
 import java.time.temporal.ChronoUnit
@@ -37,46 +34,22 @@ internal object WidgetForecast {
     private const val FRESCA_MINUTI = 25L
 
     suspend fun load(context: Context, place: Place): Forecast? {
-        val repository = WeatherRepository(place)
-        val file = ScortaPrevisioni.file(context.noBackupFilesDir, place)
-
-        // **Una scorta fresca basta, e non si chiede alla rete.** La riempie
-        // `AggiornaWidgetWorker`, che ha la rete garantita, o l'app aperta da
-        // poco; chiederla di nuovo qui, da un ridisegno senza rete, vorrebbe
-        // dire aspettare un fallimento per poi usare la stessa scorta.
-        leggi(file, repository, maxMinuti = FRESCA_MINUTI)?.let { return it }
-
-        val fresh = repository.loadWithBody().getOrNull()
-        if (fresh != null) {
-            val (forecast, body) = fresh
-            withContext(Dispatchers.IO) { runCatching { ScortaPrevisioni.conserva(file, body) } }
-            return forecast
+        val base = context.noBackupFilesDir
+        // Scorta fresca (la riempiono il lavoro in background e l'app) o rete.
+        PrevisioneCondivisa.carica(base, place, maxMinuti = FRESCA_MINUTI).getOrNull()?.let { (forecast, _) ->
+            return forecast.adessoLi()
         }
-
-        // La rete non c'era: si chiede un aggiornamento appena torna, e
-        // intanto si usa la scorta, anche se non e' fresca.
+        // La rete non c'era: aggiornamento appena torna, e intanto la scorta
+        // anche se non e' fresca.
         runCatching { AggiornaWidgetWorker.appenaPossibile(context) }
-        return leggi(file, repository, maxMinuti = ScortaPrevisioni.MAX_GIORNI * 24 * 60)
+        return PrevisioneCondivisa.soloScorta(base, place, maxMinuti = ScortaPrevisioni.MAX_GIORNI * 24 * 60)?.adessoLi()
     }
 
-    /** Scarica e conserva, senza leggere: lo usa il lavoro in background. */
-    suspend fun scarica(context: Context, place: Place): Boolean {
-        val (_, body) = WeatherRepository(place).loadWithBody().getOrNull() ?: return false
-        withContext(Dispatchers.IO) {
-            runCatching { ScortaPrevisioni.conserva(ScortaPrevisioni.file(context.noBackupFilesDir, place), body) }
-        }
-        return true
-    }
+    /** Porta in scorta una previsione recente, senza leggerla: lo usa il lavoro in background. */
+    suspend fun scarica(context: Context, place: Place): Result<Unit> =
+        PrevisioneCondivisa.carica(context.noBackupFilesDir, place).map { }
 
-    /** La scorta, se c'e' e non ha piu' di [maxMinuti], portata all'ora di adesso. */
-    private suspend fun leggi(file: File, repository: WeatherRepository, maxMinuti: Long): Forecast? =
-        withContext(Dispatchers.IO) {
-            runCatching {
-                val (testo, scritta) = ScortaPrevisioni.leggi(file, maxMinuti) ?: return@runCatching null
-                val saved = repository.parse(testo).copy(fetchedAt = scritta)
-                saved.agedTo(LocalDateTime.now(ZoneOffset.ofTotalSeconds(saved.utcOffsetSeconds)))
-            }.getOrNull()
-        }
+    private fun Forecast.adessoLi(): Forecast = agedTo(LocalDateTime.now(ZoneOffset.ofTotalSeconds(utcOffsetSeconds)))
 }
 
 /**

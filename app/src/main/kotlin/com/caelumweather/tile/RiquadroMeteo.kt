@@ -17,6 +17,8 @@ import com.caelumweather.lingua.Lingue
 import com.caelumweather.prefs.SettingsPrefs
 import com.caelumweather.prefs.TempUnit
 import com.caelumweather.widget.WidgetForecast
+import kotlinx.coroutines.CoroutineExceptionHandler
+import android.util.Log
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
@@ -42,7 +44,12 @@ import kotlin.math.roundToInt
  */
 class RiquadroMeteo : TileService() {
 
-    private val ambito = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
+    // Un errore qui (preferenze illeggibili, disegno) non deve chiudere l'app:
+    // il riquadro resta com'era.
+    private val ambito = CoroutineScope(
+        SupervisorJob() + Dispatchers.Main.immediate +
+            CoroutineExceptionHandler { _, errore -> Log.w("meteo", "riquadro non aggiornato", errore) },
+    )
     private var lettura: Job? = null
 
     override fun onStartListening() {
