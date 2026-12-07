@@ -1,9 +1,278 @@
 {
-    "@context": {
-        "@version": "1.1"
-    },
+    "@context": [
+        "https://geojson.org/geojson-ld/geojson-context.jsonld",
+        {
+            "@version": "1.1",
+            "wx": "https://api.weather.gov/ontology#",
+            "@vocab": "https://api.weather.gov/ontology#"
+        }
+    ],
     "type": "FeatureCollection",
-    "features": [],
+    "features": [
+        {
+            "id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.fe999df9478b564e22b52dcac6f5c99fb94246e1.005.1",
+            "type": "Feature",
+            "geometry": null,
+            "properties": {
+                "@id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.fe999df9478b564e22b52dcac6f5c99fb94246e1.005.1",
+                "@type": "wx:Alert",
+                "id": "urn:oid:2.49.0.1.840.0.fe999df9478b564e22b52dcac6f5c99fb94246e1.005.1",
+                "areaDesc": "Hudson; Eastern Bergen; Eastern Essex; Eastern Union; New York (Manhattan)",
+                "geocode": {
+                    "SAME": [
+                        "034017",
+                        "034003",
+                        "034013",
+                        "034039",
+                        "036061"
+                    ],
+                    "UGC": [
+                        "NJZ006",
+                        "NJZ104",
+                        "NJZ106",
+                        "NJZ108",
+                        "NYZ072"
+                    ]
+                },
+                "affectedZones": [
+                    "https://api.weather.gov/zones/forecast/NJZ006",
+                    "https://api.weather.gov/zones/forecast/NJZ104",
+                    "https://api.weather.gov/zones/forecast/NJZ106",
+                    "https://api.weather.gov/zones/forecast/NJZ108",
+                    "https://api.weather.gov/zones/forecast/NYZ072"
+                ],
+                "references": [
+                    {
+                        "@id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.45f525285da5e8e3aeb85779e444d681cdcbaadb.005.1",
+                        "identifier": "urn:oid:2.49.0.1.840.0.45f525285da5e8e3aeb85779e444d681cdcbaadb.005.1",
+                        "sender": "w-nws.webmaster@noaa.gov",
+                        "sent": "2026-12-06T03:37:00-05:00"
+                    },
+                    {
+                        "@id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.fe4b4b12b5838e4fc7b311469d82fa81e5d4be46.008.1",
+                        "identifier": "urn:oid:2.49.0.1.840.0.fe4b4b12b5838e4fc7b311469d82fa81e5d4be46.008.1",
+                        "sender": "w-nws.webmaster@noaa.gov",
+                        "sent": "2026-12-06T14:42:00-05:00"
+                    }
+                ],
+                "sent": "2026-12-07T02:39:00-05:00",
+                "effective": "2026-12-07T02:39:00-05:00",
+                "onset": "2026-12-07T05:00:00-05:00",
+                "expires": "2026-12-07T09:00:00-05:00",
+                "ends": "2026-12-07T09:00:00-05:00",
+                "status": "Actual",
+                "messageType": "Update",
+                "category": "Met",
+                "severity": "Minor",
+                "certainty": "Likely",
+                "urgency": "Expected",
+                "event": "Coastal Flood Statement",
+                "sender": "w-nws.webmaster@noaa.gov",
+                "senderName": "NWS Upton NY",
+                "headline": "Coastal Flood Statement issued December 7 at 2:39AM EST until December 7 at 9:00AM EST by NWS Upton NY",
+                "description": "* WHAT...Up to 1/2 foot of inundation above ground level expected\nin vulnerable areas near the waterfront and shoreline.\n\n* WHERE...In New Jersey, Hudson, Eastern Bergen, Eastern Essex\nand Eastern Union Counties. In New York, New York (Manhattan)\nCounty.\n\n* WHEN...Until 9 AM EST this morning.\n\n* IMPACTS...Brief minor flooding of the more vulnerable\nlocations near the waterfront and shoreline.",
+                "instruction": "Do not drive through flooded roadways.",
+                "response": "Monitor",
+                "note": null,
+                "parameters": {
+                    "AWIPSidentifier": [
+                        "CFWOKX"
+                    ],
+                    "WMOidentifier": [
+                        "WHUS41 KOKX 070739"
+                    ],
+                    "NWSheadline": [
+                        "COASTAL FLOOD STATEMENT REMAINS IN EFFECT UNTIL 9 AM EST THIS MORNING"
+                    ],
+                    "BLOCKCHANNEL": [
+                        "EAS",
+                        "NWEM",
+                        "CMAS"
+                    ],
+                    "VTEC": [
+                        "/O.CON.KOKX.CF.S.0047.261207T1000Z-261207T1400Z/"
+                    ],
+                    "eventEndingTime": [
+                        "2026-12-07T09:00:00-05:00"
+                    ]
+                },
+                "scope": "Public",
+                "code": "IPAWSv1.0",
+                "language": "en-US",
+                "web": "http://www.weather.gov",
+                "eventCode": {
+                    "SAME": [
+                        "NWS"
+                    ],
+                    "NationalWeatherService": [
+                        "CFS"
+                    ]
+                }
+            }
+        },
+        {
+            "id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.1bec07eee831f81a2d40e2013b3dbc845ac72031.002.1",
+            "type": "Feature",
+            "geometry": null,
+            "properties": {
+                "@id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.1bec07eee831f81a2d40e2013b3dbc845ac72031.002.1",
+                "@type": "wx:Alert",
+                "id": "urn:oid:2.49.0.1.840.0.1bec07eee831f81a2d40e2013b3dbc845ac72031.002.1",
+                "areaDesc": "Northern Fairfield; Northern New Haven; Northern Middlesex; Northern New London; Southern Fairfield; Southern New Haven; Southern Middlesex; Western Passaic; Eastern Passaic; Hudson; Western Bergen; Eastern Bergen; Western Essex; Eastern Essex; Western Union; Eastern Union; Orange; Putnam; Rockland; Northern Westchester; Southern Westchester; New York (Manhattan); Bronx; Richmond (Staten Is.); Kings (Brooklyn); Northwest Suffolk; Southwest Suffolk; Northern Queens; Northern Nassau; Southern Queens; Southern Nassau",
+                "geocode": {
+                    "SAME": [
+                        "009001",
+                        "009009",
+                        "009007",
+                        "009011",
+                        "034031",
+                        "034017",
+                        "034003",
+                        "034013",
+                        "034039",
+                        "036071",
+                        "036079",
+                        "036087",
+                        "036119",
+                        "036061",
+                        "036005",
+                        "036085",
+                        "036047",
+                        "036103",
+                        "036081",
+                        "036059"
+                    ],
+                    "UGC": [
+                        "CTZ005",
+                        "CTZ006",
+                        "CTZ007",
+                        "CTZ008",
+                        "CTZ009",
+                        "CTZ010",
+                        "CTZ011",
+                        "NJZ002",
+                        "NJZ004",
+                        "NJZ006",
+                        "NJZ103",
+                        "NJZ104",
+                        "NJZ105",
+                        "NJZ106",
+                        "NJZ107",
+                        "NJZ108",
+                        "NYZ067",
+                        "NYZ068",
+                        "NYZ069",
+                        "NYZ070",
+                        "NYZ071",
+                        "NYZ072",
+                        "NYZ073",
+                        "NYZ074",
+                        "NYZ075",
+                        "NYZ078",
+                        "NYZ080",
+                        "NYZ176",
+                        "NYZ177",
+                        "NYZ178",
+                        "NYZ179"
+                    ]
+                },
+                "affectedZones": [
+                    "https://api.weather.gov/zones/forecast/CTZ005",
+                    "https://api.weather.gov/zones/forecast/CTZ006",
+                    "https://api.weather.gov/zones/forecast/CTZ007",
+                    "https://api.weather.gov/zones/forecast/CTZ008",
+                    "https://api.weather.gov/zones/forecast/CTZ009",
+                    "https://api.weather.gov/zones/forecast/CTZ010",
+                    "https://api.weather.gov/zones/forecast/CTZ011",
+                    "https://api.weather.gov/zones/forecast/NJZ002",
+                    "https://api.weather.gov/zones/forecast/NJZ004",
+                    "https://api.weather.gov/zones/forecast/NJZ006",
+                    "https://api.weather.gov/zones/forecast/NJZ103",
+                    "https://api.weather.gov/zones/forecast/NJZ104",
+                    "https://api.weather.gov/zones/forecast/NJZ105",
+                    "https://api.weather.gov/zones/forecast/NJZ106",
+                    "https://api.weather.gov/zones/forecast/NJZ107",
+                    "https://api.weather.gov/zones/forecast/NJZ108",
+                    "https://api.weather.gov/zones/forecast/NYZ067",
+                    "https://api.weather.gov/zones/forecast/NYZ068",
+                    "https://api.weather.gov/zones/forecast/NYZ069",
+                    "https://api.weather.gov/zones/forecast/NYZ070",
+                    "https://api.weather.gov/zones/forecast/NYZ071",
+                    "https://api.weather.gov/zones/forecast/NYZ072",
+                    "https://api.weather.gov/zones/forecast/NYZ073",
+                    "https://api.weather.gov/zones/forecast/NYZ074",
+                    "https://api.weather.gov/zones/forecast/NYZ075",
+                    "https://api.weather.gov/zones/forecast/NYZ078",
+                    "https://api.weather.gov/zones/forecast/NYZ080",
+                    "https://api.weather.gov/zones/forecast/NYZ176",
+                    "https://api.weather.gov/zones/forecast/NYZ177",
+                    "https://api.weather.gov/zones/forecast/NYZ178",
+                    "https://api.weather.gov/zones/forecast/NYZ179"
+                ],
+                "references": [
+                    {
+                        "@id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.9bf0529d61853660cde460fe96ba61e4ce295174.002.1",
+                        "identifier": "urn:oid:2.49.0.1.840.0.9bf0529d61853660cde460fe96ba61e4ce295174.002.1",
+                        "sender": "w-nws.webmaster@noaa.gov",
+                        "sent": "2026-12-06T13:41:00-05:00"
+                    }
+                ],
+                "sent": "2026-12-07T02:18:00-05:00",
+                "effective": "2026-12-07T02:18:00-05:00",
+                "onset": "2026-12-07T11:00:00-05:00",
+                "expires": "2026-12-07T15:00:00-05:00",
+                "ends": "2026-12-07T19:00:00-05:00",
+                "status": "Actual",
+                "messageType": "Update",
+                "category": "Met",
+                "severity": "Moderate",
+                "certainty": "Likely",
+                "urgency": "Expected",
+                "event": "Wind Advisory",
+                "sender": "w-nws.webmaster@noaa.gov",
+                "senderName": "NWS Upton NY",
+                "headline": "Wind Advisory issued December 7 at 2:18AM EST until December 7 at 7:00PM EST by NWS Upton NY",
+                "description": "* WHAT...West winds 15 to 25 mph with gusts up to 45 mph expected.\n\n* WHERE...Portions of southern Connecticut, northeast New Jersey, and\nsoutheast New York.\n\n* WHEN...From 11 AM this morning to 7 PM EST this evening.\n\n* IMPACTS...Gusty winds will blow around unsecured objects. Tree\nlimbs could be blown down and a few power outages may result.",
+                "instruction": "Winds this strong can make driving difficult, especially for high\nprofile vehicles. Use extra caution.\n\nSecure outdoor objects.",
+                "response": "Execute",
+                "note": null,
+                "parameters": {
+                    "AWIPSidentifier": [
+                        "NPWOKX"
+                    ],
+                    "WMOidentifier": [
+                        "WWUS71 KOKX 070718"
+                    ],
+                    "NWSheadline": [
+                        "WIND ADVISORY REMAINS IN EFFECT FROM 11 AM THIS MORNING TO 7 PM EST THIS EVENING"
+                    ],
+                    "BLOCKCHANNEL": [
+                        "EAS",
+                        "NWEM",
+                        "CMAS"
+                    ],
+                    "VTEC": [
+                        "/O.CON.KOKX.WI.Y.0005.261207T1600Z-261208T0000Z/"
+                    ],
+                    "eventEndingTime": [
+                        "2026-12-07T19:00:00-05:00"
+                    ]
+                },
+                "scope": "Public",
+                "code": "IPAWSv1.0",
+                "language": "en-US",
+                "web": "http://www.weather.gov",
+                "eventCode": {
+                    "SAME": [
+                        "NWS"
+                    ],
+                    "NationalWeatherService": [
+                        "WIY"
+                    ]
+                }
+            }
+        }
+    ],
     "title": "Current watches, warnings, and advisories for 40.7128 N, 74.006 W",
-    "updated": "2026-12-02T21:43:37+00:00"
+    "updated": "2026-12-07T13:52:55+00:00"
 }
