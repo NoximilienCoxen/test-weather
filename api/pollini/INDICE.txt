@@ -33,9 +33,9 @@
          campionamento: str = 'settimanale'
          tecnica_campionamento: str = 'POLLnet - Linee Guida per il monitoraggio biologico ISPRA, 
          dati_disponibili: str = 'conte e concentrazioni polliniche giornaliere'
-         _updated: str = 'Mon, 14 Dec 2026 19:01:02 GMT'
+         _updated: str = 'Mon, 21 Dec 2026 10:54:48 GMT'
          _created: str = 'Wed, 16 Oct 2024 13:19:16 GMT'
-         _etag: str = '6d8e6c1378a472f724a1e40f2fc40ec70c309700'
+         _etag: str = '96ad9028466e4c34ee28a44d841e5ca5425a2886'
          _links: dict
            self: dict
              title: str = 'Pollini - Stazione di monitoraggio dei pollini'
@@ -122,9 +122,9 @@
              dati_disponibili: str = 'conte e concentrazioni polliniche giornaliere'
              foto: dict
                img_data: str = '/9j/4AAQSkZJRgABAQEASABIAAD/2wBDAAYEBAQFBAYFBQYJBgUGCQsIBgY
-             _updated: str = 'Mon, 14 Dec 2026 19:01:02 GMT'
+             _updated: str = 'Mon, 21 Dec 2026 10:54:48 GMT'
              _created: str = 'Wed, 16 Oct 2024 13:19:16 GMT'
-             _etag: str = '6d8e6c1378a472f724a1e40f2fc40ec70c309700'
+             _etag: str = '96ad9028466e4c34ee28a44d841e5ca5425a2886'
          letture: dict
            4176: dict
              GRAMINACEE: dict
@@ -9037,9 +9037,9 @@
                value: str = '44'
                classe: str = 'media'
              count: int = 0
-         _updated: str = 'Mon, 14 Dec 2026 19:01:08 GMT'
+         _updated: str = 'Mon, 21 Dec 2026 10:54:51 GMT'
          _created: str = 'Wed, 09 Dec 2026 16:04:46 GMT'
-         _etag: str = '2fbde95d004263679ad3fd9b383d097dd54a2309'
+         _etag: str = '06e844466954dc49b6dbeaa0a92a9311251d4e64'
          _links: dict
            self: dict
              title: str = 'Pollini - Bollettino dati'
@@ -9081,7 +9081,7 @@
      ... {"value": 0.0}, "01/12/2026": {"value": 0.0}, "30/11/2026": {"value": 0.0}}}, "URTICACEE": {"famiglia": "B48019", "ordine": 35, "tipo": "POLLINI", "tendenza": "S",
      ... {"value": 0.0}, "01/12/2026": {"value": 0.0}, "30/11/2026": {"value": 0.0}}}, "URTICACEE": {"famiglia": "B48019", "ordine": 35, "tipo": "POLLINI", "tendenza": "S",
    forli: 5 occorrenze
-     ... 0c037efa8078f52531f857cee944c93a7e0c3"}, {"_id": "4186", "ordine": 11, "nome": "Forlì", "cod_istat": "40012", "indirizzo": "Forlì - Sede Arpae - Viale Salinatore, 20
+     ... 353d67dc7bb60b3786c849d769a4dc8615c32"}, {"_id": "4186", "ordine": 11, "nome": "Forlì", "cod_istat": "40012", "indirizzo": "Forlì - Sede Arpae - Viale Salinatore, 20
      ... id": "4186", "ordine": 11, "nome": "Forlì", "cod_istat": "40012", "indirizzo": "Forlì - Sede Arpae - Viale Salinatore, 20 nota: i campionatori di Arpae Emilia-Romagn
      ... con altezza compresa fra i 15 e i 20 m dal suolo", "area": "Urbana", "comune": "Forlì", "provincia": "Forlì-Cesena", "sigla_provincia": "FC", "gestore": "-", "loc":
      ... ra i 15 e i 20 m dal suolo", "area": "Urbana", "comune": "Forlì", "provincia": "Forlì-Cesena", "sigla_provincia": "FC", "gestore": "-", "loc": {"coordinates": [12.03
@@ -18021,9 +18021,9 @@
                value: str = '44'
                classe: str = 'media'
              count: int = 0
-         _updated: str = 'Mon, 14 Dec 2026 19:01:08 GMT'
+         _updated: str = 'Mon, 21 Dec 2026 10:54:51 GMT'
          _created: str = 'Wed, 09 Dec 2026 16:04:46 GMT'
-         _etag: str = '2fbde95d004263679ad3fd9b383d097dd54a2309'
+         _etag: str = '06e844466954dc49b6dbeaa0a92a9311251d4e64'
          _links: dict
            self: dict
              title: str = 'Pollini - Bollettino dati'
@@ -18070,7 +18070,7 @@
 
 == arpae-radice
    https://apps.arpae.it/REST/
-   HTTP 200  tipo=application/json  byte=17701
+   HTTP 200  tipo=application/json  byte=17525
    forma:
      _links: dict
        child: list
@@ -18114,7 +18114,7 @@
 
 == polleninformation-interfaccia
    https://www.polleninformation.at/en/data-interface
-   HTTP 200  tipo=text/html; charset=utf-8  byte=44689
+   HTTP 200  tipo=text/html; charset=utf-8  byte=44682
    cipresso: 0 occorrenze
    urticacee: 0 occorrenze
    forli: 0 occorrenze
@@ -18122,11 +18122,11 @@
 ######## POLLnet, WFS
 == pollnet-stazioni
    https://sdi.isprambiente.it/geoserver/om/ows?service=WFS&version=2.0.0&request=GetFeature&typeName=om%3AStazioni_POLLnet&outputFormat=application%2Fjson
-   ERRORE: HTTP Error 503: Service Unavailable
+   ERRORE: <urlopen error timed out>
 
 == pollnet-particelle
    https://sdi.isprambiente.it/geoserver/om/ows?service=WFS&version=2.0.0&request=GetFeature&typeName=om%3APollini_spore&outputFormat=application%2Fjson
-   ERRORE: HTTP Error 503: Service Unavailable
+   ERRORE: <urlopen error timed out>
 
 == cosa ne esce
    stazioni di Forli': []
